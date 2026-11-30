@@ -1,5 +1,3 @@
-
-import "./Contact.css";
 import { motion } from "framer-motion";
 import {
   ArrowDownRight,
@@ -7,10 +5,10 @@ import {
   Mail,
   MessageCircle,
   Code2,
+  BriefcaseBusiness,
   Sparkles,
 } from "lucide-react";
-
-
+import "./Contact.css";
 
 const contactMethods = [
   {
@@ -18,7 +16,7 @@ const contactMethods = [
     value: "satkhanhello32199@gmail.com",
     href: "mailto:satkhanhello32199@gmail.com",
     icon: Mail,
-    description: "For projects and opportunities",
+    description: "For projects, collaborations and opportunities",
     className: "email",
     external: false,
   },
@@ -27,7 +25,7 @@ const contactMethods = [
     value: "0315 992 6992",
     href: "https://wa.me/923159926992",
     icon: MessageCircle,
-    description: "Let's have a quick conversation",
+    description: "Let's discuss your idea directly",
     className: "whatsapp",
     external: true,
   },
@@ -36,7 +34,7 @@ const contactMethods = [
     value: "SUFIYAN9009",
     href: "https://github.com/SUFIYAN9009",
     icon: Code2,
-    description: "Explore my code and projects",
+    description: "Explore my code and development work",
     className: "github",
     external: true,
   },
@@ -44,8 +42,9 @@ const contactMethods = [
     label: "LINKEDIN",
     value: "Connect with me",
     href: "https://www.linkedin.com/in/sufiyan-tanveer/",
-    icon: Code2,
-    description: "Let's build a professional connection",
+    // LinkedIn
+icon: BriefcaseBusiness,
+    description: "Let's grow our professional network",
     className: "linkedin",
     external: true,
   },
@@ -62,82 +61,84 @@ function Contact() {
         {/* Section heading */}
         <motion.div
           className="contact-header"
-          initial={{ opacity: 0, y: 22 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.65 }}
+          transition={{ duration: 0.6 }}
         >
           <div className="contact-section-title">
             <span className="contact-eyebrow">
               <span className="contact-eyebrow-line" />
               GET IN TOUCH
             </span>
+
             <span className="contact-index">LET'S CONNECT / 06</span>
           </div>
-
-          
         </motion.div>
 
         {/* Main content */}
         <div className="contact-main">
-          {/* Left: headline and introduction */}
+          {/* Introduction */}
           <motion.div
             className="contact-intro"
-            initial={{ opacity: 0, x: -28 }}
+            initial={{ opacity: 0, x: -25 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.75 }}
+            transition={{ duration: 0.7 }}
           >
             <div className="contact-kicker">
-              <Sparkles size={14} />
-              HAVE A PROJECT IN MIND?
+              <Sparkles size={15} />
+              HAVE AN IDEA? LET'S MAKE IT HAPPEN.
             </div>
 
             <h2>
-              Let's build
+              Let's create
               <br />
-              <span>something</span>
+              something
               <br />
-              <span className="contact-outline-word">remarkable.</span>
+              <span className="contact-outline-word">meaningful.</span>
             </h2>
 
             <p className="contact-description">
-              Great ideas start with a conversation. Whether you have a
-              project to build, a problem to solve, or an opportunity to
-              discuss, I'd love to hear from you.
+              I'm always interested in meaningful projects, creative
+              challenges, and opportunities to build something useful.
+              Have an idea or need a developer? Let's start a conversation.
             </p>
 
             <a
               href="mailto:satkhanhello32199@gmail.com"
               className="contact-primary-button"
             >
-              <span>Start a conversation</span>
+              <span>Let's work together</span>
               <span className="contact-button-icon">
-                <ArrowUpRight size={18} />
+                <ArrowUpRight size={19} />
               </span>
             </a>
 
             <div className="contact-note">
               <span className="contact-note-line" />
-              <span>GOOD THINGS HAPPEN WHEN WE CONNECT.</span>
+              <span>ONE GOOD CONVERSATION CAN START SOMETHING GREAT.</span>
             </div>
           </motion.div>
 
-          {/* Right: contact information */}
+          {/* Contact details */}
           <motion.div
             className="contact-panel"
-            initial={{ opacity: 0, x: 28 }}
+            initial={{ opacity: 0, x: 25 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.75, delay: 0.1 }}
+            transition={{ duration: 0.7, delay: 0.1 }}
           >
             <div className="contact-panel-heading">
               <div>
-                <span className="contact-panel-label">CONTACT DETAILS</span>
-                <h3>Find me here.</h3>
+                <span className="contact-panel-label">
+                  WAYS TO REACH ME
+                </span>
+                <h3>Let's connect.</h3>
               </div>
-              <span className="contact-panel-symbol">
-                <ArrowDownRight size={20} />
+
+              <span className="contact-panel-symbol" aria-hidden="true">
+                <ArrowDownRight size={21} />
               </span>
             </div>
 
@@ -153,23 +154,26 @@ function Contact() {
                     rel={method.external ? "noopener noreferrer" : undefined}
                     className={`contact-method contact-method-${method.className}`}
                     aria-label={`${method.label}: ${method.value}`}
-                    initial={{ opacity: 0, y: 12 }}
+                    initial={{ opacity: 0, y: 14 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    whileHover={{ x: 5 }}
                     transition={{
-                      duration: 0.4,
-                      delay: 0.12 + index * 0.08,
+                      duration: 0.35,
+                      delay: 0.1 + index * 0.08,
                     }}
                   >
                     <span className="contact-method-icon">
-                      <Icon size={19} strokeWidth={1.7} />
+                      <Icon size={19} strokeWidth={1.8} />
                     </span>
 
                     <span className="contact-method-content">
                       <span className="contact-method-label">
                         {method.label}
                       </span>
+
                       <strong>{method.value}</strong>
+
                       <span className="contact-method-description">
                         {method.description}
                       </span>
@@ -191,25 +195,26 @@ function Contact() {
           </motion.div>
         </div>
 
-        {/* Closing footer */}
+        {/* Closing CTA */}
         <motion.div
           className="contact-bottom"
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.15 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
         >
           <div className="contact-bottom-left">
             <span className="contact-bottom-mark">ST.</span>
+
             <div>
-              <strong>Have something in mind?</strong>
-              <span>Let's turn your idea into reality.</span>
+              <strong>Have a project in mind?</strong>
+              <span>Let's turn your idea into a working product.</span>
             </div>
           </div>
 
           <a href="mailto:satkhanhello32199@gmail.com">
-            LET'S TALK
-            <ArrowUpRight size={15} />
+            START A PROJECT
+            <ArrowUpRight size={16} />
           </a>
         </motion.div>
       </div>

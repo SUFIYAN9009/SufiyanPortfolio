@@ -1,3 +1,4 @@
+
 import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -6,7 +7,6 @@ import {
   Database,
   Terminal,
   Sparkles,
-  Activity,
   Globe2,
   Orbit,
   Braces,
@@ -17,7 +17,13 @@ const technologies = [
   { name: "Python", type: "Backend", badge: "Py", accent: "#3776ab" },
   { name: "Django", type: "Framework", badge: "dj", accent: "#44b78b" },
   { name: "React", type: "Frontend", icon: Orbit },
-  { name: "JavaScript", type: "Language", badge: "JS", accent: "#f7df1e", badgeText: "#111" },
+  {
+    name: "JavaScript",
+    type: "Language",
+    badge: "JS",
+    accent: "#f7df1e",
+    badgeText: "#111",
+  },
   { name: "REST APIs", type: "Integration", icon: Braces },
   { name: "MySQL", type: "Database", icon: Database },
 ];
@@ -29,10 +35,36 @@ const capabilities = [
 ];
 
 const floatingChips = [
-  { text: "Python", badge: "Py", accent: "#3776ab", className: "chip-python", delay: 0 },
-  { text: "React", badge: "Re", accent: "#61dafb", badgeText: "#0b1024", className: "chip-react", delay: 0.4 },
-  { text: "JavaScript", badge: "JS", accent: "#f7df1e", badgeText: "#111", className: "chip-js", delay: 0.8 },
-  { text: "MySQL", badge: "DB", accent: "#00758f", className: "chip-db", delay: 1.2 },
+  {
+    text: "Python",
+    badge: "Py",
+    accent: "#3776ab",
+    className: "chip-python",
+    delay: 0,
+  },
+  {
+    text: "React",
+    badge: "Re",
+    accent: "#61dafb",
+    badgeText: "#0b1024",
+    className: "chip-react",
+    delay: 0.4,
+  },
+  {
+    text: "JavaScript",
+    badge: "JS",
+    accent: "#f7df1e",
+    badgeText: "#111",
+    className: "chip-js",
+    delay: 0.8,
+  },
+  {
+    text: "MySQL",
+    badge: "DB",
+    accent: "#00758f",
+    className: "chip-db",
+    delay: 1.2,
+  },
 ];
 
 const reveal = {
@@ -54,10 +86,14 @@ function TechIcon({ tech }) {
     const Icon = tech.icon;
     return <Icon size={20} />;
   }
+
   return (
     <span
       className="tech-badge"
-      style={{ background: tech.accent, color: tech.badgeText ?? "#fff" }}
+      style={{
+        background: tech.accent,
+        color: tech.badgeText ?? "#fff",
+      }}
     >
       {tech.badge}
     </span>
@@ -77,14 +113,17 @@ function Hero() {
       </div>
 
       <div className="hero-container">
-        <div className="hero-topline">
-          <span>Portfolio &middot; 2026</span>
-          <span className="hero-topline-right">
-            <Activity size={14} />
-            Available for work
-          </span>
-        </div>
+        {/* NAME */}
+        <motion.div
+          className="hero-topline"
+          initial={{ opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+        >
+          <span>SUFIYAN</span>
+        </motion.div>
 
+        {/* MAIN HERO */}
         <div className="hero-main">
           <motion.div
             className="hero-content"
@@ -98,7 +137,7 @@ function Hero() {
             </motion.div>
 
             <motion.p className="hero-intro" variants={reveal}>
-              Hello, I'm <span>Sufiyan Ali</span>
+              Building thoughtful digital experiences.
             </motion.p>
 
             <motion.h1 variants={reveal}>
@@ -120,9 +159,10 @@ function Hero() {
                 Explore My Work
                 <ArrowUpRight size={19} />
               </a>
+
               <a href="#contact" className="hero-secondary-btn">
                 Let's Talk
-                <span className="hero-btn-arrow">&#8599;</span>
+                <span className="hero-btn-arrow">↗</span>
               </a>
             </motion.div>
 
@@ -156,6 +196,7 @@ function Hero() {
             </motion.div>
           </motion.div>
 
+          {/* PROFILE VISUAL */}
           <motion.div
             className="hero-visual"
             initial={{ opacity: 0, scale: 0.92, x: 35 }}
@@ -180,7 +221,9 @@ function Hero() {
                 <motion.div
                   key={chip.text}
                   className={`hero-chip ${chip.className}`}
-                  animate={reduceMotion ? undefined : { y: [0, -10, 0] }}
+                  animate={
+                    reduceMotion ? undefined : { y: [0, -10, 0] }
+                  }
                   transition={{
                     duration: 4.5,
                     repeat: Infinity,
@@ -190,7 +233,10 @@ function Hero() {
                 >
                   <span
                     className="chip-badge"
-                    style={{ background: chip.accent, color: chip.badgeText ?? "#fff" }}
+                    style={{
+                      background: chip.accent,
+                      color: chip.badgeText ?? "#fff",
+                    }}
                   >
                     {chip.badge}
                   </span>
@@ -206,6 +252,7 @@ function Hero() {
           </motion.div>
         </div>
 
+        {/* TOOLKIT AND CAPABILITIES */}
         <motion.div
           className="hero-bottom-panels"
           initial={{ opacity: 0, y: 24 }}
@@ -215,7 +262,9 @@ function Hero() {
           <div className="hero-glass">
             <div className="hero-panel-heading">
               <span className="hero-overline">My Toolkit</span>
-              <span className="hero-subtitle">Technologies I build with</span>
+              <span className="hero-subtitle">
+                Technologies I build with
+              </span>
             </div>
 
             <div className="hero-tech-list">
@@ -228,10 +277,14 @@ function Hero() {
                   transition={{ delay: 0.7 + index * 0.08 }}
                   whileHover={reduceMotion ? undefined : { y: -4 }}
                 >
-                  <span className="hero-tech-number">0{index + 1}</span>
+                  <span className="hero-tech-number">
+                    0{index + 1}
+                  </span>
+
                   <span className="hero-tech-icon">
                     <TechIcon tech={tech} />
                   </span>
+
                   <strong>{tech.name}</strong>
                   <span className="hero-tech-type">{tech.type}</span>
                 </motion.div>
@@ -242,7 +295,9 @@ function Hero() {
           <div className="hero-glass">
             <div className="hero-panel-heading">
               <span className="hero-overline">Capabilities</span>
-              <span className="hero-subtitle">From interface to infrastructure</span>
+              <span className="hero-subtitle">
+                From interface to infrastructure
+              </span>
             </div>
 
             <div className="hero-capability-list">
@@ -257,9 +312,15 @@ function Hero() {
                   <span className="hero-capability-icon">
                     <Icon size={20} />
                   </span>
+
                   <strong>{title}</strong>
-                  <span className="hero-capability-detail">{detail}</span>
-                  <span className="hero-capability-index">0{index + 1}</span>
+                  <span className="hero-capability-detail">
+                    {detail}
+                  </span>
+
+                  <span className="hero-capability-index">
+                    0{index + 1}
+                  </span>
                 </motion.div>
               ))}
             </div>
@@ -267,15 +328,24 @@ function Hero() {
         </motion.div>
       </div>
 
+      {/* SCROLL INDICATOR */}
       <motion.a
         href="#about"
         className="hero-scroll"
         aria-label="Scroll to about section"
         initial={{ opacity: 0 }}
-        animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: [0, 6, 0] }}
+        animate={
+          reduceMotion
+            ? { opacity: 1 }
+            : { opacity: 1, y: [0, 6, 0] }
+        }
         transition={{
           opacity: { delay: 1.2 },
-          y: { duration: 1.8, repeat: Infinity, ease: "easeInOut" },
+          y: {
+            duration: 1.8,
+            repeat: Infinity,
+            ease: "easeInOut",
+          },
         }}
       >
         <span>Scroll</span>

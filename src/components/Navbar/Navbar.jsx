@@ -89,7 +89,7 @@ function Navbar() {
             closeMenu("#home");
           }}
         >
-          SUFIYAN<span>.</span>
+        Sufiyan<span>.</span>
         </a>
 
         {/* DESKTOP NAV */}
@@ -128,11 +128,6 @@ function Navbar() {
 
         {/* RIGHT SIDE */}
         <div className="navbar-right">
-          <div className="availability">
-            <span className="availability-dot" />
-            Available for work
-          </div>
-
           <a
             href="#contact"
             className="navbar-cta"

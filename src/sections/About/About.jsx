@@ -1,23 +1,28 @@
 
 import { motion } from "framer-motion";
-import { ArrowUpRight, Code2, Layers3, Rocket } from "lucide-react";
+import {
+  ArrowUpRight,
+  Code2,
+  Layers3,
+  Rocket,
+} from "lucide-react";
 import "./About.css";
 
 const highlights = [
   {
     icon: Code2,
-    title: "Thoughtful Engineering",
-    text: "Readable code with a clear purpose",
+    title: "Clean Development",
+    text: "Building readable, maintainable web applications.",
   },
   {
     icon: Layers3,
-    title: "End-to-End Skills",
-    text: "React interfaces and Django backends",
+    title: "Full-Stack Thinking",
+    text: "Connecting React interfaces with Django backends and APIs.",
   },
   {
     icon: Rocket,
-    title: "Always Improving",
-    text: "Exploring ideas and refining my craft",
+    title: "Continuous Growth",
+    text: "Learning, experimenting, and improving with every project.",
   },
 ];
 
@@ -38,7 +43,7 @@ function About() {
         >
           <span className="about-label">ABOUT</span>
           <span className="about-header-note">
-            BEHIND THE WORK
+            GET TO KNOW ME
           </span>
           <div className="about-line" />
         </motion.div>
@@ -53,19 +58,19 @@ function About() {
           >
             <p className="about-kicker">
               <span className="about-kicker-dot" />
-              A DEVELOPER WITH PURPOSE
+              THE DEVELOPER BEHIND THE CODE
             </p>
 
             <h2>
-              Logic meets
+              Building with
               <br />
-              <span>creativity.</span>
+              <span>purpose.</span>
             </h2>
 
             <p className="about-title-note">
-              Building with curiosity.
+              Curious by nature.
               <br />
-              Growing through every challenge.
+              Driven by meaningful solutions.
             </p>
           </motion.div>
 
@@ -76,25 +81,27 @@ function About() {
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.7, delay: 0.1 }}
           >
-            <span className="about-content-index">
-              01 / MY APPROACH
-            </span>
-
             <p className="about-lead">
-              I'm Sufiyan, a Full-Stack Developer passionate about
-              creating thoughtful digital experiences.
+              I'm Sufiyan Ali Tanveer, a Full-Stack Web Developer
+              focused on turning ideas into practical digital products.
             </p>
 
             <p>
-              My work brings together Python, Django, React and
-              JavaScript to connect intuitive interfaces with
-              dependable server-side functionality.
+              I work with Python and Django on the backend, alongside
+              React and JavaScript to create responsive and interactive
+              user experiences.
             </p>
 
             <p>
-              I enjoy tackling challenges, learning new techniques
-              and paying attention to the details that make a
-              product feel polished.
+              From developing frontend interfaces to connecting APIs
+              and databases, I enjoy understanding how each part of
+              an application works together.
+            </p>
+
+            <p>
+              Through personal projects, freelance work, and internship
+              experience, I'm continuously improving my development
+              skills and learning to build better software.
             </p>
 
             <div className="about-highlights">
@@ -128,7 +135,7 @@ function About() {
             </div>
 
             <a href="#contact" className="about-link">
-              HAVE A PROJECT IN MIND?
+              LET'S BUILD SOMETHING
               <span className="about-link-icon">
                 <ArrowUpRight size={17} />
               </span>

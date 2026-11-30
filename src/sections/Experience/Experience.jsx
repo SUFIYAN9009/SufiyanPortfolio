@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import {
@@ -19,7 +20,13 @@ const experiences = [
     company: "PFD Corporation",
     description:
       "Contributed to full-stack development tasks, building web application features and gaining practical experience with modern development workflows.",
-    technologies: ["Python", "Django", "React", "JavaScript", "REST API"],
+    technologies: [
+      "Python",
+      "Django",
+      "React",
+      "JavaScript",
+      "REST API",
+    ],
     icon: Code2,
   },
   {
@@ -30,7 +37,12 @@ const experiences = [
     company: "ALFA Lithium Batteries",
     description:
       "Developed a responsive business website with a clean interface, adaptable layouts and a professional user experience across screen sizes.",
-    technologies: ["React", "JavaScript", "CSS3", "Responsive Design"],
+    technologies: [
+      "React",
+      "JavaScript",
+      "CSS3",
+      "Responsive Design",
+    ],
     link: "https://alfa-website-ecru.vercel.app",
     icon: BriefcaseBusiness,
   },
@@ -40,36 +52,78 @@ function Experience() {
   const count = experiences.length;
   const step = 360 / count;
 
-  // "turn" only counts up, so the orbit always rotates forward
   const [turn, setTurn] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [reduceMotion, setReduceMotion] = useState(false);
 
-  const active = ((turn % count) + count) % count;
+  const active = turn % count;
   const current = experiences[active];
+  const CurrentIcon = current.icon;
 
-  const reduceMotion =
-    typeof window !== "undefined" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Detect reduced-motion preference and respond to system changes.
+  useEffect(() => {
+    const mediaQuery = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
 
-  // Auto-rotate every 3 seconds. The timer restarts on every change.
+    const updateMotionPreference = () => {
+      setReduceMotion(mediaQuery.matches);
+    };
+
+    updateMotionPreference();
+
+    mediaQuery.addEventListener(
+      "change",
+      updateMotionPreference
+    );
+
+    return () => {
+      mediaQuery.removeEventListener(
+        "change",
+        updateMotionPreference
+      );
+    };
+  }, []);
+
+  // Automatically rotate through experiences.
   useEffect(() => {
     if (paused || reduceMotion) return undefined;
-    const timer = setInterval(() => setTurn((t) => t + 1), INTERVAL);
+
+    const timer = setInterval(() => {
+      setTurn((previous) => previous + 1);
+    }, INTERVAL);
+
     return () => clearInterval(timer);
   }, [paused, reduceMotion, turn]);
 
+  // Navigate to a selected experience.
   const goTo = (index) => {
-    const diff = (index - active + count) % count;
-    if (diff !== 0) setTurn((t) => t + diff);
+    const difference = (index - active + count) % count;
+
+    if (difference !== 0) {
+      setTurn((previous) => previous + difference);
+    }
   };
 
   return (
     <section className="experience" id="experience">
-      <div className="experience-grid" aria-hidden="true" />
-      <div className="experience-glow experience-glow-one" aria-hidden="true" />
-      <div className="experience-glow experience-glow-two" aria-hidden="true" />
+      <div
+        className="experience-grid"
+        aria-hidden="true"
+      />
+
+      <div
+        className="experience-glow experience-glow-one"
+        aria-hidden="true"
+      />
+
+      <div
+        className="experience-glow experience-glow-two"
+        aria-hidden="true"
+      />
 
       <div className="experience-container">
+        {/* Section Header */}
         <motion.div
           className="experience-header"
           initial={{ opacity: 0, y: 24 }}
@@ -91,26 +145,44 @@ function Experience() {
           </div>
 
           <p className="experience-intro">
-            A look at the opportunities, projects and practical work that
-            continue to shape my development journey.
+            A look at the opportunities, projects and
+            practical work that continue to shape my
+            development journey.
           </p>
         </motion.div>
 
+        {/* Orbit and Experience Details */}
         <div
           className="exp-stage"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
           onFocus={() => setPaused(true)}
-          onBlur={() => setPaused(false)}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) {
+              setPaused(false);
+            }
+          }}
         >
-          {/* Circular orbit */}
-          <div className="exp-orbit-wrap">
-            <div className="exp-ring exp-ring-solid" aria-hidden="true" />
-            <div className="exp-ring exp-ring-dashed" aria-hidden="true" />
+          {/* Circular Orbit */}
+          <div
+            className="exp-orbit-wrap"
+            aria-label="Experience selector"
+          >
+            <div
+              className="exp-ring exp-ring-solid"
+              aria-hidden="true"
+            />
+
+            <div
+              className="exp-ring exp-ring-dashed"
+              aria-hidden="true"
+            />
 
             <div
               className="exp-orbit"
-              style={{ "--o": `${-turn * step}deg` }}
+              style={{
+                "--o": `${-turn * step}deg`,
+              }}
             >
               {experiences.map((item, index) => {
                 const Icon = item.icon;
@@ -120,20 +192,30 @@ function Experience() {
                   <div
                     key={item.number}
                     className="exp-spoke"
-                    style={{ "--a": `${index * step}deg` }}
+                    style={{
+                      "--a": `${index * step}deg`,
+                    }}
                   >
                     <button
                       type="button"
-                      className={`exp-node${isActive ? " is-active" : ""}`}
+                      className={`exp-node ${
+                        isActive ? "is-active" : ""
+                      }`}
                       onClick={() => goTo(index)}
-                      aria-label={`Show ${item.title}`}
+                      aria-label={`Show ${item.title} at ${item.company}`}
                       aria-pressed={isActive}
                     >
                       <span
                         className="exp-node-inner"
-                        style={{ "--c": `${(turn - index) * step}deg` }}
+                        style={{
+                          "--c": `${(turn - index) * step}deg`,
+                        }}
                       >
-                        <Icon size={20} strokeWidth={1.8} />
+                        <Icon
+                          size={20}
+                          strokeWidth={1.8}
+                          aria-hidden="true"
+                        />
                       </span>
                     </button>
                   </div>
@@ -141,9 +223,20 @@ function Experience() {
               })}
             </div>
 
+            {/* Orbit Center */}
             <div className="exp-core">
-              <svg className="exp-progress" viewBox="0 0 120 120" aria-hidden="true">
-                <circle className="exp-progress-track" cx="60" cy="60" r="56" />
+              <svg
+                className="exp-progress"
+                viewBox="0 0 120 120"
+                aria-hidden="true"
+              >
+                <circle
+                  className="exp-progress-track"
+                  cx="60"
+                  cy="60"
+                  r="56"
+                />
+
                 <circle
                   key={turn}
                   className="exp-progress-bar"
@@ -152,47 +245,86 @@ function Experience() {
                   r="56"
                   style={{
                     animationDuration: `${INTERVAL}ms`,
-                    animationPlayState: paused ? "paused" : "running",
+                    animationPlayState: paused || reduceMotion
+                      ? "paused"
+                      : "running",
                   }}
                 />
               </svg>
 
-              <span className="exp-core-number" key={`n-${active}`}>
+              <span
+                className="exp-core-number"
+                key={`number-${active}`}
+              >
                 {current.number}
               </span>
-              <span className="exp-core-label" key={`p-${active}`}>
+
+              <span
+                className="exp-core-label"
+                key={`period-${active}`}
+              >
                 {current.period}
               </span>
             </div>
           </div>
 
-          {/* Details card */}
-          <article className="experience-card exp-detail" key={active}>
+          {/* Experience Details */}
+          <motion.article
+            className="experience-card exp-detail"
+            key={active}
+            aria-live="polite"
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+          >
             <div className="experience-card-top">
               <div className="experience-icon">
-                <current.icon size={21} strokeWidth={1.7} />
+                <CurrentIcon
+                  size={21}
+                  strokeWidth={1.7}
+                  aria-hidden="true"
+                />
               </div>
 
               <div className="experience-meta">
-                <span className="experience-type">{current.type}</span>
-                <span className="experience-period">{current.period}</span>
+                <span className="experience-type">
+                  {current.type}
+                </span>
+
+                <span className="experience-period">
+                  {current.period}
+                </span>
               </div>
 
-              <ArrowUpRight className="experience-corner-arrow" size={20} />
+              <ArrowUpRight
+                className="experience-corner-arrow"
+                size={20}
+                aria-hidden="true"
+              />
             </div>
 
             <h3>{current.title}</h3>
+
             <h4>{current.company}</h4>
 
-            <p className="experience-description">{current.description}</p>
+            <p className="experience-description">
+              {current.description}
+            </p>
 
-            <div className="experience-divider" />
+            <div
+              className="experience-divider"
+              aria-hidden="true"
+            />
 
-            <span className="experience-tech-label">TECHNOLOGIES & SKILLS</span>
+            <span className="experience-tech-label">
+              TECHNOLOGIES & SKILLS
+            </span>
 
             <div className="experience-tech">
               {current.technologies.map((technology) => (
-                <span key={technology}>{technology}</span>
+                <span key={technology}>
+                  {technology}
+                </span>
               ))}
             </div>
 
@@ -204,17 +336,29 @@ function Experience() {
                 className="experience-link"
               >
                 <span>Explore project</span>
-                <ExternalLink size={15} />
+                <ExternalLink
+                  size={15}
+                  aria-hidden="true"
+                />
               </a>
             )}
-          </article>
+          </motion.article>
         </div>
 
-        {/* Controls */}
+        {/* Navigation Controls */}
         <div className="exp-controls">
-          <div className="exp-counter">
-            <strong>{String(active + 1).padStart(2, "0")}</strong>
-            <span>/ {String(count).padStart(2, "0")}</span>
+          <div
+            className="exp-counter"
+            aria-live="polite"
+            aria-label={`Experience ${active + 1} of ${count}`}
+          >
+            <strong>
+              {String(active + 1).padStart(2, "0")}
+            </strong>
+
+            <span>
+              / {String(count).padStart(2, "0")}
+            </span>
           </div>
 
           <div className="exp-dots">
@@ -222,9 +366,12 @@ function Experience() {
               <button
                 key={item.number}
                 type="button"
-                className={`exp-dot${index === active ? " is-active" : ""}`}
+                className={`exp-dot ${
+                  index === active ? "is-active" : ""
+                }`}
                 onClick={() => goTo(index)}
                 aria-label={`Go to ${item.title}`}
+                aria-current={index === active ? "true" : undefined}
               >
                 {index === active && (
                   <span
@@ -232,7 +379,9 @@ function Experience() {
                     className="exp-dot-fill"
                     style={{
                       animationDuration: `${INTERVAL}ms`,
-                      animationPlayState: paused ? "paused" : "running",
+                      animationPlayState: paused || reduceMotion
+                        ? "paused"
+                        : "running",
                     }}
                   />
                 )}
@@ -241,6 +390,7 @@ function Experience() {
           </div>
         </div>
 
+        {/* Section Footer */}
         <motion.div
           className="experience-footer"
           initial={{ opacity: 0, y: 16 }}
@@ -248,10 +398,21 @@ function Experience() {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5 }}
         >
-          <span className="experience-footer-line" />
-          <p>Every project is another opportunity to grow.</p>
-          <a href="#contact" aria-label="Contact me">
-            Let's connect <ArrowUpRight size={15} />
+          <span
+            className="experience-footer-line"
+            aria-hidden="true"
+          />
+
+          <p>
+            Every project is another opportunity to grow.
+          </p>
+
+          <a href="#contact">
+            Let's connect
+            <ArrowUpRight
+              size={15}
+              aria-hidden="true"
+            />
           </a>
         </motion.div>
       </div>

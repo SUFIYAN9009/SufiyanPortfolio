@@ -16,24 +16,31 @@ import RobotFace from "./RobotFace.jsx";
 import "./AIChat.css";
 
 const suggestions = [
-  "Explore Sufiyan's projects",
-  "What technologies does he work with?",
-  "Tell me about his development experience",
-  "How can we discuss a project?",
+  {
+    title: "Explore my work",
+    description: "Discover projects and applications I've built.",
+    question: "Show me Sufiyan's projects and explain his best work.",
+    icon: BookOpen,
+  },
+  {
+    title: "Technical expertise",
+    description: "Explore my skills, tools, and technologies.",
+    question: "What technologies and technical skills does Sufiyan have?",
+    icon: Cpu,
+  },
+  {
+    title: "My experience",
+    description: "Learn about my development journey.",
+    question: "Tell me about Sufiyan's development experience.",
+    icon: Search,
+  },
 ];
 
 const STEPS = [
-  { key: "search", label: "Search", icon: Search },
-  { key: "model", label: "Model", icon: Cpu },
-  { key: "write", label: "Write", icon: Sparkles },
+  { key: "search", label: "Searching knowledge", icon: Search },
+  { key: "model", label: "Processing", icon: Cpu },
+  { key: "write", label: "Preparing answer", icon: Sparkles },
 ];
-
-const welcome = {
-  id: "welcome-message",
-  role: "assistant",
-  content:
-    "Hi! 👋 Welcome to Sufiyan's portfolio. I'm Sufiyan AI, your personal assistant. Ask me about his skills, projects, or experience.",
-};
 
 let idCounter = 0;
 
@@ -41,7 +48,7 @@ const nextId = (prefix) => `${prefix}-${++idCounter}`;
 
 export default function AIChat() {
   const [open, setOpen] = useState(false);
-  const [messages, setMessages] = useState([welcome]);
+  const [messages, setMessages] = useState([]);
   const [busy, setBusy] = useState(false);
   const [step, setStep] = useState(null);
   const [download, setDownload] = useState(null);
@@ -63,7 +70,11 @@ export default function AIChat() {
 
   useEffect(() => {
     if (open) {
-      inputRef.current?.focus();
+      const timer = requestAnimationFrame(() => {
+        inputRef.current?.focus();
+      });
+
+      return () => cancelAnimationFrame(timer);
     }
   }, [open]);
 
@@ -114,7 +125,7 @@ export default function AIChat() {
         sources: result.sources || [],
         streaming: false,
         note: result.fallback
-          ? "AI model unavailable on this device, so this answer is taken directly from the portfolio."
+          ? "This response was retrieved directly from the portfolio because the AI model was unavailable."
           : null,
       });
     } catch (error) {
@@ -122,7 +133,7 @@ export default function AIChat() {
 
       patch({
         content:
-          "Something went wrong while answering. Please try again in a moment.",
+          "I couldn't complete that request. Please try again in a moment.",
         streaming: false,
         error: true,
       });
@@ -149,61 +160,45 @@ export default function AIChat() {
     <div className="ai-root">
       <AnimatePresence>
         {open && (
-          <motion.div
+          <motion.section
             className="ai-window"
             role="dialog"
-            aria-label="Sufiyan AI chat assistant"
-            initial={{
-              opacity: 0,
-              y: 24,
-              scale: 0.94,
-              filter: "blur(8px)",
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-              scale: 1,
-              filter: "blur(0px)",
-            }}
-            exit={{
-              opacity: 0,
-              y: 24,
-              scale: 0.94,
-              filter: "blur(8px)",
-            }}
+            aria-label="Sufiyan AI personal assistant"
+            initial={{ opacity: 0, y: 18, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 14, scale: 0.97 }}
             transition={{
-              duration: 0.35,
+              duration: 0.28,
               ease: [0.22, 1, 0.36, 1],
             }}
           >
-            <div className="ai-aurora" aria-hidden="true" />
+            <div className="ai-background-glow" aria-hidden="true" />
 
+            {/* Header */}
             <header className="ai-header">
-              <div className="ai-face-badge">
-                <RobotFace size={44} mood={faceMood} />
-              </div>
+              <div className="ai-brand">
+                <div className="ai-brand-icon">
+                  <RobotFace size={34} mood={faceMood} />
+                </div>
 
-              <div className="ai-title">
-                <strong>Sufiyan AI</strong>
-                <span>
-                  <i className="ai-live-dot" />
-                  Your Personal AI Assistant
-                </span>
-              </div>
+                <div className="ai-brand-copy">
+                  <div className="ai-brand-name">
+                    Sufiyan AI
+                    <span className="ai-version">AI</span>
+                  </div>
 
-              <button
-                type="button"
-                className="ai-icon-button"
-                onClick={() => setOpen(false)}
-                aria-label="Close Sufiyan AI chat"
-              >
-                <X size={18} />
-              </button>
+                  <div className="ai-brand-status">
+                    <i className="ai-live-dot" />
+                    Personal AI Assistant
+                  </div>
+                </div>
+              </div>
             </header>
 
+            {/* Processing status */}
             {busy && (
               <div className="ai-status">
-                <div className="ai-steps">
+                <div className="ai-status-line">
                   {STEPS.map((item, index) => {
                     const Icon = item.icon;
 
@@ -227,7 +222,7 @@ export default function AIChat() {
                 </div>
 
                 {download !== null && (
-                  <>
+                  <div className="ai-download">
                     <div className="ai-progress">
                       <motion.div
                         initial={{ width: 0 }}
@@ -235,176 +230,230 @@ export default function AIChat() {
                         transition={{ duration: 0.3 }}
                       />
                     </div>
-
                     <small>
-                      Downloading AI model {download}% (first visit only)
+                      Preparing AI model · {download}%
                     </small>
-                  </>
+                  </div>
                 )}
               </div>
             )}
 
-            <div className="ai-messages" ref={scrollRef}>
-              <AnimatePresence initial={false}>
-                {messages.map((message) => (
-                  <motion.div
-                    key={message.id}
-                    layout
-                    initial={{
-                      opacity: 0,
-                      y: 14,
-                      scale: 0.97,
-                    }}
-                    animate={{
-                      opacity: 1,
-                      y: 0,
-                      scale: 1,
-                    }}
-                    transition={{ duration: 0.3 }}
-                    className={`ai-row ai-row-${message.role}`}
-                  >
-                    {message.role === "assistant" && (
-                      <span className="ai-avatar">
-                        <RobotFace
-                          size={26}
-                          mood={
-                            message.streaming
-                              ? message.content
-                                ? "talking"
-                                : "thinking"
-                              : "idle"
-                          }
-                        />
-                      </span>
-                    )}
+            {/* Conversation / welcome */}
+            <div className="ai-conversation" ref={scrollRef}>
+              {messages.length === 0 ? (
+                <motion.div
+                  className="ai-welcome"
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4 }}
+                >
+                  <div className="ai-welcome-orb">
+                    <div className="ai-orb-glow" />
+                    <RobotFace size={76} mood="idle" />
+                  </div>
 
-                    <div
-                      className={`ai-bubble ai-bubble-${message.role}${
-                        message.error ? " is-error" : ""
-                      }`}
-                    >
-                      {message.role === "assistant" &&
-                      message.streaming &&
-                      !message.content ? (
-                        <span
-                          className="ai-dots"
-                          aria-label="Thinking"
+                  <span className="ai-eyebrow">
+                    <Sparkles size={12} />
+                    YOUR PERSONAL AI GUIDE
+                  </span>
+
+                  <h2>
+                    Hello, I'm
+                    <span> Sufiyan AI.</span>
+                  </h2>
+
+                  <p className="ai-welcome-description">
+                    Ask me about my projects, technical expertise,
+                    development experience, or how we can work together.
+                  </p>
+
+                  <div className="ai-explore-heading">
+                    <span>EXPLORE</span>
+                    <span className="ai-explore-line" />
+                  </div>
+
+                  <div className="ai-prompt-grid">
+                    {suggestions.map((suggestion, index) => {
+                      const Icon = suggestion.icon;
+
+                      return (
+                        <motion.button
+                          key={suggestion.title}
+                          type="button"
+                          className="ai-prompt-card"
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{
+                            delay: 0.12 + index * 0.08,
+                          }}
+                          whileHover={{ y: -3 }}
+                          whileTap={{ scale: 0.98 }}
+                          onClick={() => ask(suggestion.question)}
                         >
-                          <i />
-                          <i />
-                          <i />
-                        </span>
-                      ) : (
-                        <p>
-                          {message.content}
-                          {message.streaming && (
-                            <span className="ai-caret" />
-                          )}
-                        </p>
-                      )}
+                          <span className="ai-prompt-icon">
+                            <Icon size={16} />
+                          </span>
 
-                      {message.sources?.length > 0 && (
-                        <div className="ai-sources">
-                          {message.sources.map((source) => (
+                          <span className="ai-prompt-content">
+                            <strong>{suggestion.title}</strong>
+                            <small>{suggestion.description}</small>
+                          </span>
+
+                          <span className="ai-prompt-arrow">↗</span>
+                        </motion.button>
+                      );
+                    })}
+                  </div>
+                </motion.div>
+              ) : (
+                <div className="ai-message-list">
+                  <AnimatePresence initial={false}>
+                    {messages.map((message) => (
+                      <motion.div
+                        key={message.id}
+                        layout
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.24 }}
+                        className={`ai-message ai-message-${message.role}`}
+                      >
+                        {message.role === "assistant" && (
+                          <div className="ai-message-avatar">
+                            <RobotFace
+                              size={25}
+                              mood={
+                                message.streaming
+                                  ? message.content
+                                    ? "talking"
+                                    : "thinking"
+                                  : "idle"
+                              }
+                            />
+                          </div>
+                        )}
+
+                        <div
+                          className={`ai-message-content ${
+                            message.error ? "is-error" : ""
+                          }`}
+                        >
+                          {message.role === "assistant" &&
+                          message.streaming &&
+                          !message.content ? (
                             <span
-                              className="ai-source"
-                              key={source.title}
+                              className="ai-dots"
+                              aria-label="Thinking"
                             >
-                              <BookOpen size={11} />
-                              {source.title}
+                              <i />
+                              <i />
+                              <i />
                             </span>
-                          ))}
-                        </div>
-                      )}
+                          ) : (
+                            <p>
+                              {message.content}
+                              {message.streaming && (
+                                <span className="ai-caret" />
+                              )}
+                            </p>
+                          )}
 
-                      {message.note && (
-                        <small className="ai-note">
-                          {message.note}
-                        </small>
-                      )}
-                    </div>
-                  </motion.div>
-                ))}
-              </AnimatePresence>
+                          {message.sources?.length > 0 && (
+                            <div className="ai-sources">
+                              <span className="ai-sources-label">
+                                SOURCES
+                              </span>
+
+                              <div className="ai-source-list">
+                                {message.sources.map((source) => (
+                                  <span
+                                    className="ai-source"
+                                    key={source.title}
+                                  >
+                                    <BookOpen size={11} />
+                                    {source.title}
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+
+                          {message.note && (
+                            <small className="ai-note">
+                              {message.note}
+                            </small>
+                          )}
+                        </div>
+                      </motion.div>
+                    ))}
+                  </AnimatePresence>
+                </div>
+              )}
             </div>
 
-            {messages.length === 1 && !busy && (
-              <div className="ai-suggestions">
-                {suggestions.map((suggestion, index) => (
-                  <motion.button
-                    key={suggestion}
-                    type="button"
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.15 + index * 0.07 }}
-                    whileHover={{ y: -2 }}
-                    whileTap={{ scale: 0.97 }}
-                    onClick={() => ask(suggestion)}
-                  >
-                    {suggestion}
-                  </motion.button>
-                ))}
-              </div>
-            )}
-
-            <form
-              className="ai-form"
-              onSubmit={(event) => {
-                event.preventDefault();
-                ask(draft);
-              }}
-            >
-              <input
-                ref={inputRef}
-                value={draft}
-                onChange={(event) => setDraft(event.target.value)}
-                placeholder="Ask me anything about Sufiyan..."
-                maxLength={500}
-                aria-label="Ask Sufiyan AI a question"
-                disabled={busy}
-              />
-
-              <button
-                type="submit"
-                aria-label="Send question to Sufiyan AI"
-                disabled={busy || !draft.trim()}
+            {/* Composer */}
+            <div className="ai-composer-area">
+              <form
+                className="ai-composer"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  ask(draft);
+                }}
               >
-                {busy ? (
-                  <LoaderCircle className="ai-spin" size={17} />
-                ) : (
-                  <Send size={17} />
-                )}
-              </button>
-            </form>
-          </motion.div>
+                <input
+                  ref={inputRef}
+                  value={draft}
+                  onChange={(event) => setDraft(event.target.value)}
+                  placeholder="Ask anything about my work..."
+                  maxLength={500}
+                  aria-label="Ask Sufiyan AI a question"
+                  disabled={busy}
+                />
+
+                <button
+                  type="submit"
+                  aria-label="Send message"
+                  disabled={busy || !draft.trim()}
+                >
+                  {busy ? (
+                    <LoaderCircle className="ai-spin" size={17} />
+                  ) : (
+                    <Send size={16} />
+                  )}
+                </button>
+              </form>
+
+              <div className="ai-composer-caption">
+                <span>
+                  <Sparkles size={10} />
+                  Powered by Sufiyan AI
+                </span>
+                <span>AI can make mistakes</span>
+              </div>
+            </div>
+          </motion.section>
         )}
       </AnimatePresence>
 
-      <motion.button
-        type="button"
-        className="ai-launcher"
-        onClick={() => setOpen((value) => !value)}
-        aria-label={open ? "Close Sufiyan AI" : "Open Sufiyan AI"}
-        aria-expanded={open}
-        whileHover={{ scale: 1.06 }}
-        whileTap={{ scale: 0.94 }}
-      >
-        <span className="ai-launcher-ring" aria-hidden="true" />
-
-        {open ? (
-          <ChevronDown size={22} />
-        ) : (
-          <RobotFace
-            size={34}
-            mood={faceMood}
-            className="ai-launcher-face"
-          />
-        )}
-
-        {!open && (
-          <span className="ai-launcher-label">Sufiyan AI</span>
-        )}
-      </motion.button>
+      {/* Floating launcher */}
+<motion.button
+  type="button"
+  className={`ai-launcher ${open ? "ai-launcher-open" : ""}`}
+  onClick={() => setOpen((value) => !value)}
+  aria-label={open ? "Close Sufiyan AI" : "Open Sufiyan AI"}
+  aria-expanded={open}
+  whileHover={{ scale: 1.08 }}
+  whileTap={{ scale: 0.94 }}
+>
+  <span className="ai-launcher-aura" aria-hidden="true" />
+  <span className="ai-launcher-ring" aria-hidden="true" />
+  <span className="ai-launcher-robot">
+    {open ? (
+      <ChevronDown size={23} />
+    ) : (
+      <RobotFace size={58} mood={faceMood} className="ai-launcher-face" />
+    )}
+  </span>
+</motion.button>
     </div>
   );
 }
