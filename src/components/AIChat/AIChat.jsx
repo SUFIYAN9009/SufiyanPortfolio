@@ -15,8 +15,7 @@ import {
 import RobotFace from "./RobotFace.jsx";
 import "./AIChat.css";
 
-const API_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:3001";
+const API_URL = "";
 
 // Project actions are matched against the RAG source IDs.
 const PROJECT_LINKS = [
