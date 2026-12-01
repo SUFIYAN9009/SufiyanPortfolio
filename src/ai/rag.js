@@ -1,6 +1,10 @@
 
-import { pipeline } from "@huggingface/transformers";
+import { pipeline, env } from "@huggingface/transformers";
 import { portfolioKnowledge } from "./knowledge.js";
+// Vercel serverless cache configuration
+env.cacheDir = "/tmp/huggingface-transformers";
+env.useFSCache = true;
+env.useBrowserCache = false;
 
 // -----------------------------------------
 // CONFIGURATION
