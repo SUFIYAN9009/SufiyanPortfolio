@@ -771,3 +771,253 @@
     transition: none !important;
   }
 }
+
+/* =========================================
+   CONTACT SECTION — LIGHT THEME
+   Pearl White / Ocean Blue / Soft Violet
+========================================= */
+
+:root:not([data-theme="dark"]) .contact {
+  --contact-blue: #0284c7;
+  --contact-violet: #6366f1;
+  --contact-purple: #9333ea;
+  --contact-text: #10243b;
+  --contact-muted: #60758d;
+  --contact-border: rgba(55, 105, 155, 0.17);
+
+  color: var(--contact-text);
+  background:
+    radial-gradient(ellipse at 80% 22%, rgba(37, 99, 235, 0.09), transparent 40%),
+    radial-gradient(ellipse at 15% 85%, rgba(124, 58, 237, 0.07), transparent 42%),
+    linear-gradient(180deg, #edf4fa 0%, #e7f0f8 100%);
+}
+
+:root:not([data-theme="dark"]) .contact-grid {
+  background-image:
+    linear-gradient(rgba(51, 102, 153, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(51, 102, 153, 0.05) 1px, transparent 1px);
+}
+
+:root:not([data-theme="dark"]) .contact-glow-one {
+  background: #38bdf8;
+  opacity: 0.13;
+}
+
+:root:not([data-theme="dark"]) .contact-glow-two {
+  background: #8b5cf6;
+  opacity: 0.1;
+}
+
+/* Header */
+
+:root:not([data-theme="dark"]) .contact-eyebrow {
+  color: #0284c7;
+}
+
+:root:not([data-theme="dark"]) .contact-index {
+  color: #8194aa;
+}
+
+/* Introduction */
+
+:root:not([data-theme="dark"]) .contact-kicker {
+  color: #60758d;
+}
+
+:root:not([data-theme="dark"]) .contact-kicker svg {
+  color: #7c3aed;
+}
+
+:root:not([data-theme="dark"]) .contact-intro h2 {
+  color: #10243b;
+}
+
+:root:not([data-theme="dark"]) .contact-intro h2 span:not(.contact-outline-word) {
+  background: linear-gradient(100deg, #0284c7 5%, #6366f1 55%, #9333ea 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+:root:not([data-theme="dark"]) .contact-intro h2 .contact-outline-word {
+  color: #526dba;
+}
+
+:root:not([data-theme="dark"]) .contact-description {
+  color: #60758d;
+}
+
+/* Primary button */
+
+:root:not([data-theme="dark"]) .contact-primary-button {
+  border-color: rgba(2, 132, 199, 0.24);
+  color: #164263;
+  background: linear-gradient(
+    110deg,
+    rgba(37, 99, 235, 0.09),
+    rgba(124, 58, 237, 0.07)
+  );
+  box-shadow: 0 10px 30px rgba(39, 76, 112, 0.08);
+}
+
+:root:not([data-theme="dark"]) .contact-primary-button:hover {
+  border-color: rgba(2, 132, 199, 0.48);
+  background: linear-gradient(
+    110deg,
+    rgba(37, 99, 235, 0.15),
+    rgba(124, 58, 237, 0.12)
+  );
+}
+
+:root:not([data-theme="dark"]) .contact-button-icon {
+  color: #062238;
+  background: linear-gradient(135deg, #7dd3fc, #a5b4fc);
+}
+
+:root:not([data-theme="dark"]) .contact-note-line {
+  background: #9aabbd;
+}
+
+:root:not([data-theme="dark"]) .contact-note > span:last-child {
+  color: #8194aa;
+}
+
+/* Contact panel */
+
+:root:not([data-theme="dark"]) .contact-panel {
+  border-color: rgba(67, 119, 169, 0.2);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(56, 189, 248, 0.09), transparent 45%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(242, 247, 252, 0.97));
+  box-shadow:
+    0 25px 65px rgba(39, 76, 112, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+:root:not([data-theme="dark"]) .contact-panel::before {
+  background: linear-gradient(90deg, #0284c7, transparent);
+}
+
+:root:not([data-theme="dark"]) .contact-panel-label {
+  color: #71869e;
+}
+
+:root:not([data-theme="dark"]) .contact-panel-heading h3 {
+  color: #10243b;
+}
+
+:root:not([data-theme="dark"]) .contact-panel-symbol {
+  border-color: rgba(99, 102, 241, 0.2);
+  color: #6366f1;
+  background: rgba(99, 102, 241, 0.07);
+}
+
+/* Contact methods */
+
+:root:not([data-theme="dark"]) .contact-method {
+  border-color: rgba(67, 119, 169, 0.15);
+  color: #10243b;
+  background: rgba(255, 255, 255, 0.76);
+}
+
+:root:not([data-theme="dark"]) .contact-method:hover {
+  border-color: rgba(2, 132, 199, 0.35);
+  background: rgba(239, 248, 255, 0.98);
+  box-shadow: 0 8px 24px rgba(39, 76, 112, 0.09);
+}
+
+:root:not([data-theme="dark"]) .contact-method::before {
+  background: linear-gradient(#0284c7, #6366f1, #9333ea);
+}
+
+:root:not([data-theme="dark"]) .contact-method-icon {
+  border-color: rgba(2, 132, 199, 0.17);
+  color: #0284c7;
+  background: rgba(2, 132, 199, 0.07);
+}
+
+:root:not([data-theme="dark"]) .contact-method:hover .contact-method-icon {
+  color: #6366f1;
+  background: rgba(99, 102, 241, 0.09);
+}
+
+:root:not([data-theme="dark"]) .contact-method-label {
+  color: #8194aa;
+}
+
+:root:not([data-theme="dark"]) .contact-method-content strong {
+  color: #1c3854;
+}
+
+:root:not([data-theme="dark"]) .contact-method:hover .contact-method-content strong {
+  color: #0284c7;
+}
+
+:root:not([data-theme="dark"]) .contact-method-description {
+  color: #71869e;
+}
+
+:root:not([data-theme="dark"]) .contact-method-arrow {
+  color: #8194aa;
+}
+
+:root:not([data-theme="dark"]) .contact-method:hover .contact-method-arrow {
+  color: #0284c7;
+}
+
+/* Panel footer */
+
+:root:not([data-theme="dark"]) .contact-panel-footer {
+  border-top-color: rgba(67, 119, 169, 0.15);
+}
+
+:root:not([data-theme="dark"]) .contact-panel-footer > span:nth-child(2) {
+  color: #71869e;
+}
+
+:root:not([data-theme="dark"]) .contact-footer-dot {
+  background: #10b981;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+}
+
+:root:not([data-theme="dark"]) .contact-footer-line {
+  background: rgba(67, 119, 169, 0.16);
+}
+
+/* Closing area */
+
+:root:not([data-theme="dark"]) .contact-bottom {
+  border-top-color: rgba(67, 119, 169, 0.17);
+}
+
+:root:not([data-theme="dark"]) .contact-bottom-mark {
+  border-color: rgba(2, 132, 199, 0.2);
+  color: #0284c7;
+  background: rgba(2, 132, 199, 0.07);
+}
+
+:root:not([data-theme="dark"]) .contact-bottom-left strong {
+  color: #1c3854;
+}
+
+:root:not([data-theme="dark"]) .contact-bottom-left > div > span {
+  color: #71869e;
+}
+
+:root:not([data-theme="dark"]) .contact-bottom > a {
+  border-color: rgba(2, 132, 199, 0.24);
+  color: #0277b5;
+  background: rgba(2, 132, 199, 0.06);
+}
+
+:root:not([data-theme="dark"]) .contact-bottom > a:hover {
+  border-color: rgba(2, 132, 199, 0.45);
+  color: #075985;
+  background: rgba(2, 132, 199, 0.12);
+}
+
+/* Accessibility */
+
+:root:not([data-theme="dark"]) .contact a:focus-visible {
+  outline-color: #0284c7;
+}

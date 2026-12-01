@@ -628,3 +628,183 @@
     transition-duration: 0.01ms !important;
   }
 }
+/* =========================================
+   SKILLS SECTION — LIGHT THEME
+   Pearl White / Ocean Blue / Soft Violet
+========================================= */
+
+:root:not([data-theme="dark"]) .skills {
+  --s-bg: #edf4fa;
+  --s-blue: #0284c7;
+  --s-indigo: #6366f1;
+  --s-purple: #7c3aed;
+  --s-lavender: #9333ea;
+  --s-white: #142338;
+  --s-muted: #52647a;
+  --s-border: rgba(37, 99, 235, 0.16);
+
+  color: var(--s-white);
+  background:
+    radial-gradient(
+      ellipse at 82% 15%,
+      rgba(37, 99, 235, 0.10),
+      transparent 36%
+    ),
+    radial-gradient(
+      ellipse at 10% 90%,
+      rgba(91, 33, 182, 0.07),
+      transparent 40%
+    ),
+    var(--s-bg);
+}
+
+/* Background */
+
+:root:not([data-theme="dark"]) .skills::before {
+  background-image:
+    linear-gradient(rgba(37, 99, 235, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37, 99, 235, 0.055) 1px, transparent 1px);
+}
+
+:root:not([data-theme="dark"]) .skills::after {
+  background: rgba(124, 58, 237, 0.13);
+  opacity: 0.55;
+}
+
+/* Section header */
+
+:root:not([data-theme="dark"]) .skills-header {
+  border-bottom-color: rgba(37, 99, 235, 0.15);
+}
+
+:root:not([data-theme="dark"]) .skills-label {
+  color: #64748b;
+}
+
+:root:not([data-theme="dark"]) .skills-label::before {
+  background: #0284c7;
+  box-shadow: 0 0 10px rgba(2, 132, 199, 0.4);
+}
+
+:root:not([data-theme="dark"]) .skills-label::after {
+  border-color: rgba(2, 132, 199, 0.45);
+}
+
+:root:not([data-theme="dark"]) .skills-header h2 {
+  color: #142338;
+}
+
+:root:not([data-theme="dark"]) .skills-header h2 span {
+  background: linear-gradient(
+    100deg,
+    #0284c7 0%,
+    #4f46e5 38%,
+    #9333ea 72%,
+    #0284c7 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+:root:not([data-theme="dark"]) .skills-header > p {
+  color: #52647a;
+}
+
+/* Skill cards */
+
+:root:not([data-theme="dark"]) .skill-card {
+  border-color: rgba(100, 116, 139, 0.17);
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(56, 189, 248, 0.09),
+      transparent 38%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.97),
+      rgba(242, 248, 253, 0.98)
+    );
+  box-shadow:
+    0 15px 38px rgba(30, 64, 100, 0.08),
+    inset 0 1px rgba(255, 255, 255, 0.9);
+}
+
+:root:not([data-theme="dark"]) .skill-card::after {
+  background: radial-gradient(
+    circle,
+    rgba(99, 102, 241, 0.10),
+    transparent 70%
+  );
+}
+
+:root:not([data-theme="dark"]) .skill-card:hover {
+  border-color: rgba(2, 132, 199, 0.32);
+  box-shadow:
+    0 22px 48px rgba(30, 64, 100, 0.12),
+    0 0 24px rgba(56, 189, 248, 0.06);
+}
+
+/* Card number */
+
+:root:not([data-theme="dark"]) .skill-number {
+  border-color: rgba(99, 102, 241, 0.18);
+  background: rgba(99, 102, 241, 0.07);
+  color: #596780;
+}
+
+/* Skill icons */
+
+:root:not([data-theme="dark"]) .skill-icon {
+  border-color: rgba(2, 132, 199, 0.2);
+  background: linear-gradient(
+    145deg,
+    rgba(56, 189, 248, 0.12),
+    rgba(139, 92, 246, 0.10)
+  );
+  color: #0284c7;
+  box-shadow: inset 0 0 14px rgba(56, 189, 248, 0.035);
+}
+
+:root:not([data-theme="dark"]) .skill-card:hover .skill-icon {
+  color: #0369a1;
+  box-shadow:
+    inset 0 0 14px rgba(56, 189, 248, 0.06),
+    0 0 16px rgba(56, 189, 248, 0.14);
+}
+
+/* Card content */
+
+:root:not([data-theme="dark"]) .skill-card-content h3 {
+  color: #172b43;
+}
+
+:root:not([data-theme="dark"]) .skill-card-content > p {
+  color: #586b82;
+}
+
+/* Card divider */
+
+:root:not([data-theme="dark"]) .skill-card-content::after {
+  background: linear-gradient(
+    90deg,
+    rgba(100, 116, 139, 0.2),
+    rgba(100, 116, 139, 0.07),
+    transparent
+  );
+}
+
+/* Technology tags */
+
+:root:not([data-theme="dark"]) .skill-list span {
+  border-color: rgba(100, 116, 139, 0.16);
+  background: rgba(226, 237, 247, 0.72);
+  color: #40546d;
+}
+
+:root:not([data-theme="dark"]) .skill-list span:hover {
+  border-color: rgba(2, 132, 199, 0.3);
+  background: rgba(14, 165, 233, 0.09);
+  color: #0369a1;
+}

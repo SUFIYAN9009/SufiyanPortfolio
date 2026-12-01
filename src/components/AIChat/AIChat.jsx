@@ -3,17 +3,42 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   BookOpen,
-  ChevronDown,
   Cpu,
+  ExternalLink,
+  FolderOpen,
   LoaderCircle,
   Search,
   Send,
   Sparkles,
   X,
 } from "lucide-react";
-import { answerPortfolioQuestion } from "../../ai/model.js";
 import RobotFace from "./RobotFace.jsx";
 import "./AIChat.css";
+
+const API_URL =
+  import.meta.env.VITE_API_URL || "http://localhost:3001";
+
+// Project actions are matched against the RAG source IDs.
+const PROJECT_LINKS = [
+  {
+    sourcePrefix: "alfa",
+    slug: "alfa-lithium",
+    title: "ALFA Lithium Batteries",
+    liveUrl: "https://alfa-website-ecru.vercel.app",
+  },
+  {
+    sourcePrefix: "nutriai",
+    slug: "nutriai",
+    title: "NutriAI",
+    liveUrl: "https://nutriai-orcin.vercel.app/",
+  },
+  {
+    sourcePrefix: "e-commerce",
+    slug: "e-commerce",
+    title: "E-Commerce",
+    liveUrl: null,
+  },
+];
 
 const suggestions = [
   {
@@ -37,9 +62,11 @@ const suggestions = [
 ];
 
 const STEPS = [
-  { key: "search", label: "Searching knowledge", icon: Search },
-  { key: "model", label: "Processing", icon: Cpu },
-  { key: "write", label: "Preparing answer", icon: Sparkles },
+  {
+    key: "model",
+    label: "Searching portfolio and asking Gemini",
+    icon: Sparkles,
+  },
 ];
 
 let idCounter = 0;
@@ -51,7 +78,6 @@ export default function AIChat() {
   const [messages, setMessages] = useState([]);
   const [busy, setBusy] = useState(false);
   const [step, setStep] = useState(null);
-  const [download, setDownload] = useState(null);
   const [draft, setDraft] = useState("");
 
   const scrollRef = useRef(null);
@@ -87,6 +113,7 @@ export default function AIChat() {
 
     setDraft("");
     setBusy(true);
+    setStep("model");
 
     setMessages((current) => [
       ...current,
@@ -100,6 +127,7 @@ export default function AIChat() {
         role: "assistant",
         content: "",
         sources: [],
+        projectActions: [],
         streaming: true,
       },
     ]);
@@ -114,18 +142,61 @@ export default function AIChat() {
       );
 
     try {
-      const result = await answerPortfolioQuestion(question, {
-        onStatus: setStep,
-        onToken: (content) => patch({ content }),
-        onProgress: setDownload,
+      const response = await fetch(`${API_URL}/api/test`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ question }),
       });
 
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          result.message ||
+            result.error ||
+            "The AI assistant could not process your question."
+        );
+      }
+
+      // Preserve the source information returned by RAG.
+      const sources = (
+        result.retrieval?.sources || []
+      ).map((source) => ({
+        title: source.title,
+        source: source.id,
+      }));
+
+      // Match retrieved source IDs with known projects.
+      const projectActions = PROJECT_LINKS.filter((project) =>
+        sources.some((source) =>
+          source.source?.startsWith(project.sourcePrefix)
+        )
+      );
+
+      // Remove URLs from the answer because project buttons
+      // provide the actual clickable destinations.
+      const cleanAnswer = (result.answer || "")
+        .replace(/\[([^\]]+)\]\(https?:\/\/[^)]+\)/gi, "$1")
+        .replace(/https?:\/\/[^\s)]+/gi, "")
+        .replace(
+          /(?:you can )?(?:view|visit|explore|check out) (?:the )?(?:live )?(?:project|website|application) (?:here|at)\s*:?\s*\.?/gi,
+          ""
+        )
+        .replace(/[ \t]{2,}/g, " ")
+        .replace(/\s+([.,])/g, "$1")
+        .trim();
+
       patch({
-        content: result.answer,
-        sources: result.sources || [],
+        content:
+          cleanAnswer ||
+          "I couldn't generate an answer. Please try again.",
+        sources,
+        projectActions,
         streaming: false,
-        note: result.fallback
-          ? "This response was retrieved directly from the portfolio because the AI model was unavailable."
+        note: result.model
+          ? `Powered by ${result.model}`
           : null,
       });
     } catch (error) {
@@ -133,6 +204,7 @@ export default function AIChat() {
 
       patch({
         content:
+          error.message ||
           "I couldn't complete that request. Please try again in a moment.",
         streaming: false,
         error: true,
@@ -140,21 +212,14 @@ export default function AIChat() {
     } finally {
       setBusy(false);
       setStep(null);
-      setDownload(null);
     }
   }
 
-  const activeIndex = STEPS.findIndex((item) => item.key === step);
-
-  const isWriting = messages.some(
-    (message) => message.streaming && message.content
+  const activeIndex = STEPS.findIndex(
+    (item) => item.key === step
   );
 
-  const faceMood = busy
-    ? isWriting
-      ? "talking"
-      : "thinking"
-    : "idle";
+  const faceMood = busy ? "thinking" : "idle";
 
   return (
     <div className="ai-root">
@@ -172,7 +237,10 @@ export default function AIChat() {
               ease: [0.22, 1, 0.36, 1],
             }}
           >
-            <div className="ai-background-glow" aria-hidden="true" />
+            <div
+              className="ai-background-glow"
+              aria-hidden="true"
+            />
 
             {/* Header */}
             <header className="ai-header">
@@ -193,6 +261,16 @@ export default function AIChat() {
                   </div>
                 </div>
               </div>
+
+              <button
+                type="button"
+                className="ai-icon-button"
+                onClick={() => setOpen(false)}
+                aria-label="Close Sufiyan AI chat"
+                title="Close chat"
+              >
+                <X size={20} />
+              </button>
             </header>
 
             {/* Processing status */}
@@ -220,21 +298,6 @@ export default function AIChat() {
                     );
                   })}
                 </div>
-
-                {download !== null && (
-                  <div className="ai-download">
-                    <div className="ai-progress">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        animate={{ width: `${download}%` }}
-                        transition={{ duration: 0.3 }}
-                      />
-                    </div>
-                    <small>
-                      Preparing AI model · {download}%
-                    </small>
-                  </div>
-                )}
               </div>
             )}
 
@@ -299,7 +362,9 @@ export default function AIChat() {
                             <small>{suggestion.description}</small>
                           </span>
 
-                          <span className="ai-prompt-arrow">↗</span>
+                          <span className="ai-prompt-arrow">
+                            ↗
+                          </span>
                         </motion.button>
                       );
                     })}
@@ -323,9 +388,7 @@ export default function AIChat() {
                               size={25}
                               mood={
                                 message.streaming
-                                  ? message.content
-                                    ? "talking"
-                                    : "thinking"
+                                  ? "thinking"
                                   : "idle"
                               }
                             />
@@ -357,6 +420,53 @@ export default function AIChat() {
                             </p>
                           )}
 
+                          {/* Project action buttons */}
+                          {message.projectActions?.length > 0 && (
+                            <div className="ai-project-actions">
+                              {message.projectActions.map((project) => (
+                                <div
+                                  className="ai-project-action"
+                                  key={project.slug}
+                                >
+                                  {project.liveUrl && (
+                                    <a
+                                      href={project.liveUrl}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="ai-project-button ai-project-live"
+                                    >
+                                      <ExternalLink size={14} />
+                                      VISIT LIVE PROJECT
+                                    </a>
+                                  )}
+
+                                  <button
+                                    type="button"
+                                    className="ai-project-button ai-project-portfolio"
+                                    onClick={() => {
+                                      window.dispatchEvent(
+                                        new CustomEvent(
+                                          "portfolio:show-project",
+                                          {
+                                            detail: {
+                                              slug: project.slug,
+                                            },
+                                          }
+                                        )
+                                      );
+
+                                      setOpen(false);
+                                    }}
+                                  >
+                                    <FolderOpen size={14} />
+                                   VIEW PROJECT
+                                  </button>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+
+                          {/* RAG sources */}
                           {message.sources?.length > 0 && (
                             <div className="ai-sources">
                               <span className="ai-sources-label">
@@ -367,7 +477,7 @@ export default function AIChat() {
                                 {message.sources.map((source) => (
                                   <span
                                     className="ai-source"
-                                    key={source.title}
+                                    key={source.source || source.title}
                                   >
                                     <BookOpen size={11} />
                                     {source.title}
@@ -402,7 +512,9 @@ export default function AIChat() {
                 <input
                   ref={inputRef}
                   value={draft}
-                  onChange={(event) => setDraft(event.target.value)}
+                  onChange={(event) =>
+                    setDraft(event.target.value)
+                  }
                   placeholder="Ask anything about my work..."
                   maxLength={500}
                   aria-label="Ask Sufiyan AI a question"
@@ -415,7 +527,10 @@ export default function AIChat() {
                   disabled={busy || !draft.trim()}
                 >
                   {busy ? (
-                    <LoaderCircle className="ai-spin" size={17} />
+                    <LoaderCircle
+                      className="ai-spin"
+                      size={17}
+                    />
                   ) : (
                     <Send size={16} />
                   )}
@@ -425,8 +540,9 @@ export default function AIChat() {
               <div className="ai-composer-caption">
                 <span>
                   <Sparkles size={10} />
-                  Powered by Sufiyan AI
+                  Powered by Gemini
                 </span>
+
                 <span>AI can make mistakes</span>
               </div>
             </div>
@@ -434,26 +550,34 @@ export default function AIChat() {
         )}
       </AnimatePresence>
 
-      {/* Floating launcher */}
-<motion.button
-  type="button"
-  className={`ai-launcher ${open ? "ai-launcher-open" : ""}`}
-  onClick={() => setOpen((value) => !value)}
-  aria-label={open ? "Close Sufiyan AI" : "Open Sufiyan AI"}
-  aria-expanded={open}
-  whileHover={{ scale: 1.08 }}
-  whileTap={{ scale: 0.94 }}
->
-  <span className="ai-launcher-aura" aria-hidden="true" />
-  <span className="ai-launcher-ring" aria-hidden="true" />
-  <span className="ai-launcher-robot">
-    {open ? (
-      <ChevronDown size={23} />
-    ) : (
-      <RobotFace size={58} mood={faceMood} className="ai-launcher-face" />
-    )}
-  </span>
-</motion.button>
+      {/* Floating robot launcher */}
+      <motion.button
+        type="button"
+        className="ai-launcher"
+        onClick={() => setOpen((value) => !value)}
+        aria-label={open ? "Reopen Sufiyan AI" : "Open Sufiyan AI"}
+        aria-expanded={open}
+        whileHover={{ scale: 1.08 }}
+        whileTap={{ scale: 0.94 }}
+      >
+        <span
+          className="ai-launcher-aura"
+          aria-hidden="true"
+        />
+
+        <span
+          className="ai-launcher-ring"
+          aria-hidden="true"
+        />
+
+        <span className="ai-launcher-robot">
+          <RobotFace
+            size={58}
+            mood={faceMood}
+            className="ai-launcher-face"
+          />
+        </span>
+      </motion.button>
     </div>
   );
 }

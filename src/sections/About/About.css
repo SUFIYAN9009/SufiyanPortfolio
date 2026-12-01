@@ -926,3 +926,247 @@
     transition-duration: 0.01ms !important;
   }
 }
+/* =========================================
+   ABOUT SECTION — LIGHT THEME
+   Pearl White / Ocean Blue / Soft Violet
+========================================= */
+
+:root:not([data-theme="dark"]) .about {
+  --about-bg: #edf4fa;
+  --about-blue: #0284c7;
+  --about-indigo: #6366f1;
+  --about-purple: #7c3aed;
+  --about-lavender: #9333ea;
+  --about-border: rgba(37, 99, 235, 0.16);
+  --about-muted: #52647a;
+  --about-text: #142338;
+
+  color: var(--about-text);
+  background:
+    radial-gradient(
+      ellipse at 82% 20%,
+      rgba(37, 99, 235, 0.10),
+      transparent 36%
+    ),
+    radial-gradient(
+      ellipse at 12% 85%,
+      rgba(124, 58, 237, 0.07),
+      transparent 38%
+    ),
+    var(--about-bg);
+}
+
+/* Background grid and glows */
+
+:root:not([data-theme="dark"]) .about-grid {
+  background-image:
+    linear-gradient(rgba(37, 99, 235, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37, 99, 235, 0.055) 1px, transparent 1px);
+}
+
+:root:not([data-theme="dark"]) .about-glow-one {
+  background: rgba(37, 99, 235, 0.22);
+  opacity: 0.22;
+}
+
+:root:not([data-theme="dark"]) .about-glow-two {
+  background: rgba(124, 58, 237, 0.16);
+  opacity: 0.2;
+}
+
+/* Section header */
+
+:root:not([data-theme="dark"]) .about-label {
+  border-color: rgba(2, 132, 199, 0.25);
+  background: rgba(14, 165, 233, 0.08);
+  color: #0369a1;
+  box-shadow: 0 0 20px rgba(14, 165, 233, 0.06);
+}
+
+:root:not([data-theme="dark"]) .about-label::before {
+  background: #0284c7;
+  box-shadow: 0 0 10px rgba(2, 132, 199, 0.45);
+}
+
+:root:not([data-theme="dark"]) .about-label::after {
+  border-color: rgba(2, 132, 199, 0.45);
+}
+
+:root:not([data-theme="dark"]) .about-header-note {
+  color: #71839a;
+}
+
+:root:not([data-theme="dark"]) .about-line {
+  background: rgba(37, 99, 235, 0.15);
+}
+
+/* Left title */
+
+:root:not([data-theme="dark"]) .about-title::before {
+  border-color: rgba(99, 102, 241, 0.16);
+  background: radial-gradient(
+    circle,
+    rgba(14, 165, 233, 0.09),
+    transparent 70%
+  );
+}
+
+:root:not([data-theme="dark"]) .about-kicker {
+  border-color: rgba(99, 102, 241, 0.22);
+  background: linear-gradient(
+    110deg,
+    rgba(219, 234, 254, 0.9),
+    rgba(237, 233, 254, 0.85)
+  );
+  color: #4338ca;
+}
+
+:root:not([data-theme="dark"]) .about-kicker-dot {
+  background: #8b5cf6;
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.4);
+}
+
+:root:not([data-theme="dark"]) .about-kicker-dot::after {
+  border-color: rgba(139, 92, 246, 0.4);
+}
+
+:root:not([data-theme="dark"]) .about-title h2 {
+  color: #142338;
+}
+
+:root:not([data-theme="dark"]) .about-title h2 span {
+  background: linear-gradient(
+    100deg,
+    #0284c7 0%,
+    #4f46e5 42%,
+    #9333ea 76%,
+    #0284c7 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+:root:not([data-theme="dark"]) .about-title-note {
+  color: #52647a;
+}
+
+/* Main content panel */
+
+:root:not([data-theme="dark"]) .about-content {
+  border-color: rgba(100, 116, 139, 0.18);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.96),
+    rgba(243, 248, 253, 0.97)
+  );
+  box-shadow:
+    0 22px 55px rgba(30, 64, 100, 0.09),
+    inset 0 1px rgba(255, 255, 255, 0.9);
+}
+
+:root:not([data-theme="dark"]) .about-content::after {
+  background: radial-gradient(
+    circle,
+    rgba(99, 102, 241, 0.10),
+    transparent 70%
+  );
+  opacity: 0.7;
+}
+
+:root:not([data-theme="dark"]) .about-content:hover {
+  border-color: rgba(2, 132, 199, 0.3);
+  box-shadow:
+    0 28px 60px rgba(30, 64, 100, 0.12),
+    0 0 28px rgba(14, 165, 233, 0.06);
+}
+
+/* Content index */
+
+:root:not([data-theme="dark"]) .about-content-index {
+  border-color: rgba(99, 102, 241, 0.17);
+  background: rgba(99, 102, 241, 0.06);
+  color: #58677f;
+}
+
+/* Paragraphs */
+
+:root:not([data-theme="dark"]) .about-lead {
+  color: #172b43;
+}
+
+:root:not([data-theme="dark"]) .about-content > p:not(.about-lead) {
+  color: #52647a;
+}
+
+/* Highlight cards */
+
+:root:not([data-theme="dark"]) .about-highlight {
+  border-color: rgba(100, 116, 139, 0.16);
+  background: rgba(237, 245, 252, 0.85);
+}
+
+:root:not([data-theme="dark"]) .about-highlight::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.8),
+    transparent
+  );
+}
+
+:root:not([data-theme="dark"]) .about-highlight:hover {
+  border-color: rgba(2, 132, 199, 0.3);
+  background: rgba(224, 240, 252, 0.95);
+  box-shadow:
+    0 12px 28px rgba(30, 64, 100, 0.09),
+    0 0 18px rgba(14, 165, 233, 0.05);
+}
+
+/* Highlight icons */
+
+:root:not([data-theme="dark"]) .about-highlight-icon {
+  border-color: rgba(2, 132, 199, 0.2);
+  background: linear-gradient(
+    145deg,
+    rgba(14, 165, 233, 0.12),
+    rgba(139, 92, 246, 0.10)
+  );
+  color: #0284c7;
+}
+
+:root:not([data-theme="dark"]) .about-highlight-icon::after {
+  border-color: rgba(2, 132, 199, 0.3);
+}
+
+:root:not([data-theme="dark"]) .about-highlight:hover .about-highlight-icon {
+  box-shadow: 0 0 16px rgba(2, 132, 199, 0.16);
+}
+
+/* Highlight text */
+
+:root:not([data-theme="dark"]) .about-highlight h3 {
+  color: #172b43;
+}
+
+:root:not([data-theme="dark"]) .about-highlight p {
+  color: #607187;
+}
+
+:root:not([data-theme="dark"]) .about-highlight-arrow {
+  color: #8493a8;
+}
+
+:root:not([data-theme="dark"]) .about-highlight:hover .about-highlight-arrow {
+  color: #0284c7;
+}
+
+/* CTA remains vibrant in both themes */
+
+:root:not([data-theme="dark"]) .about-link {
+  color: #ffffff;
+}
+
+:root:not([data-theme="dark"]) .about-link:focus-visible {
+  outline-color: #0284c7;
+}

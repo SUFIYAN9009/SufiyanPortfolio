@@ -2,6 +2,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import CustomCursor from "./components/CustomCursor/CustomCursor";
+import FloatingControls from "./components/FloatingControls/FloatingControls";
 
 import Hero from "./sections/Hero/Hero";
 import About from "./sections/About/About";
@@ -32,6 +33,7 @@ function AppLayout() {
   return (
     <div className="app">
       <CustomCursor />
+      <FloatingControls />
 
       <main>
         <Routes>

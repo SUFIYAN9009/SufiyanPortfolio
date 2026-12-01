@@ -1328,3 +1328,100 @@
     animation: none !important;
   }
 }
+
+/* Keep the cursor visible inside Sufiyan AI */
+.ai-root,
+.ai-root * {
+  cursor: auto;
+}
+
+.ai-root button,
+.ai-root a {
+  cursor: pointer;
+}
+
+.ai-root input,
+.ai-root textarea {
+  cursor: text;
+}
+
+/* Minimal white close icon */
+.ai-header .ai-icon-button {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
+  padding: 6px;
+}
+
+.ai-header .ai-icon-button svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+.ai-header .ai-icon-button:hover {
+  background: transparent !important;
+  color: #38bdf8 !important;
+}
+
+.ai-header .ai-icon-button:hover svg {
+  stroke: #38bdf8 !important;
+}
+.ai-project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.ai-project-action {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.ai-project-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* Electric cyan — Visit Live Project */
+.ai-project-live {
+  color: #06111f;
+  background: linear-gradient(135deg, #38bdf8, #22d3ee);
+  border: 1px solid #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.15);
+}
+
+.ai-project-live:hover {
+  color: #020817;
+  background: linear-gradient(135deg, #7dd3fc, #67e8f9);
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.35);
+  transform: translateY(-2px);
+}
+
+/* Violet — View in Portfolio */
+.ai-project-portfolio {
+  color: #c4b5fd;
+  background: rgba(139, 92, 246, 0.12);
+  border: 1px solid rgba(167, 139, 250, 0.55);
+}
+
+.ai-project-portfolio:hover {
+  color: #ffffff;
+  background: rgba(139, 92, 246, 0.28);
+  border-color: #a78bfa;
+  box-shadow: 0 0 13px rgba(139, 92, 246, 0.2);
+  transform: translateY(-2px);
+}

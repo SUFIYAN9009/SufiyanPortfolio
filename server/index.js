@@ -2,6 +2,7 @@
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
+import { performance } from "node:perf_hooks";
 import { GoogleGenAI } from "@google/genai";
 import { retrievePortfolioContext } from "../src/ai/rag.js";
 
@@ -46,6 +47,8 @@ app.get("/api/health", (req, res) => {
 });
 
 app.post("/api/test", async (req, res) => {
+  const requestStart = performance.now();
+
   try {
     const { question } = req.body;
 
@@ -55,15 +58,35 @@ app.post("/api/test", async (req, res) => {
       });
     }
 
-    const retrievedChunks = await retrievePortfolioContext(
-      question.trim()
+    const cleanQuestion = question.trim();
+
+    // STEP 1: Measure retrieval time
+    const retrievalStart = performance.now();
+
+    const retrievedChunks = await retrievePortfolioContext(cleanQuestion);
+
+    const retrievalTime = Math.round(
+      performance.now() - retrievalStart
     );
 
     if (retrievedChunks.length === 0) {
+      const totalTime = Math.round(
+        performance.now() - requestStart
+      );
+
+      console.log(
+        `Retrieval: ${retrievalTime}ms | Gemini: 0ms | Total: ${totalTime}ms`
+      );
+
       return res.json({
         answer:
           "I couldn't find relevant information about that in Sufiyan's portfolio. Please contact Sufiyan at satkhanhello32199@gmail.com for more details.",
         model: MODEL,
+        timing: {
+          retrievalMs: retrievalTime,
+          geminiMs: 0,
+          totalMs: totalTime,
+        },
         retrieval: {
           strategy: "hybrid",
           chunksFound: 0,
@@ -79,51 +102,95 @@ app.post("/api/test", async (req, res) => {
       )
       .join("\n\n");
 
-   let response;
+    // STEP 2: Measure Gemini response time
+    const geminiStart = performance.now();
 
-for (let attempt = 1; attempt <= 3; attempt++) {
-  try {
-    response = await ai.models.generateContent({
-      model: MODEL,
-      contents: `
+    let response;
+
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        response = await ai.models.generateContent({
+          model: MODEL,
+          contents: `
 Retrieved portfolio context:
 
 ${context}
 
 Visitor question:
-${question.trim()}
+${cleanQuestion}
 `,
-      config: {
-        systemInstruction: SYSTEM_INSTRUCTION,
-        temperature: 0.2,
-        maxOutputTokens: 400,
-      },
-    });
+          config: {
+            systemInstruction: SYSTEM_INSTRUCTION,
+            temperature: 0.2,
+            maxOutputTokens: 400,
+          },
+        });
 
-    break;
-  } catch (error) {
-    const retryable = [429, 500, 502, 503, 504].includes(
-      Number(error.status)
-    );
+        break;
+      } catch (error) {
+        const status = Number(error.status);
 
-    if (!retryable || attempt === 3) {
-      throw error;
+        const errorMessage = String(
+          error.message || ""
+        ).toLowerCase();
+
+        const quotaExceeded =
+          status === 429 ||
+          errorMessage.includes("resource_exhausted") ||
+          errorMessage.includes("quota exceeded");
+
+        // Do not retry quota errors.
+        if (quotaExceeded) {
+          console.error("Gemini quota/rate limit reached.");
+
+          return res.status(503).json({
+            error: "AI assistant usage limit reached.",
+            code: "GEMINI_DAILY_QUOTA_EXCEEDED",
+            message:
+              "Please try again later. The AI assistant has reached its usage limit.",
+          });
+        }
+
+        // Retry only temporary server errors, once.
+        const retryable = [500, 502, 503, 504].includes(status);
+
+        if (!retryable || attempt === 2) {
+          throw error;
+        }
+
+        console.log("Gemini temporary server error. Retrying once...");
+
+        await new Promise((resolve) =>
+          setTimeout(resolve, 1000)
+        );
+      }
     }
 
-    console.log(
-      `Gemini temporarily unavailable. Retry ${attempt}/2...`
+    const geminiTime = Math.round(
+      performance.now() - geminiStart
     );
 
-    await new Promise((resolve) =>
-      setTimeout(resolve, attempt * 2000)
+    const totalTime = Math.round(
+      performance.now() - requestStart
     );
-  }
-}
+
+    // STEP 3: Print performance measurements
+    console.log("--------------------------------");
+    console.log(`Retrieval time: ${retrievalTime}ms`);
+    console.log(`Gemini time:    ${geminiTime}ms`);
+    console.log(`Total time:     ${totalTime}ms`);
+    console.log("--------------------------------");
+
     res.json({
       answer:
         response.text ||
         "Gemini returned an empty response.",
       model: MODEL,
+      timing: {
+        retrievalMs: retrievalTime,
+        geminiMs: geminiTime,
+        totalMs: totalTime,
+      },
       retrieval: {
         strategy: "semantic + BM25",
         chunksFound: retrievedChunks.length,

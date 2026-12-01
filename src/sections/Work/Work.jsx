@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import "./Work.css";
@@ -46,6 +47,29 @@ const projects = [
       { src: "/images/projects/contact.jpg", label: "CONTACT" },
     ],
   },
+  {
+    slug: "nutriai",
+    number: "03",
+    category: "AI DIET PLANNING APPLICATION",
+    title: "NutriAI",
+    titleAccent: "Diet Planner.",
+    previewName: "nutriai-diet-planner",
+    description:
+      "NutriAI is a React-based diet planning application designed to make personalized diet planning simple and accessible. It features a welcoming home page, an interactive diet planner, and a results interface that helps users explore diet plans based on their needs.",
+    technologies: ["React", "JavaScript", "CSS3", "AI-Powered Planning"],
+    type: "03",
+    status: "LIVE",
+    liveUrl: "https://nutriai-orcin.vercel.app/",
+    images: [
+      { src: "/images/projects/di1.jpg", label: "HOME" },
+      { src: "/images/projects/di2.jpg", label: "DIET PLANNER" },
+      { src: "/images/projects/di3.jpg", label: "DIET PLAN" },
+      { src: "/images/projects/di4.jpg", label: "DIET PLAN" },
+      { src: "/images/projects/di5.jpg", label: "DIET PLAN" },
+      { src: "/images/projects/di6.jpg", label: "DIET PLAN" },
+      { src: "/images/projects/di7.jpg", label: "DIET PLAN" },
+    ],
+  },
 ];
 
 const AUTO_SLIDE_DELAY = 3000;
@@ -56,7 +80,9 @@ function ProjectVisual({ project }) {
 
   const images = project.images || [];
   const activeImage = images[currentImage];
-  const imageError = activeImage ? failedImages.includes(activeImage.src) : false;
+  const imageError = activeImage
+    ? failedImages.includes(activeImage.src)
+    : false;
 
   useEffect(() => {
     setCurrentImage(0);
@@ -70,7 +96,9 @@ function ProjectVisual({ project }) {
 
   const previousImage = () => {
     if (!images.length) return;
-    setCurrentImage((current) => (current - 1 + images.length) % images.length);
+    setCurrentImage(
+      (current) => (current - 1 + images.length) % images.length
+    );
   };
 
   const handleImageError = (src) => {
@@ -83,19 +111,16 @@ function ProjectVisual({ project }) {
     return (
       <div className="ecommerce-preview">
         <div className="ecommerce-grid" />
-
         <div className="ecommerce-top">
           <span>FULL STACK</span>
           <span>
             {project.number} / {String(projects.length).padStart(2, "0")}
           </span>
         </div>
-
         <div className="ecommerce-center">
           <span className="ecommerce-outline">SHOP</span>
           <span className="ecommerce-solid">E-COMMERCE</span>
         </div>
-
         <div className="ecommerce-bottom">
           <span>PYTHON / DJANGO / REACT</span>
           <span>WEB APPLICATION</span>
@@ -145,7 +170,9 @@ function ProjectVisual({ project }) {
             <span>
               {project.title} {project.titleAccent}
             </span>
-            <span>{activeImage?.label || "SCREENSHOT"} PREVIEW UNAVAILABLE</span>
+            <span>
+              {activeImage?.label || "SCREENSHOT"} PREVIEW UNAVAILABLE
+            </span>
             <span className="preview-fallback-hint">
               Check the image filename and public folder path.
             </span>
@@ -222,55 +249,147 @@ function ProjectVisual({ project }) {
 
 function Work() {
   const total = projects.length;
+
   const [activeProject, setActiveProject] = useState(0);
   const [direction, setDirection] = useState(1);
   const [isPaused, setIsPaused] = useState(false);
+  const [isProjectLocked, setIsProjectLocked] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [touchStartX, setTouchStartX] = useState(null);
+
+  const projectCardRef = useRef(null);
+  const pendingScrollRef = useRef(false);
 
   const project = projects[activeProject];
   const nextProject = projects[(activeProject + 1) % total];
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const mediaQuery = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
 
-    const updateMotionPreference = () => setReducedMotion(mediaQuery.matches);
+    const updateMotionPreference = () => {
+      setReducedMotion(mediaQuery.matches);
+    };
 
     updateMotionPreference();
     mediaQuery.addEventListener("change", updateMotionPreference);
 
-    return () => mediaQuery.removeEventListener("change", updateMotionPreference);
+    return () => {
+      mediaQuery.removeEventListener("change", updateMotionPreference);
+    };
   }, []);
 
   const showProject = (index) => {
     const nextIndex = (index + total) % total;
+
     if (nextIndex === activeProject) return;
 
     setDirection(nextIndex > activeProject ? 1 : -1);
     setActiveProject(nextIndex);
   };
 
+  // Receive project navigation requests from the AI chatbot.
+  useEffect(() => {
+    const handleShowProject = (event) => {
+      const { slug } = event.detail || {};
+
+      const projectIndex = projects.findIndex(
+        (item) => item.slug === slug
+      );
+
+      if (projectIndex === -1) return;
+
+      setDirection(projectIndex > activeProject ? 1 : -1);
+
+      // Stop automatic carousel switching.
+      setIsPaused(true);
+      setIsProjectLocked(true);
+
+      pendingScrollRef.current = true;
+
+      setActiveProject(projectIndex);
+
+      // If this project is already visible, scroll directly to it.
+      if (projectIndex === activeProject) {
+        pendingScrollRef.current = false;
+
+        projectCardRef.current?.scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+        });
+      }
+    };
+
+    window.addEventListener(
+      "portfolio:show-project",
+      handleShowProject
+    );
+
+    return () => {
+      window.removeEventListener(
+        "portfolio:show-project",
+        handleShowProject
+      );
+    };
+  }, [activeProject]);
+
+  // Scroll to the newly selected project after React renders it.
+  useEffect(() => {
+    if (!pendingScrollRef.current) return;
+
+    pendingScrollRef.current = false;
+
+    const timer = window.setTimeout(() => {
+      projectCardRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
+    }, 150);
+
+    return () => window.clearTimeout(timer);
+  }, [activeProject]);
+
   const showPrevious = () => {
     setDirection(-1);
-    setActiveProject((current) => (current - 1 + total) % total);
+    setActiveProject(
+      (current) => (current - 1 + total) % total
+    );
   };
 
   const showNext = () => {
     setDirection(1);
-    setActiveProject((current) => (current + 1) % total);
+    setActiveProject(
+      (current) => (current + 1) % total
+    );
   };
 
-  // Auto-rotate every 3 seconds. The timer restarts whenever the project changes.
+  // Automatic carousel runs only until a chatbot project is selected.
   useEffect(() => {
-    if (isPaused || reducedMotion || total < 2) return undefined;
+    if (
+      isPaused ||
+      isProjectLocked ||
+      reducedMotion ||
+      total < 2
+    ) {
+      return undefined;
+    }
 
     const timer = window.setTimeout(() => {
       setDirection(1);
-      setActiveProject((current) => (current + 1) % total);
+      setActiveProject(
+        (current) => (current + 1) % total
+      );
     }, AUTO_SLIDE_DELAY);
 
     return () => window.clearTimeout(timer);
-  }, [isPaused, reducedMotion, activeProject, total]);
+  }, [
+    isPaused,
+    isProjectLocked,
+    reducedMotion,
+    activeProject,
+    total,
+  ]);
 
   const handleKeyDown = (event) => {
     if (event.key === "ArrowRight") showNext();
@@ -284,7 +403,8 @@ function Work() {
   const handleTouchEnd = (event) => {
     if (touchStartX === null) return;
 
-    const delta = event.changedTouches[0].clientX - touchStartX;
+    const delta =
+      event.changedTouches[0].clientX - touchStartX;
 
     if (Math.abs(delta) > 50) {
       if (delta < 0) showNext();
@@ -301,7 +421,11 @@ function Work() {
   };
 
   return (
-    <section className="work" id="work" onKeyDown={handleKeyDown}>
+    <section
+      className="work"
+      id="work"
+      onKeyDown={handleKeyDown}
+    >
       <div className="work-grid" aria-hidden="true" />
       <div className="work-glow-one" aria-hidden="true" />
       <div className="work-glow-two" aria-hidden="true" />
@@ -309,13 +433,20 @@ function Work() {
       <div className="work-container">
         <motion.div
           className="work-header"
-          initial={reducedMotion ? false : { opacity: 0, y: 25 }}
+          initial={
+            reducedMotion ? false : { opacity: 0, y: 25 }
+          }
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: reducedMotion ? 0 : 0.6 }}
+          transition={{
+            duration: reducedMotion ? 0 : 0.6,
+          }}
         >
           <div>
-            <span className="work-label">SELECTED PROJECTS</span>
+            <span className="work-label">
+              SELECTED PROJECTS
+            </span>
+
             <h2>
               WHAT I'VE
               <br />
@@ -324,8 +455,8 @@ function Work() {
           </div>
 
           <p>
-            A selection of real projects built with modern technologies and
-            practical solutions.
+            A selection of real projects built with modern
+            technologies and practical solutions.
           </p>
         </motion.div>
 
@@ -340,33 +471,52 @@ function Work() {
         >
           <AnimatePresence initial={false} mode="wait">
             <motion.article
+              ref={projectCardRef}
               className="project"
               key={project.number}
               initial={
                 reducedMotion
                   ? { opacity: 1 }
-                  : { opacity: 0, x: direction * 90, scale: 0.98 }
+                  : {
+                      opacity: 0,
+                      x: direction * 90,
+                      scale: 0.98,
+                    }
               }
-              animate={{ opacity: 1, x: 0, scale: 1 }}
+              animate={{
+                opacity: 1,
+                x: 0,
+                scale: 1,
+              }}
               exit={
                 reducedMotion
                   ? { opacity: 0 }
-                  : { opacity: 0, x: direction * -90, scale: 0.98 }
+                  : {
+                      opacity: 0,
+                      x: direction * -90,
+                      scale: 0.98,
+                    }
               }
               transition={{
                 duration: reducedMotion ? 0 : 0.6,
                 ease: [0.22, 1, 0.36, 1],
               }}
             >
-              <div className="project-number">{project.number}</div>
+              <div className="project-number">
+                {project.number}
+              </div>
 
-              <div className={`project-visual project-visual-${project.type}`}>
+              <div
+                className={`project-visual project-visual-${project.type}`}
+              >
                 <ProjectVisual project={project} />
               </div>
 
               <div className="project-info">
                 <div className="project-meta">
-                  <span className="project-category">{project.category}</span>
+                  <span className="project-category">
+                    {project.category}
+                  </span>
 
                   <span
                     className={`project-status project-status-${project.status
@@ -411,28 +561,48 @@ function Work() {
 
         <div className="project-carousel-controls">
           {!reducedMotion && (
-            <span className="work-progress" aria-hidden="true">
+            <span
+              className="work-progress"
+              aria-hidden="true"
+            >
               <span
                 key={`${activeProject}-${isPaused}`}
                 className="work-progress-fill"
                 style={{
                   animationDuration: `${AUTO_SLIDE_DELAY}ms`,
-                  animationPlayState: isPaused ? "paused" : "running",
+                  animationPlayState:
+                    isPaused || isProjectLocked
+                      ? "paused"
+                      : "running",
                 }}
               />
             </span>
           )}
 
-          <div className="project-carousel-count" aria-live="polite">
-            <span>{String(activeProject + 1).padStart(2, "0")}</span>
+          <div
+            className="project-carousel-count"
+            aria-live="polite"
+          >
+            <span>
+              {String(activeProject + 1).padStart(2, "0")}
+            </span>
+
             <span className="project-carousel-divider" />
-            <span>{String(total).padStart(2, "0")}</span>
+
+            <span>
+              {String(total).padStart(2, "0")}
+            </span>
+
             <span className="work-next">
               Up next: <strong>{nextProject.title}</strong>
             </span>
           </div>
 
-          <div className="project-carousel-dots" role="group" aria-label="Choose a project">
+          <div
+            className="project-carousel-dots"
+            role="group"
+            aria-label="Choose a project"
+          >
             {projects.map((item, index) => (
               <button
                 key={item.number}
@@ -450,11 +620,19 @@ function Work() {
           </div>
 
           <div className="project-carousel-arrows">
-            <button type="button" onClick={showPrevious} aria-label="Previous project">
+            <button
+              type="button"
+              onClick={showPrevious}
+              aria-label="Previous project"
+            >
               <ArrowLeft size={18} />
             </button>
 
-            <button type="button" onClick={showNext} aria-label="Next project">
+            <button
+              type="button"
+              onClick={showNext}
+              aria-label="Next project"
+            >
               <ArrowRight size={18} />
             </button>
           </div>
@@ -465,9 +643,12 @@ function Work() {
           initial={reducedMotion ? false : { opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: reducedMotion ? 0 : 0.6 }}
+          transition={{
+            duration: reducedMotion ? 0 : 0.6,
+          }}
         >
           <span>MORE PROJECTS COMING SOON</span>
+
           <a href="#contact">
             START A PROJECT
             <span aria-hidden="true">↗</span>

@@ -12,6 +12,7 @@ import {
   Braces,
 } from "lucide-react";
 import "./Hero.css";
+import FloatingControls from "../../components/FloatingControls/FloatingControls";
 
 const technologies = [
   { name: "Python", type: "Backend", badge: "Py", accent: "#3776ab" },
@@ -105,23 +106,26 @@ function Hero() {
 
   return (
     <section className="hero" id="home">
+      <FloatingControls />
       <div className="hero-background" aria-hidden="true">
         <div className="hero-grid" />
         <div className="hero-glow hero-glow-one" />
         <div className="hero-glow hero-glow-two" />
         <div className="hero-glow hero-glow-three" />
       </div>
-
       <div className="hero-container">
-        {/* NAME */}
-        <motion.div
-          className="hero-topline"
-          initial={{ opacity: 0, y: -12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
-          <span>SUFIYAN</span>
-        </motion.div>
+{/* PREMIUM PERSONAL BRAND */}
+<motion.div
+  className="hero-topline"
+  initial={{ opacity: 0, y: -18 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.8, ease: "easeOut" }}
+>
+  <div className="hero-name-wrap">
+    <span className="hero-name">SUFIYAN</span>
+    <span className="hero-name-dot">.</span>
+  </div>
+</motion.div>
 
         {/* MAIN HERO */}
         <div className="hero-main">
