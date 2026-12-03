@@ -3,18 +3,16 @@ import { useState } from "react";
 import emailjs from "@emailjs/browser";
 import { motion } from "framer-motion";
 import {
-  ArrowDownRight,
   ArrowUpRight,
-  Mail,
-  MessageCircle,
-  Code2,
-  BriefcaseBusiness,
-  Sparkles,
-  Send,
-  LoaderCircle,
+  CalendarDays,
   CheckCircle2,
   AlertCircle,
+  LoaderCircle,
+  Mail,
+  MessageCircle,
 } from "lucide-react";
+
+import { Github, Linkedin } from "lucide-brands";
 import "./Contact.css";
 
 const EMAILJS_SERVICE_ID = "service_0nzfq4q";
@@ -25,33 +23,28 @@ const contactMethods = [
   {
     label: "EMAIL",
     value: "satkhanhello32199@gmail.com",
-    href: "mailto:satkhanhello@gmail.com",
+    href: "mailto:satkhanhello32199@gmail.com",
     icon: Mail,
-    className: "email",
-    external: false,
   },
   {
     label: "WHATSAPP",
     value: "0315 992 6992",
     href: "https://wa.me/923159926992",
     icon: MessageCircle,
-    className: "whatsapp",
     external: true,
   },
   {
     label: "GITHUB",
     value: "SUFIYAN9009",
     href: "https://github.com/SUFIYAN9009",
-    icon: Code2,
-    className: "github",
+    icon: Github,
     external: true,
   },
   {
     label: "LINKEDIN",
     value: "Connect with me",
     href: "https://www.linkedin.com/in/sufiyan-tanveer/",
-    icon: BriefcaseBusiness,
-    className: "linkedin",
+    icon: Linkedin,
     external: true,
   },
 ];
@@ -62,6 +55,13 @@ const initialFormData = {
   project_type: "",
   message: "",
 };
+
+const workflowSteps = [
+  "reviewed",
+  "scoped",
+  "matched",
+  "deploy",
+];
 
 function Contact() {
   const [formData, setFormData] = useState(initialFormData);
@@ -106,8 +106,7 @@ function Contact() {
 
       setStatus({
         type: "success",
-        message:
-          "Your project inquiry has been sent successfully. I'll get back to you soon!",
+        message: "Inquiry received successfully. I'll get back to you soon.",
       });
 
       setFormData(initialFormData);
@@ -117,7 +116,7 @@ function Contact() {
       setStatus({
         type: "error",
         message:
-          "Your inquiry could not be sent. Please try again or contact me directly by email.",
+          "Message could not be sent. Please try again or contact me directly.",
       });
     } finally {
       setIsSending(false);
@@ -131,136 +130,124 @@ function Contact() {
       <div className="contact-glow contact-glow-two" aria-hidden="true" />
 
       <div className="contact-container">
-        <motion.div
+        {/* SECTION INTRO */}
+        <motion.header
           className="contact-header"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6 }}
         >
-          <div className="contact-section-title">
-            <span className="contact-eyebrow">
-              <span className="contact-eyebrow-line" />
-              GET IN TOUCH
-            </span>
-            <span className="contact-index">LET'S CONNECT / 06</span>
-          </div>
-        </motion.div>
+          <span className="contact-overline">
+            <span className="contact-overline-dot" />
+            AVAILABLE FOR OPPORTUNITIES
+          </span>
 
-        <div className="contact-main contact-simple contact-project-layout">
-          {/* LEFT COLUMN */}
-          <motion.div
-            className="contact-intro contact-simple-intro"
-            initial={{ opacity: 0, x: -25 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7 }}
-          >
-            <div className="contact-kicker">
-              <Sparkles size={15} />
-              HAVE AN IDEA? LET'S MAKE IT HAPPEN.
-            </div>
+          <h2>
+            Deploy <span>me.</span>
+          </h2>
 
-            <h2>
-              Let's build
-              <br />
-              something
-              <br />
-              <span className="contact-outline-word">great.</span>
-            </h2>
+          <p>one engineer, full ownership, zero handoffs</p>
+        </motion.header>
 
-            <p className="contact-description">
-              Have a project in mind or looking for a developer?
-              Tell me about your idea. Let's discuss how we can
-              turn it into something meaningful.
-            </p>
+        {/* DEPLOYMENT DASHBOARD */}
+        <motion.div
+          className="contact-dashboard"
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.7 }}
+        >
+          {/* TOP BAR */}
+          <div className="dashboard-topbar">
+            <div className="dashboard-project">
+              <span className="dashboard-project-icon">
+                <CodeIcon />
+              </span>
 
-            <div className="contact-simple-availability">
-              <span className="contact-footer-dot" />
-              OPEN TO NEW OPPORTUNITIES
-            </div>
-
-            <div className="contact-social-panel">
-              <div className="contact-links-heading">
-                <div>
-                  <span className="contact-panel-label">FIND ME ONLINE</span>
-                  <h3>Let's connect.</h3>
-                </div>
-                <span className="contact-panel-symbol">
-                  <ArrowUpRight size={19} />
-                </span>
-              </div>
-
-              <div className="contact-methods">
-                {contactMethods.map((method) => {
-                  const Icon = method.icon;
-
-                  return (
-                    <motion.a
-                      key={method.label}
-                      href={method.href}
-                      target={method.external ? "_blank" : undefined}
-                      rel={method.external ? "noopener noreferrer" : undefined}
-                      className={`contact-method contact-method-${method.className}`}
-                      aria-label={`${method.label}: ${method.value}`}
-                      whileHover={{ x: 3 }}
-                      transition={{ duration: 0.2 }}
-                    >
-                      <span className="contact-method-icon">
-                        <Icon size={17} strokeWidth={1.8} />
-                      </span>
-                      <span className="contact-method-content">
-                        <span className="contact-method-label">
-                          {method.label}
-                        </span>
-                        <strong>{method.value}</strong>
-                      </span>
-                      <span className="contact-method-arrow">
-                        <ArrowUpRight size={15} />
-                      </span>
-                    </motion.a>
-                  );
-                })}
-              </div>
-
-              <div className="contact-panel-footer">
-                <span className="contact-footer-dot" />
-                <span>AVAILABLE FOR PROJECT DISCUSSIONS</span>
-                <span className="contact-footer-line" />
-              </div>
-            </div>
-
-            <div className="contact-note">
-              <span className="contact-note-line" />
-              <span>ONE GOOD CONVERSATION CAN START SOMETHING GREAT.</span>
-            </div>
-          </motion.div>
-
-          {/* RIGHT COLUMN: COMPACT PROJECT FORM */}
-          <motion.div
-            className="contact-panel contact-form-card contact-project-form-card"
-            initial={{ opacity: 0, x: 25 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-          >
-            <div className="contact-panel-heading">
-              <div>
-                <span className="contact-panel-label">PROJECT INQUIRY</span>
-                <h3>Start a project.</h3>
-                <p className="contact-form-intro">
-                  Share your idea and let's make it happen.
-                </p>
-              </div>
-              <span className="contact-panel-symbol">
-                <ArrowDownRight size={21} />
+              <span className="dashboard-project-path">
+                <span>your-company</span>
+                <span className="dashboard-slash">/</span>
+                <strong>sufiyan</strong>
               </span>
             </div>
 
-            <form
-              className="contact-form contact-project-form"
-              onSubmit={handleSubmit}
-            >
+            <span className="dashboard-environment">
+              <span />
+              available
+            </span>
+          </div>
+
+          {/* WORKFLOW */}
+          <div className="dashboard-workflow">
+            <div className="workflow-track">
+              {workflowSteps.map((step, index) => (
+                <div className="workflow-step" key={step}>
+                  <span
+                    className={`workflow-indicator ${
+                      index === workflowSteps.length - 1
+                        ? "workflow-indicator-final"
+                        : ""
+                    }`}
+                  >
+                    {index === workflowSteps.length - 1 ? (
+                      <ArrowUpRight size={13} />
+                    ) : (
+                      <CheckCircle2 size={13} />
+                    )}
+                  </span>
+
+                  <span className="workflow-label">{step}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* PROFILE DETAILS */}
+          <div className="dashboard-details">
+            <div className="dashboard-detail-row">
+              <span className="detail-key">engineer</span>
+              <strong>Sufiyan Ali Tanveer</strong>
+            </div>
+
+            <div className="dashboard-detail-row">
+              <span className="detail-key">status</span>
+              <strong className="detail-status">
+                <span />
+                available for projects
+              </strong>
+            </div>
+
+            <div className="dashboard-detail-row">
+              <span className="detail-key">region</span>
+              <strong>D.I. Khan / Pakistan</strong>
+            </div>
+
+            <div className="dashboard-detail-row">
+              <span className="detail-key">stack</span>
+              <strong>React / JavaScript / Python / Django</strong>
+            </div>
+
+            <div className="dashboard-detail-row">
+              <span className="detail-key">mode</span>
+              <strong>project-based | full-time opportunities</strong>
+            </div>
+          </div>
+
+          {/* CONTACT FORM */}
+          <div className="dashboard-form-section">
+            <div className="dashboard-form-heading">
+              <div>
+                <span className="dashboard-form-eyebrow">
+                  INITIALIZE CONNECTION
+                </span>
+                <h3>Tell me what you're building.</h3>
+              </div>
+
+              <span className="dashboard-form-number">01 — 04</span>
+            </div>
+
+            <form className="contact-form" onSubmit={handleSubmit}>
               <div className="contact-form-row">
                 <div className="contact-field">
                   <label htmlFor="contact-name">
@@ -301,6 +288,7 @@ function Contact() {
                 <label htmlFor="contact-project-type">
                   PROJECT TYPE <span>*</span>
                 </label>
+
                 <select
                   id="contact-project-type"
                   name="project_type"
@@ -309,17 +297,23 @@ function Contact() {
                   required
                 >
                   <option value="" disabled>
-                    Select your project type
+                    Select a project type
                   </option>
-                  <option value="Website Development">Website Development</option>
+                  <option value="Website Development">
+                    Website Development
+                  </option>
                   <option value="Full-Stack Web Application">
                     Full-Stack Web Application
                   </option>
                   <option value="AI / Chatbot Development">
                     AI / Chatbot Development
                   </option>
-                  <option value="E-commerce Website">E-commerce Website</option>
-                  <option value="Portfolio Website">Portfolio Website</option>
+                  <option value="E-commerce Website">
+                    E-commerce Website
+                  </option>
+                  <option value="Portfolio Website">
+                    Portfolio Website
+                  </option>
                   <option value="Other">Other</option>
                 </select>
               </div>
@@ -328,16 +322,18 @@ function Contact() {
                 <label htmlFor="contact-message">
                   PROJECT DETAILS <span>*</span>
                 </label>
+
                 <textarea
                   id="contact-message"
                   name="message"
-                  placeholder="Tell me about your idea, requirements, and goals..."
+                  placeholder="Describe your idea, requirements, and goals..."
                   value={formData.message}
                   onChange={handleChange}
                   rows={3}
                   maxLength={3000}
                   required
                 />
+
                 <span className="contact-character-count">
                   {formData.message.length}/3000
                 </span>
@@ -350,13 +346,17 @@ function Contact() {
               >
                 {isSending ? (
                   <>
-                    <LoaderCircle size={17} className="contact-spinner" />
+                    <LoaderCircle
+                      size={16}
+                      className="contact-spinner"
+                    />
                     Sending inquiry...
                   </>
                 ) : (
                   <>
-                    Send Project Inquiry
-                    <Send size={16} />
+                    <CalendarDays size={16} />
+                    Deploy to your team
+                    <ArrowUpRight size={16} />
                   </>
                 )}
               </button>
@@ -368,41 +368,66 @@ function Contact() {
                   aria-live="polite"
                 >
                   {status.type === "success" ? (
-                    <CheckCircle2 size={18} />
+                    <CheckCircle2 size={17} />
                   ) : (
-                    <AlertCircle size={18} />
+                    <AlertCircle size={17} />
                   )}
+
                   <span>{status.message}</span>
                 </div>
               )}
             </form>
-          </motion.div>
-        </div>
-
-        {/* CLOSING CTA */}
-        <motion.div
-          className="contact-bottom"
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-        >
-          <div className="contact-bottom-left">
-            <span className="contact-bottom-mark">ST.</span>
-            <div>
-              <strong>Have a project in mind?</strong>
-              <span>Let's turn your idea into a working product.</span>
-            </div>
           </div>
 
-          <a href="mailto:satkhanhello32199@gmail.com">
-            START A PROJECT
-            <ArrowUpRight size={16} />
-          </a>
+          {/* DASHBOARD FOOTER */}
+          <div className="dashboard-footer">
+            <div className="dashboard-footer-status">
+              <span className="dashboard-live-dot" />
+              <span>CONNECTION READY</span>
+            </div>
+
+            <div className="dashboard-footer-links">
+              {contactMethods.map((method) => {
+                const Icon = method.icon;
+
+                return (
+                  <a
+                    key={method.label}
+                    href={method.href}
+                    target={method.external ? "_blank" : undefined}
+                    rel={
+                      method.external ? "noopener noreferrer" : undefined
+                    }
+                    aria-label={method.label}
+                    title={method.label}
+                  >
+                    <Icon size={14} />
+                    <span>{method.label.toLowerCase()}</span>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        </motion.div>
+
+        {/* BOTTOM NOTE */}
+        <motion.div
+          className="contact-bottom"
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+        >
+          <span>BUILT WITH OWNERSHIP. DELIVERED WITH PURPOSE.</span>
+          <span>SUFIYAN © 2026</span>
         </motion.div>
       </div>
     </section>
   );
+}
+
+function CodeIcon() {
+  return <span className="dashboard-code-symbol">S.</span>;
 }
 
 export default Contact;
