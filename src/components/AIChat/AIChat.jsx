@@ -43,29 +43,30 @@ const PROJECT_LINKS = [
 
 // Portfolio section navigation.
 // Supports common IDs, classes, and data-section attributes.
+
 const SECTION_ACTIONS = [
-  {
-    key: "about",
-    title: "View About Section",
-    keywords:
-      /\b(about|who is sufiyan|who are you|introduce|introduction|background|education|bio)\b/i,
-    selectors: [
-      "#about",
-      ".about",
-      ".about-section",
-      '[data-section="about"]',
-    ],
-  },
   {
     key: "skills",
     title: "Explore Skills",
     keywords:
-      /\b(skills?|technologies|technology|tech stack|tools|expertise|programming languages)\b/i,
+      /\b(skills?|technologies|technology|tech stack|tools|expertise|programming languages|backend|back-end|frontend|front-end|server[- ]side|api development|rest apis?|database|databases|full[- ]stack|frameworks|libraries)\b/i,
     selectors: [
       "#skills",
       ".skills",
       ".skills-section",
       '[data-section="skills"]',
+    ],
+  },
+  {
+    key: "about",
+    title: "View About Section",
+    keywords:
+      /\b(about|who is sufiyan|who are you|introduce|introduction|personal background|bio)\b/i,
+    selectors: [
+      "#about",
+      ".about",
+      ".about-section",
+      '[data-section="about"]',
     ],
   },
   {
@@ -113,6 +114,7 @@ function getSectionAction(question) {
     ) || null
   );
 }
+
 
 function navigateToSection(section) {
   if (!section) return;
