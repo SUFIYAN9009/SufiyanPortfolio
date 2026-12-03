@@ -5,9 +5,15 @@ import "./CustomCursor.css";
 function CustomCursor() {
   const dotRef = useRef(null);
   const followerRef = useRef(null);
-  const animationFrameRef = useRef(null);
 
   useEffect(() => {
+    // Custom cursor is only for desktop mouse devices.
+    const desktopPointer = window.matchMedia(
+      "(hover: hover) and (pointer: fine)"
+    );
+
+    if (!desktopPointer.matches) return;
+
     const dot = dotRef.current;
     const follower = followerRef.current;
 
@@ -17,22 +23,21 @@ function CustomCursor() {
     let targetY = window.innerHeight / 2;
     let followerX = targetX;
     let followerY = targetY;
-    let visible = false;
+    let animationFrame;
 
     const showCursor = () => {
-      if (visible) return;
-      visible = true;
       dot.classList.add("cursor-visible");
       follower.classList.add("cursor-visible");
     };
 
     const hideCursor = () => {
-      visible = false;
       dot.classList.remove("cursor-visible");
       follower.classList.remove("cursor-visible");
     };
 
     const handlePointerMove = (event) => {
+      if (event.pointerType !== "mouse") return;
+
       targetX = event.clientX;
       targetY = event.clientY;
 
@@ -49,95 +54,35 @@ function CustomCursor() {
       follower.style.left = `${followerX}px`;
       follower.style.top = `${followerY}px`;
 
-      animationFrameRef.current =
-        requestAnimationFrame(animateFollower);
+      animationFrame = requestAnimationFrame(animateFollower);
     };
 
     const handlePointerLeave = () => {
       hideCursor();
     };
 
-    const handlePointerEnter = (event) => {
-      if (event.pointerType === "mouse") {
-        showCursor();
-      }
-    };
-
-    const handleTouchStart = (event) => {
-      const touch = event.touches[0];
-      if (!touch) return;
-
-      targetX = touch.clientX;
-      targetY = touch.clientY;
-      followerX = targetX;
-      followerY = targetY;
-
-      dot.style.left = `${targetX}px`;
-      dot.style.top = `${targetY}px`;
-      follower.style.left = `${followerX}px`;
-      follower.style.top = `${followerY}px`;
-
-      showCursor();
-    };
-
-    const handleTouchMove = (event) => {
-      const touch = event.touches[0];
-      if (!touch) return;
-
-      targetX = touch.clientX;
-      targetY = touch.clientY;
-
-      dot.style.left = `${targetX}px`;
-      dot.style.top = `${targetY}px`;
-
-      showCursor();
-    };
-
-    const handleTouchEnd = () => {
+    const handleWindowBlur = () => {
       hideCursor();
     };
 
     window.addEventListener("pointermove", handlePointerMove);
-    window.addEventListener("pointerenter", handlePointerEnter);
     document.documentElement.addEventListener(
       "mouseleave",
       handlePointerLeave
     );
-    window.addEventListener("blur", handlePointerLeave);
+    window.addEventListener("blur", handleWindowBlur);
 
-    window.addEventListener("touchstart", handleTouchStart, {
-      passive: true,
-    });
-    window.addEventListener("touchmove", handleTouchMove, {
-      passive: true,
-    });
-    window.addEventListener("touchend", handleTouchEnd, {
-      passive: true,
-    });
-    window.addEventListener("touchcancel", handleTouchEnd, {
-      passive: true,
-    });
-
-    animationFrameRef.current =
-      requestAnimationFrame(animateFollower);
+    animationFrame = requestAnimationFrame(animateFollower);
 
     return () => {
       window.removeEventListener("pointermove", handlePointerMove);
-      window.removeEventListener("pointerenter", handlePointerEnter);
       document.documentElement.removeEventListener(
         "mouseleave",
         handlePointerLeave
       );
-      window.removeEventListener("blur", handlePointerLeave);
+      window.removeEventListener("blur", handleWindowBlur);
 
-      window.removeEventListener("touchstart", handleTouchStart);
-      window.removeEventListener("touchmove", handleTouchMove);
-      window.removeEventListener("touchend", handleTouchEnd);
-      window.removeEventListener("touchcancel", handleTouchEnd);
-
-      if (animationFrameRef.current) {
-        cancelAnimationFrame(animationFrameRef.current);
-      }
+      cancelAnimationFrame(animationFrame);
     };
   }, []);
 
@@ -148,6 +93,7 @@ function CustomCursor() {
         className="cursor-follower"
         aria-hidden="true"
       />
+
       <div
         ref={dotRef}
         className="cursor-dot"

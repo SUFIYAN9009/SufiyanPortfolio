@@ -12,7 +12,7 @@ import {
   Braces,
 } from "lucide-react";
 import "./Hero.css";
-import FloatingControls from "../../components/FloatingControls/FloatingControls";
+
 
 const technologies = [
   { name: "Python", type: "Backend", badge: "Py", accent: "#3776ab" },
@@ -106,7 +106,7 @@ function Hero() {
 
   return (
     <section className="hero" id="home">
-      <FloatingControls />
+      
       <div className="hero-background" aria-hidden="true">
         <div className="hero-grid" />
         <div className="hero-glow hero-glow-one" />

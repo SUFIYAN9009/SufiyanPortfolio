@@ -21,11 +21,12 @@ const EMAILJS_PUBLIC_KEY = "gjrRSv4zKcL6Ru338";
 
 const contactMethods = [
   {
-    label: "EMAIL",
-    value: "satkhanhello32199@gmail.com",
-    href: "mailto:satkhanhello32199@gmail.com",
-    icon: Mail,
-  },
+  label: "EMAIL",
+  value: "satkhanhello32199@gmail.com",
+  href: "https://mail.google.com/mail/?view=cm&fs=1&to=satkhanhello32199%40gmail.com",
+  icon: Mail,
+  external: true,
+},
   {
     label: "WHATSAPP",
     value: "0315 992 6992",
@@ -221,11 +222,6 @@ function Contact() {
             <div className="dashboard-detail-row">
               <span className="detail-key">region</span>
               <strong>D.I. Khan / Pakistan</strong>
-            </div>
-
-            <div className="dashboard-detail-row">
-              <span className="detail-key">stack</span>
-              <strong>React / JavaScript / Python / Django</strong>
             </div>
 
             <div className="dashboard-detail-row">

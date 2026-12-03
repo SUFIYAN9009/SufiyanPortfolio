@@ -1511,3 +1511,119 @@
 :root:not([data-theme="dark"]) .work a:focus-visible {
   outline-color: #0284c7;
 }
+/* =========================================
+   WORK — RESPONSIVE REFINEMENTS
+   Preserve existing layout and color themes
+========================================= */
+
+/* TABLET AND SMALL LAPTOP */
+@media (min-width: 701px) and (max-width: 1100px) {
+  .work-container {
+    width: calc(100% - 64px);
+  }
+
+  .project {
+    gap: 28px;
+  }
+
+  .project-visual {
+    height: 330px;
+  }
+
+  .project-info h3 {
+    font-size: clamp(36px, 4.5vw, 46px);
+  }
+
+  .project-info > p {
+    font-size: 12px;
+  }
+}
+
+/* MOBILE SAFEGUARDS */
+@media (max-width: 700px) {
+  .work-container,
+  .work-header,
+  .project,
+  .project-visual,
+  .project-info {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .work-header > p,
+  .project-info > p {
+    overflow-wrap: break-word;
+  }
+
+  .project-meta {
+    width: 100%;
+  }
+
+  .project-category {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .project-tech {
+    width: 100%;
+  }
+
+  .project-tech span {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .preview-thumbnails {
+    max-width: 100%;
+    overscroll-behavior-x: contain;
+  }
+
+  .preview-thumbnail-list {
+    width: max-content;
+  }
+
+  .project-carousel-controls {
+    min-width: 0;
+  }
+}
+
+/* VERY NARROW PHONES */
+@media (max-width: 350px) {
+  .work-container {
+    width: calc(100% - 24px);
+  }
+
+  .work-header h2 {
+    font-size: 35px;
+  }
+
+  .project-visual {
+    height: 235px;
+  }
+
+  .project-info h3 {
+    font-size: 29px;
+  }
+
+  .project-carousel-count {
+    gap: 6px;
+    font-size: 8px;
+  }
+
+  .project-carousel-divider {
+    width: 17px;
+  }
+
+  .preview-thumbnail {
+    width: 40px;
+    height: 28px;
+  }
+
+  .ecommerce-preview {
+    padding: 15px;
+  }
+
+  .ecommerce-outline {
+    font-size: 39px;
+  }
+}

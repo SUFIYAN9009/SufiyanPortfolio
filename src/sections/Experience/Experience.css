@@ -1574,3 +1574,131 @@
 :root:not([data-theme="dark"]) .exp-dot:focus-visible {
   box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.13);
 }
+
+/* =========================================
+   EXPERIENCE — RESPONSIVE REFINEMENTS
+   Preserve existing colors, themes and design
+========================================= */
+
+/* TABLET */
+@media (min-width: 601px) and (max-width: 960px) {
+  .experience {
+    padding-right: 6%;
+    padding-left: 6%;
+  }
+
+  .experience-header {
+    gap: 28px;
+  }
+
+  .experience-header h2 {
+    font-size: clamp(38px, 5vw, 50px);
+  }
+
+  .experience-intro {
+    max-width: 460px;
+  }
+
+  .exp-stage {
+    gap: 36px;
+  }
+
+  .exp-orbit-wrap {
+    --exp-size: min(370px, 72vw);
+    --exp-r: calc(var(--exp-size) * 0.4);
+    --exp-node: 54px;
+  }
+
+  .exp-detail {
+    max-width: 600px;
+    padding: 28px;
+  }
+}
+
+/* MOBILE SAFEGUARDS */
+@media (max-width: 600px) {
+  .experience-container,
+  .experience-header,
+  .experience-heading,
+  .exp-stage,
+  .exp-detail {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .experience-header h2 {
+    overflow-wrap: break-word;
+  }
+
+  .experience-intro,
+  .experience-description {
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+
+  .experience-tech {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .experience-tech span {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .experience-card-top {
+    min-width: 0;
+  }
+
+  .experience-meta {
+    min-width: 0;
+  }
+
+  .exp-detail h3,
+  .exp-detail h4 {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* NARROW PHONES */
+@media (max-width: 360px) {
+  .experience {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .exp-orbit-wrap {
+    --exp-size: min(270px, calc(100vw - 48px));
+    --exp-r: calc(var(--exp-size) * 0.393);
+    --exp-node: 40px;
+  }
+
+  .exp-core-number {
+    font-size: 26px;
+  }
+
+  .exp-detail {
+    padding: 19px 15px;
+  }
+
+  .experience-card-top {
+    gap: 9px;
+  }
+
+  .experience-type {
+    font-size: 7.5px;
+    letter-spacing: 1px;
+  }
+
+  .experience-tech {
+    gap: 6px;
+  }
+
+  .experience-tech span {
+    font-size: 8.5px;
+  }
+
+  .exp-dot.is-active {
+    width: 38px;
+  }
+}

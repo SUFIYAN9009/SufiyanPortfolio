@@ -1425,3 +1425,411 @@
   box-shadow: 0 0 13px rgba(139, 92, 246, 0.2);
   transform: translateY(-2px);
 }
+
+/* =========================================
+   SUFIYAN AI — FINAL RESPONSIVE REFINEMENTS
+   Preserve existing colors and visual identity
+========================================= */
+
+/* TABLETS */
+@media (min-width: 601px) and (max-width: 900px) {
+  .ai-window {
+    width: min(390px, calc(100vw - 40px));
+    max-height: calc(100dvh - 120px);
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .ai-root {
+    right: 10px;
+    bottom: 10px;
+  }
+
+  .ai-window {
+    left: 8px;
+    right: 8px;
+    bottom: calc(78px + env(safe-area-inset-bottom));
+
+    width: auto;
+    height: min(640px, calc(100dvh - 105px - env(safe-area-inset-bottom)));
+    max-height: calc(100dvh - 105px - env(safe-area-inset-bottom));
+    min-height: 0;
+
+    border-radius: 17px;
+  }
+
+  .ai-header {
+    min-width: 0;
+    padding: 11px 12px;
+  }
+
+  .ai-brand,
+  .ai-brand-copy {
+    min-width: 0;
+  }
+
+  .ai-icon-button {
+    flex-shrink: 0;
+  }
+
+  .ai-status-line {
+    flex-wrap: wrap;
+  }
+
+  .ai-step {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .ai-conversation {
+    min-width: 0;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ai-welcome {
+    min-width: 0;
+    padding: 17px 12px;
+  }
+
+  .ai-welcome-description {
+    width: 100%;
+    max-width: 310px;
+    overflow-wrap: break-word;
+  }
+
+  .ai-prompt-grid,
+  .ai-prompt-card,
+  .ai-prompt-content {
+    min-width: 0;
+  }
+
+  .ai-prompt-content strong,
+  .ai-prompt-content small {
+    overflow-wrap: anywhere;
+  }
+
+  .ai-message-list {
+    min-width: 0;
+    padding: 13px 9px 17px;
+  }
+
+  .ai-message-content {
+    max-width: calc(100% - 37px);
+    min-width: 0;
+  }
+
+  .ai-message-user .ai-message-content {
+    max-width: 88%;
+  }
+
+  .ai-project-actions,
+  .ai-project-action {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .ai-project-button {
+    max-width: 100%;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+
+  .ai-source {
+    min-width: 0;
+  }
+
+  .ai-composer-area {
+    padding-bottom: calc(9px + env(safe-area-inset-bottom));
+  }
+
+  .ai-composer {
+    min-width: 0;
+  }
+
+  .ai-composer input {
+    min-width: 0;
+    font-size: 16px;
+  }
+
+  .ai-composer-caption {
+    flex-wrap: wrap;
+    line-height: 1.5;
+  }
+}
+
+/* NARROW PHONES */
+@media (max-width: 360px) {
+  .ai-window {
+    left: 5px;
+    right: 5px;
+    bottom: calc(72px + env(safe-area-inset-bottom));
+
+    height: calc(100dvh - 94px - env(safe-area-inset-bottom));
+    max-height: calc(100dvh - 94px - env(safe-area-inset-bottom));
+  }
+
+  .ai-header {
+    gap: 7px;
+    padding: 10px;
+  }
+
+  .ai-brand {
+    gap: 8px;
+  }
+
+  .ai-brand-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .ai-brand-status {
+    font-size: 9px;
+  }
+
+  .ai-welcome {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .ai-welcome-orb {
+    width: 76px;
+    height: 76px;
+  }
+
+  .ai-eyebrow {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .ai-welcome h2 {
+    font-size: 21px;
+  }
+
+  .ai-prompt-card {
+    gap: 7px;
+    padding: 8px;
+  }
+
+  .ai-prompt-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .ai-prompt-content strong {
+    font-size: 10px;
+  }
+
+  .ai-prompt-content small {
+    font-size: 8px;
+  }
+
+  .ai-project-button {
+    padding: 6px 7px;
+    font-size: 8px;
+  }
+
+  .ai-composer-caption {
+    font-size: 7px;
+  }
+
+  .ai-launcher {
+    right: 12px;
+    bottom: 12px;
+    width: 58px;
+    height: 58px;
+  }
+
+  .ai-launcher-face {
+    width: 42px;
+    height: 42px;
+  }
+
+  .ai-launcher-invite {
+    display: none;
+  }
+}
+
+/* SHORT PHONE SCREENS */
+@media (max-height: 520px) and (max-width: 600px) {
+  .ai-window {
+    top: 8px;
+    bottom: 8px;
+    height: auto;
+    max-height: none;
+  }
+
+  .ai-welcome {
+    padding-top: 9px;
+    padding-bottom: 12px;
+  }
+
+  .ai-welcome-orb {
+    width: 58px;
+    height: 58px;
+    margin-bottom: 7px;
+  }
+
+  .ai-welcome-description {
+    margin: 6px 0 10px;
+  }
+
+  .ai-prompt-card {
+    min-height: 48px;
+  }
+}
+
+/* TOUCH DEVICES */
+@media (hover: none) {
+  .ai-prompt-card:hover {
+    background: linear-gradient(
+      110deg,
+      rgba(21, 37, 60, 0.84),
+      rgba(15, 28, 47, 0.83)
+    );
+    border-color: rgba(148, 163, 184, 0.13);
+    box-shadow: none;
+  }
+
+  .ai-project-button:hover {
+    transform: none;
+  }
+}
+/* =========================================
+   AI CHAT — LIGHT THEME
+   Sync with portfolio theme toggle
+========================================= */
+
+:root[data-theme="light"] .ai-root {
+  --ai-bg: #ffffff;
+  --ai-panel: #f4f7fc;
+  --ai-panel-soft: #edf2fa;
+  --ai-border: rgba(30, 55, 90, 0.13);
+  --ai-white: #17243a;
+  --ai-muted: #64748b;
+  color: #17243a;
+}
+
+/* Main chatbot window */
+:root[data-theme="light"] .ai-window {
+  background: linear-gradient(155deg, #ffffff 0%, #f6f8fd 65%, #edf3fc 100%);
+  border-color: rgba(30, 55, 90, 0.15);
+  box-shadow: 0 24px 80px rgba(30, 50, 85, 0.18);
+}
+
+/* Header */
+:root[data-theme="light"] .ai-header {
+  background: rgba(248, 250, 255, 0.95);
+  border-color: rgba(30, 55, 90, 0.12);
+}
+
+:root[data-theme="light"] .ai-brand-name,
+:root[data-theme="light"] .ai-welcome h2 {
+  color: #17243a;
+}
+
+:root[data-theme="light"] .ai-welcome-description {
+  color: #64748b;
+}
+
+/* Header buttons */
+:root[data-theme="light"] .ai-header .ai-icon-button {
+  color: #334155 !important;
+}
+
+:root[data-theme="light"] .ai-header .ai-icon-button svg {
+  color: #334155 !important;
+}
+
+/* Status */
+:root[data-theme="light"] .ai-status {
+  background: rgba(235, 241, 250, 0.9);
+  border-color: rgba(30, 55, 90, 0.1);
+  color: #475569;
+}
+
+/* Suggested prompts */
+:root[data-theme="light"] .ai-prompt-card {
+  background: linear-gradient(145deg, #ffffff, #f0f5fc);
+  border-color: rgba(30, 55, 90, 0.13);
+  box-shadow: 0 5px 18px rgba(30, 50, 85, 0.05);
+}
+
+:root[data-theme="light"] .ai-prompt-card strong {
+  color: #1e293b;
+}
+
+:root[data-theme="light"] .ai-prompt-card small {
+  color: #64748b;
+}
+
+/* Assistant messages */
+:root[data-theme="light"] .ai-message-assistant .ai-message-content {
+  background: #edf2f9;
+  border-color: rgba(30, 55, 90, 0.1);
+  color: #26364d;
+}
+
+:root[data-theme="light"] .ai-message-content strong,
+:root[data-theme="light"] .ai-message-content b,
+:root[data-theme="light"] .ai-message-content h1,
+:root[data-theme="light"] .ai-message-content h2,
+:root[data-theme="light"] .ai-message-content h3 {
+  color: #17243a;
+}
+
+/* Composer */
+:root[data-theme="light"] .ai-composer-area {
+  background: rgba(246, 249, 254, 0.97);
+  border-color: rgba(30, 55, 90, 0.12);
+}
+
+:root[data-theme="light"] .ai-composer {
+  background: #ffffff;
+  border-color: rgba(30, 55, 90, 0.17);
+  box-shadow: 0 4px 15px rgba(30, 50, 85, 0.06);
+}
+
+:root[data-theme="light"] .ai-composer input {
+  color: #17243a;
+}
+
+:root[data-theme="light"] .ai-composer input::placeholder {
+  color: #94a3b8;
+}
+
+/* Supporting text */
+:root[data-theme="light"] .ai-note,
+:root[data-theme="light"] .ai-composer-caption,
+:root[data-theme="light"] .ai-sources-label {
+  color: #64748b;
+}
+
+/* Invite bubble */
+:root[data-theme="light"] .ai-launcher-invite {
+  background: #ffffff;
+  color: #17243a;
+  border-color: rgba(30, 55, 90, 0.14);
+  box-shadow: 0 8px 28px rgba(30, 50, 85, 0.13);
+}
+
+/* Keep user messages and brand accents unchanged */
+/* Fix chatbot close icon in light mode */
+:root[data-theme="light"] .ai-header .ai-icon-button {
+  color: #334155 !important;
+  background: rgba(30, 55, 90, 0.07);
+  opacity: 1;
+}
+
+:root[data-theme="light"] .ai-header .ai-icon-button svg {
+  color: #334155 !important;
+  stroke: #334155 !important;
+  opacity: 1;
+}
+
+:root[data-theme="light"] .ai-header .ai-icon-button:hover {
+  background: rgba(56, 189, 248, 0.15);
+}

@@ -606,3 +606,149 @@
     transition: none;
   }
 }
+
+/* =========================================
+   FLOATING CONTROLS — MOBILE REFINEMENTS
+   Preserve existing colors and animations
+========================================= */
+
+@media (max-width: 600px) {
+  /* Keep controls accessible while scrolling */
+  .floating-controls {
+   position: absolute;
+    top: 12px;
+    right: 12px;
+    left: auto;
+    z-index: 1000;
+    gap: 8px;
+  }
+
+  .floating-control {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* Tooltips are unnecessary on touch screens */
+  .floating-tooltip {
+    display: none;
+  }
+
+  /* Allow the intro to scroll on short phone screens */
+  .intro-overlay {
+    display: block;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 72px 0 24px;
+  }
+
+  .cinema-content {
+    width: 90%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 20px 0 28px;
+    transform: none;
+  }
+
+  .cinema-name {
+    font-size: clamp(29px, 8vw, 42px);
+    overflow-wrap: anywhere;
+  }
+
+  .cinema-identity p,
+  .cinema-statement p {
+    overflow-wrap: break-word;
+  }
+
+  .cinema-tech-list {
+    max-width: 100%;
+  }
+
+  .cinema-tech {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .intro-close {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+  }
+
+  .cinema-footer {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    margin: 12px 18px 0;
+    padding-bottom: 12px;
+    gap: 12px;
+    flex-wrap: wrap;
+    line-height: 1.6;
+  }
+
+  /* Prevent the short-screen scaling rule from shrinking content */
+  @media (max-height: 650px) {
+    .cinema-content {
+      padding: 20px 0 28px;
+      transform: none;
+    }
+  }
+}
+
+/* VERY NARROW PHONES */
+@media (max-width: 360px) {
+  .floating-controls {
+    top: 10px;
+    right: 10px;
+    gap: 6px;
+  }
+
+  .floating-control {
+    width: 36px;
+    height: 36px;
+  }
+
+  .floating-control svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .cinema-content {
+    width: calc(100% - 36px);
+  }
+
+  .cinema-overline {
+    font-size: 7px;
+    letter-spacing: 0.14em;
+  }
+
+  .cinema-name {
+    font-size: clamp(27px, 8vw, 34px);
+  }
+
+  .cinema-identity h2 {
+    font-size: 13px;
+  }
+
+  .cinema-tech {
+    padding: 6px 8px;
+    font-size: 8px;
+  }
+
+  .cinema-footer {
+    font-size: 6.5px;
+  }
+}
+
+/* Touch devices: avoid hover-only effects */
+@media (hover: none) {
+  .floating-control:hover {
+    transform: none;
+  }
+
+  .cinema-tech:hover {
+    border-color: rgba(125, 211, 252, 0.16);
+    background: rgba(56, 189, 248, 0.055);
+    color: #c3d8eb;
+  }
+}
