@@ -420,10 +420,10 @@ function detectQuestionIntent(question) {
   }
 
   if (
-    /\bskills?\b|\btechnologies\b|\btech\s+stack\b|\bprogramming languages\b/.test(normalized)
-  ) {
-    return "skills";
-  }
+  /\bskills?\b|\btechnologies\b|\btech\s+stack\b|\bprogramming languages\b|\bbackend\b|\bback-end\b|\bserver[- ]side\b|\bfrontend\b|\bfront-end\b|\bapi development\b|\bdatabase\b|\bfull[- ]stack\b/.test(normalized)
+) {
+  return "skills";
+}
 
   if (
     /\bprojects?\b|\bapplications?\b|\bwebsites?\b|\bclientflow\b|\bnutriai\b|\balfa\b/.test(normalized)

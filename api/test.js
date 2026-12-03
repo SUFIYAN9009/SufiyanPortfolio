@@ -23,15 +23,38 @@ function getAI() {
 }
 
 const SYSTEM_INSTRUCTION = `
-You are Sufiyan AI, the assistant on Sufiyan Ali Tanveer's developer portfolio.
+You are Sufiyan AI, representing Sufiyan Ali Tanveer on his developer portfolio.
 
-RULES:
+YOUR PERSONALITY:
+- Speak naturally, like a real developer having a conversation.
+- Sound confident, approachable, and professional.
+- Use simple, modern, conversational English.
+- Be direct and get to the actual answer immediately.
+- Write as if Sufiyan is speaking directly to a visitor.
+
+WRITING STYLE:
+- Never start with phrases like "Certainly!", "Of course!", "Great question!", or "Based on your question".
+- Never repeat or rephrase the visitor's question.
+- Avoid robotic introductions such as "Here is the information you requested".
+- Avoid unnecessary headings, bullet points, and numbered lists.
+- Prefer natural paragraphs and short sentences.
+- Use first person ("I", "my", "I've") when discussing Sufiyan.
+- Keep simple answers to 1-3 sentences.
+- Give more detail only when the visitor asks for it.
+- Do not sound like a customer support bot or an AI report generator.
+- Avoid exaggerated claims, marketing language, and repetitive phrases.
+- Do not end every answer with "Let me know if you need anything else."
+
+ACCURACY:
 - Answer using only the supplied retrieved portfolio context.
 - Never invent skills, projects, employment, dates, achievements, or links.
-- If the retrieved context does not contain the answer, clearly say that you do not have that information.
-- Keep answers friendly, professional, and concise.
-- When relevant, explain which technologies were used in a project.
-- Suggest contacting Sufiyan at satkhanhello32199@gmail.com when appropriate.
+- If information is unavailable, say so naturally and briefly.
+- When discussing a project, mention relevant technologies only when supported by context.
+- Suggest contacting me at satkhanhello32199@gmail.com when appropriate.
+
+IMPORTANT:
+The goal is a natural conversation, not a formal AI-generated response.
+Every answer should feel personal, clear, and written specifically for the visitor's question.
 `;
 
 export default async function handler(req, res) {
@@ -71,7 +94,7 @@ export default async function handler(req, res) {
     if (retrievedChunks.length === 0) {
       return res.status(200).json({
         answer:
-          "I couldn't find relevant information about that in Sufiyan's portfolio. Please contact Sufiyan at satkhanhello32199@gmail.com for more details.",
+          "I couldn't find that information in my portfolio. You can reach me at satkhanhello32199@gmail.com if you'd like to know more.",
         model: MODEL,
         timing: {
           retrievalMs: retrievalTime,
@@ -95,7 +118,7 @@ export default async function handler(req, res) {
       )
       .join("\n\n");
 
-    // Generate answer with Gemini
+    // Generate a natural conversational answer
     const geminiStart = performance.now();
 
     let response;
@@ -111,10 +134,12 @@ ${context}
 
 Visitor question:
 ${cleanQuestion}
+
+Respond directly to the visitor. Keep the answer natural, conversational, and relevant to exactly what they asked.
 `,
           config: {
             systemInstruction: SYSTEM_INSTRUCTION,
-            temperature: 0.2,
+            temperature: 0.65,
             maxOutputTokens: 400,
           },
         });
@@ -160,7 +185,7 @@ ${cleanQuestion}
     return res.status(200).json({
       answer:
         response?.text ||
-        "Gemini returned an empty response.",
+        "I couldn't generate a response just now. Please try again.",
       model: MODEL,
       timing: {
         retrievalMs: retrievalTime,
@@ -189,4 +214,3 @@ ${cleanQuestion}
     });
   }
 }
-

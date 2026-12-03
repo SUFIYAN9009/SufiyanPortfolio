@@ -11,7 +11,9 @@ import {
   Send,
   Sparkles,
   X,
+  ArrowUpRight,
 } from "lucide-react";
+
 import RobotFace from "./RobotFace.jsx";
 import "./AIChat.css";
 
@@ -38,6 +40,99 @@ const PROJECT_LINKS = [
     liveUrl: null,
   },
 ];
+
+// Portfolio section navigation.
+// Supports common IDs, classes, and data-section attributes.
+const SECTION_ACTIONS = [
+  {
+    key: "about",
+    title: "View About Section",
+    keywords:
+      /\b(about|who is sufiyan|who are you|introduce|introduction|background|education|bio)\b/i,
+    selectors: [
+      "#about",
+      ".about",
+      ".about-section",
+      '[data-section="about"]',
+    ],
+  },
+  {
+    key: "skills",
+    title: "Explore Skills",
+    keywords:
+      /\b(skills?|technologies|technology|tech stack|tools|expertise|programming languages)\b/i,
+    selectors: [
+      "#skills",
+      ".skills",
+      ".skills-section",
+      '[data-section="skills"]',
+    ],
+  },
+  {
+    key: "experience",
+    title: "View Experience",
+    keywords:
+      /\b(experience|career|internship|professional journey|work history)\b/i,
+    selectors: [
+      "#experience",
+      ".experience",
+      ".experience-section",
+      '[data-section="experience"]',
+    ],
+  },
+  {
+    key: "work",
+    title: "Explore Projects",
+    keywords:
+      /\b(projects?|portfolio|applications|websites|built|github|source code)\b/i,
+    selectors: [
+      "#work",
+      ".work",
+      ".work-section",
+      '[data-section="work"]',
+    ],
+  },
+  {
+    key: "contact",
+    title: "Contact Sufiyan",
+    keywords:
+      /\b(contact|email|hire|hiring|reach|collaborate|available|work together)\b/i,
+    selectors: [
+      "#contact",
+      ".contact",
+      ".contact-section",
+      '[data-section="contact"]',
+    ],
+  },
+];
+
+function getSectionAction(question) {
+  return (
+    SECTION_ACTIONS.find((section) =>
+      section.keywords.test(question)
+    ) || null
+  );
+}
+
+function navigateToSection(section) {
+  if (!section) return;
+
+  const target = section.selectors
+    .map((selector) => document.querySelector(selector))
+    .find(Boolean);
+
+  if (!target) {
+    console.warn(
+      `Portfolio section not found: ${section.key}`
+    );
+    return;
+  }
+
+  target.scrollIntoView({
+    behavior: "smooth",
+    block: "start",
+  });
+}
 
 const suggestions = [
   {
@@ -127,6 +222,7 @@ export default function AIChat() {
         content: "",
         sources: [],
         projectActions: [],
+        sectionAction: null,
         streaming: true,
       },
     ]);
@@ -149,13 +245,21 @@ export default function AIChat() {
         body: JSON.stringify({ question }),
       });
 
-      const result = await response.json();
+      let result;
+
+      try {
+        result = await response.json();
+      } catch {
+        throw new Error(
+          `Server returned an invalid response (HTTP ${response.status}). Check the API deployment.`
+        );
+      }
 
       if (!response.ok) {
         throw new Error(
           result.message ||
             result.error ||
-            "The AI assistant could not process your question."
+            `API request failed with status ${response.status}.`
         );
       }
 
@@ -173,6 +277,9 @@ export default function AIChat() {
           source.source?.startsWith(project.sourcePrefix)
         )
       );
+
+      // Match the visitor's question with a portfolio section.
+      const sectionAction = getSectionAction(question);
 
       // Remove URLs from the answer because project buttons
       // provide the actual clickable destinations.
@@ -193,6 +300,7 @@ export default function AIChat() {
           "I couldn't generate an answer. Please try again.",
         sources,
         projectActions,
+        sectionAction,
         streaming: false,
         note: result.model
           ? `Powered by ${result.model}`
@@ -419,6 +527,25 @@ export default function AIChat() {
                             </p>
                           )}
 
+                          {/* Portfolio section navigation */}
+                          {message.sectionAction && (
+                            <div className="ai-project-actions">
+                              <button
+                                type="button"
+                                className="ai-project-button ai-project-portfolio"
+                                onClick={() => {
+                                  navigateToSection(
+                                    message.sectionAction
+                                  );
+                                  setOpen(false);
+                                }}
+                              >
+                                <ArrowUpRight size={14} />
+                                {message.sectionAction.title}
+                              </button>
+                            </div>
+                          )}
+
                           {/* Project action buttons */}
                           {message.projectActions?.length > 0 && (
                             <div className="ai-project-actions">
@@ -458,7 +585,7 @@ export default function AIChat() {
                                     }}
                                   >
                                     <FolderOpen size={14} />
-                                   VIEW PROJECT
+                                    VIEW PROJECT
                                   </button>
                                 </div>
                               ))}
