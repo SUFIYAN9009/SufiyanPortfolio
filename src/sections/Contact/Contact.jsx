@@ -141,7 +141,7 @@ function Contact() {
         >
           <span className="contact-overline">
             <span className="contact-overline-dot" />
-            AVAILABLE FOR OPPORTUNITIES
+           LET'S CONNECT
           </span>
 
           <h2>
@@ -173,10 +173,10 @@ function Contact() {
               </span>
             </div>
 
-            <span className="dashboard-environment">
-              <span />
-              available
-            </span>
+           <span className="dashboard-environment">
+  <span />
+  CONTACT PORTAL
+</span>
           </div>
 
           {/* WORKFLOW */}
@@ -209,14 +209,6 @@ function Contact() {
             <div className="dashboard-detail-row">
               <span className="detail-key">engineer</span>
               <strong>Sufiyan Ali Tanveer</strong>
-            </div>
-
-            <div className="dashboard-detail-row">
-              <span className="detail-key">status</span>
-              <strong className="detail-status">
-                <span />
-                available for projects
-              </strong>
             </div>
 
             <div className="dashboard-detail-row">
@@ -320,15 +312,16 @@ function Contact() {
                 </label>
 
                 <textarea
-                  id="contact-message"
-                  name="message"
-                  placeholder="Describe your idea, requirements, and goals..."
-                  value={formData.message}
-                  onChange={handleChange}
-                  rows={3}
-                  maxLength={3000}
-                  required
-                />
+  id="contact-message"
+  name="message"
+  placeholder="Describe your idea, requirements, and goals..."
+  value={formData.message}
+  onChange={handleChange}
+  rows={3}
+  minLength={10}
+  maxLength={3000}
+  required
+/>
 
                 <span className="contact-character-count">
                   {formData.message.length}/3000
@@ -351,7 +344,7 @@ function Contact() {
                 ) : (
                   <>
                     <CalendarDays size={16} />
-                    Deploy to your team
+                    Send Project Inquiry
                     <ArrowUpRight size={16} />
                   </>
                 )}

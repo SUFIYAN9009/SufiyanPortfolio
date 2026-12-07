@@ -249,10 +249,7 @@ function Hero() {
               ))}
             </div>
 
-            <div className="hero-visual-caption">
-              <span className="hero-live-dot" />
-              Open to new projects
-            </div>
+           
           </motion.div>
         </div>
 

@@ -80,9 +80,9 @@ function Footer() {
             © 2026 SUFIYAN ALI
           </span>
 
-          <span className="footer-location">
-            PAKISTAN · AVAILABLE FOR WORK
-          </span>
+         <span className="footer-location">
+  PAKISTAN
+</span>
 
           <button
             type="button"

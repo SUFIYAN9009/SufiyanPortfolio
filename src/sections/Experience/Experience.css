@@ -135,7 +135,7 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 42px;
-  margin-bottom: 58px;
+  margin-bottom: 32px;
 }
 
 .experience-heading {
@@ -1034,7 +1034,7 @@
     align-items: flex-start;
     flex-direction: column;
     gap: 18px;
-    margin-bottom: 42px;
+    margin-bottom: 32px;
   }
 
   .experience-intro {
@@ -1053,7 +1053,7 @@
 
   .experience-header {
     gap: 16px;
-    margin-bottom: 35px;
+    margin-bottom: 32px;
   }
 
   .experience-header h2 {

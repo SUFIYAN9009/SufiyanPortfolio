@@ -108,7 +108,7 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 35px;
-  margin-bottom: 55px;
+  margin-bottom: 32px;
   padding-bottom: 28px;
   border-bottom: 1px solid var(--work-border);
 }
@@ -991,7 +991,7 @@
     align-items: flex-start;
     flex-direction: column;
     gap: 17px;
-    margin-bottom: 48px;
+    margin-bottom: 32px;
   }
 
   .work-header > p {
@@ -1035,7 +1035,7 @@
 
   .work-header {
     gap: 16px;
-    margin-bottom: 43px;
+    margin-bottom: 32px;
     padding-bottom: 23px;
   }
 

@@ -138,7 +138,7 @@
   display: flex;
   align-items: center;
   gap: 18px;
-  margin-bottom: 62px;
+  margin-bottom: 32px; /* was 62px */
 }
 
 .about-label {
@@ -791,10 +791,10 @@
     padding: 72px 5%;
   }
 
-  .about-header {
-    gap: 12px;
-    margin-bottom: 38px;
-  }
+ .about-header {
+  gap: 12px;
+  margin-bottom: 32px; /* was 38px */
+}
 
   .about-header-note {
     display: none;
