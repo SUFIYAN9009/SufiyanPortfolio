@@ -4,10 +4,39 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import "./Work.css";
 
+
 const projects = [
   {
-    slug: "e-commerce",
+    slug: "jobmatcherai",
     number: "01",
+    category: "AI & AUTOMATION PLATFORM",
+    title: "AI Job Matcher",
+    titleAccent: "& Auto Apply.",
+    previewName: "jobmatcherai-dashboard",
+    description:
+      "An AI-powered job discovery and matching platform that automates job collection, evaluates opportunities against a candidate's CV and profile, and provides a centralized dashboard for tracking applications.",
+    technologies: [
+      "React",
+      "Supabase",
+      "n8n",
+      "Gemini AI",
+      "REST API",
+      "Google Sheets",
+    ],
+    type: "01",
+    status: "LIVE",
+liveUrl: "https://ai-job-matcher-dashboard.vercel.app",
+    images: [
+      { src: "/images/projects/ai1.jpg", label: "DASHBOARD" },
+      { src: "/images/projects/ai2.jpg", label: "FIND JOBS" },
+      { src: "/images/projects/ai3.jpg", label: "MY PROFILE" },
+      { src: "/images/projects/ai4.jpg", label: "APPLY JOBS" },
+      { src: "/images/projects/ai5.jpg", label: "N8N WORKFLOW" },
+    ],
+  },
+  {
+    slug: "e-commerce",
+    number: "02",
     category: "FULL STACK WEB APPLICATION",
     title: "E-Commerce",
     titleAccent: "Platform.",
@@ -15,7 +44,7 @@ const projects = [
     description:
       "A full-stack e-commerce application for browsing products, managing carts, placing orders, and handling products through an admin system.",
     technologies: ["Python", "Django", "React", "JavaScript", "REST API"],
-    type: "01",
+    type: "02",
     status: "IN DEVELOPMENT",
     images: [
       { src: "/images/projects/ecommerce.jpg", label: "HOME" },
@@ -29,7 +58,7 @@ const projects = [
   },
   {
     slug: "alfa-lithium",
-    number: "02",
+    number: "03",
     category: "CLIENT WEBSITE",
     title: "ALFA Lithium",
     titleAccent: "Batteries.",
@@ -37,7 +66,7 @@ const projects = [
     description:
       "A responsive business website built for ALFA Lithium Batteries to present its brand, products, and services through a clean digital experience.",
     technologies: ["React", "JavaScript", "CSS3", "Responsive UI"],
-    type: "02",
+    type: "03",
     status: "LIVE",
     liveUrl: "https://alfa-website-ecru.vercel.app",
     images: [
@@ -49,7 +78,7 @@ const projects = [
   },
   {
     slug: "nutriai",
-    number: "03",
+    number: "04",
     category: "AI DIET PLANNING APPLICATION",
     title: "NutriAI",
     titleAccent: "Diet Planner.",
@@ -57,7 +86,7 @@ const projects = [
     description:
       "NutriAI is a React-based diet planning application designed to make personalized diet planning simple and accessible. It features a welcoming home page, an interactive diet planner, and a results interface that helps users explore diet plans based on their needs.",
     technologies: ["React", "JavaScript", "CSS3", "AI-Powered Planning"],
-    type: "03",
+    type: "04",
     status: "LIVE",
     liveUrl: "https://nutriai-orcin.vercel.app/",
     images: [
@@ -71,6 +100,7 @@ const projects = [
     ],
   },
 ];
+
 
 const AUTO_SLIDE_DELAY = 3000;
 
@@ -107,27 +137,42 @@ function ProjectVisual({ project }) {
     );
   };
 
-  if (!images.length) {
-    return (
-      <div className="ecommerce-preview">
-        <div className="ecommerce-grid" />
-        <div className="ecommerce-top">
-          <span>FULL STACK</span>
-          <span>
-            {project.number} / {String(projects.length).padStart(2, "0")}
-          </span>
-        </div>
-        <div className="ecommerce-center">
-          <span className="ecommerce-outline">SHOP</span>
-          <span className="ecommerce-solid">E-COMMERCE</span>
-        </div>
-        <div className="ecommerce-bottom">
-          <span>PYTHON / DJANGO / REACT</span>
-          <span>WEB APPLICATION</span>
-        </div>
+ if (!images.length) {
+  const isJobMatcher = project.slug === "jobmatcherai";
+
+  return (
+    <div className="ecommerce-preview">
+      <div className="ecommerce-grid" />
+
+      <div className="ecommerce-top">
+        <span>{isJobMatcher ? "AI AUTOMATION" : "FULL STACK"}</span>
+        <span>
+          {project.number} / {String(projects.length).padStart(2, "0")}
+        </span>
       </div>
-    );
-  }
+
+      <div className="ecommerce-center">
+        <span className="ecommerce-outline">
+          {isJobMatcher ? "AI" : "SHOP"}
+        </span>
+        <span className="ecommerce-solid">
+          {isJobMatcher ? "JOBMATCHERAI" : "E-COMMERCE"}
+        </span>
+      </div>
+
+      <div className="ecommerce-bottom">
+        <span>
+          {isJobMatcher
+            ? "REACT / SUPABASE / N8N / GEMINI"
+            : "PYTHON / DJANGO / REACT"}
+        </span>
+        <span>
+          {isJobMatcher ? "JOB MATCHING PLATFORM" : "WEB APPLICATION"}
+        </span>
+      </div>
+    </div>
+  );
+}
 
   return (
     <div className="browser-preview">

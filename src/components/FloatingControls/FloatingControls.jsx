@@ -6,6 +6,7 @@ import {
   Sun,
   Moon,
   X,
+  ArrowUpRight,
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import "./FloatingControls.css";
@@ -18,7 +19,11 @@ const technologies = [
   "Python",
   "Django",
   "JavaScript",
+  "REST APIs",
   "MySQL",
+  "n8n",
+  "Gemini AI",
+  "RAG",
 ];
 
 function FloatingControls() {
@@ -32,18 +37,16 @@ function FloatingControls() {
 
   const [introOpen, setIntroOpen] = useState(false);
 
-  // Apply and save the selected theme.
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
 
     try {
       localStorage.setItem("portfolio-theme", theme);
     } catch {
-      // Theme still works without localStorage.
+      // Theme works without localStorage.
     }
   }, [theme]);
 
-  // Automatically close the introduction.
   useEffect(() => {
     if (!introOpen) return;
 
@@ -54,7 +57,6 @@ function FloatingControls() {
     return () => window.clearTimeout(timer);
   }, [introOpen]);
 
-  // Prevent background scrolling while intro is open.
   useEffect(() => {
     if (!introOpen) return;
 
@@ -66,7 +68,6 @@ function FloatingControls() {
     };
   }, [introOpen]);
 
-  // Close introduction with Escape.
   useEffect(() => {
     if (!introOpen) return;
 
@@ -77,10 +78,7 @@ function FloatingControls() {
     };
 
     window.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-    };
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [introOpen]);
 
   const toggleTheme = () => {
@@ -89,13 +87,22 @@ function FloatingControls() {
     );
   };
 
+  const reveal = (delay = 0) => ({
+    initial: { opacity: 0, y: 18 },
+    animate: { opacity: 1, y: 0 },
+    transition: {
+      delay,
+      duration: 0.7,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  });
+
   return (
     <>
       <aside
         className="floating-controls"
         aria-label="Portfolio controls"
       >
-        {/* Intro button */}
         <button
           type="button"
           className="floating-control"
@@ -107,7 +114,6 @@ function FloatingControls() {
           <span className="floating-tooltip">Intro</span>
         </button>
 
-        {/* CV button */}
         <a
           className="floating-control"
           href={CV_PATH}
@@ -120,7 +126,6 @@ function FloatingControls() {
           <span className="floating-tooltip">My CV</span>
         </a>
 
-        {/* Theme button */}
         <button
           type="button"
           className="floating-control"
@@ -142,7 +147,6 @@ function FloatingControls() {
         </button>
       </aside>
 
-      {/* Cinematic introduction */}
       <AnimatePresence>
         {introOpen && (
           <motion.div
@@ -153,7 +157,7 @@ function FloatingControls() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.45 }}
+            transition={{ duration: 0.4 }}
           >
             <div className="cinema-background" />
             <div className="cinema-vignette" />
@@ -171,14 +175,10 @@ function FloatingControls() {
             />
 
             <motion.div
-              className="cinema-light-line"
-              initial={{ scaleX: 0, opacity: 0 }}
-              animate={{ scaleX: 1, opacity: 1 }}
-              transition={{
-                delay: 0.8,
-                duration: 0.9,
-                ease: "easeOut",
-              }}
+              className="cinema-orbit"
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.5, duration: 1.2 }}
             />
 
             <button
@@ -191,122 +191,140 @@ function FloatingControls() {
               <X size={19} />
             </button>
 
-            <div className="cinema-content">
-              <motion.p
-                className="cinema-overline"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  delay: 0.25,
-                  duration: 0.5,
-                }}
-              >
-                A DIGITAL INTRODUCTION
-              </motion.p>
+            <div className="cinema-shell">
+              <div className="cinema-topline">
+                <motion.span {...reveal(0.15)}>
+                  PORTFOLIO / INTRODUCTION
+                </motion.span>
 
-              <motion.h1
-                id="intro-title"
-                className="cinema-name"
-                initial={{
-                  opacity: 0,
-                  y: 22,
-                  filter: "blur(14px)",
-                  letterSpacing: "0.12em",
-                }}
-                animate={{
-                  opacity: 1,
-                  y: 0,
-                  filter: "blur(0px)",
-                  letterSpacing: "-0.045em",
-                }}
-                transition={{
-                  delay: 0.55,
-                  duration: 0.9,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-              >
-                Sufiyan Ali Tanveer<span>.</span>
-              </motion.h1>
+                <motion.span {...reveal(0.25)}>
+                  DEVELOPER PROFILE <i />
+                </motion.span>
+              </div>
 
-              <motion.div
-                className="cinema-identity"
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  delay: 1.15,
-                  duration: 0.65,
-                }}
-              >
-                <h2>Full-Stack Web Developer</h2>
+              <div className="cinema-layout">
+                <div className="cinema-main">
+                  <motion.p
+                    className="cinema-overline"
+                    {...reveal(0.35)}
+                  >
+                    HELLO, I'M
+                  </motion.p>
 
-                <p>
-                  Focused on building modern web applications
-                  and AI-powered experiences.
-                </p>
-              </motion.div>
+                  <motion.h1
+                    id="intro-title"
+                    className="cinema-name"
+                    initial={{
+                      opacity: 0,
+                      y: 35,
+                      filter: "blur(12px)",
+                    }}
+                    animate={{
+                      opacity: 1,
+                      y: 0,
+                      filter: "blur(0px)",
+                    }}
+                    transition={{
+                      delay: 0.5,
+                      duration: 1,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                  >
+                    Sufiyan
+                    <br />
+                    <span>Ali Tanveer.</span>
+                  </motion.h1>
 
-              <motion.div
-                className="cinema-tech-section"
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  delay: 1.75,
-                  duration: 0.6,
-                }}
-              >
-                <span className="cinema-section-label">
-                  TECHNOLOGIES I WORK WITH
-                </span>
+                  <motion.div
+                    className="cinema-role"
+                    {...reveal(1.05)}
+                  >
+                    <span className="cinema-role-dot" />
+                    FULL-STACK DEVELOPER
+                    <span className="cinema-role-separator">/</span>
+                    AI AUTOMATION
+                  </motion.div>
 
-                <div className="cinema-tech-list">
-                  {technologies.map((technology, index) => (
-                    <motion.span
-                      key={technology}
-                      className="cinema-tech"
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{
-                        delay: 1.95 + index * 0.12,
-                        duration: 0.4,
-                      }}
-                    >
-                      {technology}
-                    </motion.span>
-                  ))}
+                  <motion.p
+                    className="cinema-description"
+                    {...reveal(1.3)}
+                  >
+                    I build modern web applications and
+                    intelligent digital experiences, combining
+                    thoughtful frontend design with powerful
+                    backend systems and AI-driven automation.
+                  </motion.p>
+
+                  <motion.div
+                    className="cinema-signature"
+                    {...reveal(1.65)}
+                  >
+                    <span className="cinema-signature-line" />
+                    <span>BUILDING IDEAS INTO REALITY</span>
+                  </motion.div>
                 </div>
-              </motion.div>
+
+                <motion.aside
+                  className="cinema-side"
+                  {...reveal(1.1)}
+                >
+                  <div className="cinema-side-heading">
+                    <span>01 / EXPERTISE</span>
+                    <ArrowUpRight size={17} />
+                  </div>
+
+                  <div className="cinema-expertise">
+                    <div>
+                      <span>01</span>
+                      <p>Frontend Development</p>
+                    </div>
+                    <div>
+                      <span>02</span>
+                      <p>Backend Engineering</p>
+                    </div>
+                    <div>
+                      <span>03</span>
+                      <p>AI & Automation</p>
+                    </div>
+                  </div>
+
+                  <div className="cinema-stack">
+                    <span className="cinema-stack-label">
+                      TECHNOLOGIES
+                    </span>
+
+                    <div className="cinema-tech-list">
+                      {technologies.map((technology, index) => (
+                        <motion.span
+                          key={technology}
+                          initial={{ opacity: 0, x: 12 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{
+                            delay: 1.7 + index * 0.07,
+                            duration: 0.4,
+                          }}
+                        >
+                          {technology}
+                          {index !== technologies.length - 1 && (
+                            <span className="cinema-tech-divider">
+                              /
+                            </span>
+                          )}
+                        </motion.span>
+                      ))}
+                    </div>
+                  </div>
+                </motion.aside>
+              </div>
 
               <motion.div
-                className="cinema-statement"
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  delay: 2.7,
-                  duration: 0.65,
-                }}
+                className="cinema-bottom"
+                {...reveal(2.5)}
               >
-                <span className="cinema-statement-line" />
-
-                <p>
-                  I enjoy turning complex ideas into useful,
-                  elegant digital products — from frontend
-                  experiences to intelligent backend systems.
-                </p>
+                <span>DESIGNING. DEVELOPING. AUTOMATING.</span>
+                <span>PAKISTAN <b>·</b> 2026</span>
               </motion.div>
             </div>
-
-            <motion.div
-              className="cinema-footer"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{
-                delay: 3.2,
-                duration: 0.5,
-              }}
-            >
-              <span>DESIGNING · DEVELOPING · BUILDING</span>
-              <span>2026</span>
-            </motion.div>
 
             <motion.div
               className="intro-progress"

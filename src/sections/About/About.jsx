@@ -1,145 +1,207 @@
 
 import { motion } from "framer-motion";
 import {
-  ArrowUpRight,
+  GraduationCap,
   Code2,
-  Layers3,
+  Workflow,
   Rocket,
+  Lightbulb,
+  Puzzle,
+  TrendingUp,
 } from "lucide-react";
 import "./About.css";
 
-const highlights = [
+const journey = [
   {
+    
+    title: "Education",
+    description: "BS Computer Science",
+    detail: "Commerce University, D.I. Khan",
+    icon: GraduationCap,
+  },
+  {
+    
+    title: "Development",
+    description: "Building digital experiences",
+    detail: "Creating useful, responsive web applications.",
     icon: Code2,
-    title: "Clean Development",
-    text: "Building readable, maintainable web applications.",
   },
   {
-    icon: Layers3,
-    title: "Full-Stack Thinking",
-    text: "Connecting React interfaces with Django backends and APIs.",
+    
+    title: "AI & Automation",
+    description: "Exploring intelligent solutions",
+    detail: "Building AI-powered workflows, agents and RAG systems.",
+    icon: Workflow,
   },
   {
+    
+    title: "Future Goals",
+    description: "Grow, innovate & contribute",
+    detail: "Continuously learning and creating meaningful technology.",
     icon: Rocket,
-    title: "Continuous Growth",
-    text: "Learning, experimenting, and improving with every project.",
+  },
+];
+
+const principles = [
+  {
+    
+    title: "Curiosity",
+    description: "Always exploring how things work and what is possible.",
+    icon: Lightbulb,
+  },
+  {
+    
+    title: "Innovation",
+    description: "Finding new ways to use technology and automation.",
+    icon: Workflow,
+  },
+  {
+    
+    title: "Problem Solving",
+    description: "Turning complex challenges into practical solutions.",
+    icon: Puzzle,
+  },
+  {
+    
+    title: "Growth",
+    description: "Learning continuously and improving through experience.",
+    icon: TrendingUp,
   },
 ];
 
 function About() {
   return (
     <section className="about" id="about">
-      <div className="about-grid" aria-hidden="true" />
-      <div className="about-glow about-glow-one" aria-hidden="true" />
-      <div className="about-glow about-glow-two" aria-hidden="true" />
+      <div className="about-background-glow about-glow-one" />
+      <div className="about-background-glow about-glow-two" />
 
       <div className="about-container">
         <motion.div
-          className="about-header"
-          initial={{ opacity: 0, y: 18 }}
+          className="about-heading"
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <span className="about-label">ABOUT</span>
-          <span className="about-header-note">
-            GET TO KNOW ME
+          <span className="about-eyebrow">
+            MY JOURNEY
           </span>
-          <div className="about-line" />
+
+          <h2>
+            Turning Ideas into <span>Impact.</span>
+          </h2>
+
+          <p>
+            A little about my journey, mindset and what drives me.
+          </p>
         </motion.div>
 
-        <div className="about-main">
+        <div className="about-layout">
           <motion.div
-            className="about-title"
-            initial={{ opacity: 0, x: -24 }}
+            className="about-timeline"
+            initial={{ opacity: 0, x: -25 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.65 }}
           >
-            <p className="about-kicker">
-              <span className="about-kicker-dot" />
-              THE DEVELOPER BEHIND THE CODE
-            </p>
+            <div className="about-timeline-label">
+              MY JOURNEY SO FAR
+            </div>
 
-            <h2>
-              Building with
-              <br />
-              <span>purpose.</span>
-            </h2>
+            <div className="about-timeline-list">
+              {journey.map((item, index) => {
+                const Icon = item.icon;
 
-            <p className="about-title-note">
-              Curious by nature.
-              <br />
-              Driven by meaningful solutions.
-            </p>
+                return (
+                  <motion.div
+                    className="about-timeline-item"
+                    key={item.number}
+                    initial={{ opacity: 0, y: 15 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{
+                      duration: 0.45,
+                      delay: index * 0.12,
+                    }}
+                  >
+                    <div className="about-timeline-marker">
+                      <Icon size={19} />
+                    </div>
+
+                    <div className="about-timeline-content">
+                      <span>{item.title}</span>
+                      <h4>{item.description}</h4>
+                      <p>{item.detail}</p>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
           </motion.div>
 
           <motion.div
-            className="about-content"
-            initial={{ opacity: 0, x: 24 }}
+            className="about-intro"
+            initial={{ opacity: 0, x: 25 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.65, delay: 0.12 }}
           >
-            <p className="about-lead">
-              I'm Sufiyan Ali Tanveer, a Full-Stack Web Developer
-              focused on turning ideas into practical digital products.
+            <span className="about-intro-label">
+              THE STORY BEHIND THE DEVELOPER
+            </span>
+
+            <h3>
+              More than a developer.
+              <span> A problem solver.</span>
+            </h3>
+
+            <p className="about-intro-lead">
+              A Computer Science graduate interested in creating
+              meaningful digital experiences through technology.
             </p>
 
             <p>
-              I work with Python and Django on the backend, alongside
-              React and JavaScript to create responsive and interactive
-              user experiences.
+              I enjoy understanding how things work, exploring
+              new ideas and turning challenges into practical
+              solutions. My journey has taken me from web
+              development into AI and automation, where I continue
+              to explore smarter ways to build.
             </p>
 
-            <p>
-              From developing frontend interfaces to connecting APIs
-              and databases, I enjoy understanding how each part of
-              an application works together.
-            </p>
+            <div className="about-principles">
+              <div className="about-principles-heading">
+                <span> MY MINDSET</span>
+                <span>WHAT DRIVES ME</span>
+              </div>
 
-            <p>
-              Through personal projects, freelance work, and internship
-              experience, I'm continuously improving my development
-              skills and learning to build better software.
-            </p>
+              <div className="about-principles-grid">
+                {principles.map((item, index) => {
+                  const Icon = item.icon;
 
-            <div className="about-highlights">
-              {highlights.map(({ icon: Icon, title, text }, index) => (
-                <motion.div
-                  className="about-highlight"
-                  key={title}
-                  initial={{ opacity: 0, y: 14 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{
-                    duration: 0.45,
-                    delay: index * 0.1,
-                  }}
-                >
-                  <div className="about-highlight-icon">
-                    <Icon size={19} strokeWidth={1.7} />
-                  </div>
+                  return (
+                    <motion.div
+                      className="about-principle"
+                      key={item.number}
+                      initial={{ opacity: 0, y: 12 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{
+                        duration: 0.4,
+                        delay: index * 0.08,
+                      }}
+                    >
+                      <div className="about-principle-top">
+                        <Icon size={18} />
+                        <span>{item.number}</span>
+                      </div>
 
-                  <div>
-                    <h3>{title}</h3>
-                    <p>{text}</p>
-                  </div>
-
-                  <ArrowUpRight
-                    className="about-highlight-arrow"
-                    size={17}
-                  />
-                </motion.div>
-              ))}
+                      <h4>{item.title}</h4>
+                      <p>{item.description}</p>
+                    </motion.div>
+                  );
+                })}
+              </div>
             </div>
-
-            <a href="#contact" className="about-link">
-              LET'S BUILD SOMETHING
-              <span className="about-link-icon">
-                <ArrowUpRight size={17} />
-              </span>
-            </a>
           </motion.div>
         </div>
       </div>

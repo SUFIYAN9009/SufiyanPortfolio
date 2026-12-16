@@ -203,25 +203,23 @@ function Contact() {
               ))}
             </div>
           </div>
+{/* PROFILE DETAILS */}
+<div className="dashboard-details">
+  <div className="dashboard-detail-row">
+    <span className="detail-key">developer</span>
+    <strong>Sufiyan Ali Tanveer</strong>
+  </div>
 
-          {/* PROFILE DETAILS */}
-          <div className="dashboard-details">
-            <div className="dashboard-detail-row">
-              <span className="detail-key">engineer</span>
-              <strong>Sufiyan Ali Tanveer</strong>
-            </div>
+  <div className="dashboard-detail-row">
+    <span className="detail-key">region</span>
+    <strong>D.I. Khan / Pakistan</strong>
+  </div>
 
-            <div className="dashboard-detail-row">
-              <span className="detail-key">region</span>
-              <strong>D.I. Khan / Pakistan</strong>
-            </div>
-
-            <div className="dashboard-detail-row">
-              <span className="detail-key">mode</span>
-              <strong>project-based | full-time opportunities</strong>
-            </div>
-          </div>
-
+  <div className="dashboard-detail-row">
+    <span className="detail-key">availability</span>
+    <strong>Project-based | Full-time opportunities</strong>
+  </div>
+</div>
           {/* CONTACT FORM */}
           <div className="dashboard-form-section">
             <div className="dashboard-form-heading">
@@ -231,8 +229,6 @@ function Contact() {
                 </span>
                 <h3>Tell me what you're building.</h3>
               </div>
-
-              <span className="dashboard-form-number">01 — 04</span>
             </div>
 
             <form className="contact-form" onSubmit={handleSubmit}>

@@ -2196,3 +2196,492 @@
     align-items: flex-start;
   }
 }
+
+/* =========================================
+   HERO — OPEN EDITORIAL TECHNOLOGY SECTION
+   No dashboard cards / Existing color theme
+========================================= */
+
+.hero-expertise {
+  position: relative;
+  width: 100%;
+  padding-top: 24px;
+  border-top: 1px solid rgba(111, 153, 232, 0.18);
+}
+
+.hero-expertise-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+.hero-expertise-heading h2 {
+  margin: 9px 0 7px;
+  color: #f4f7ff;
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+
+.hero-expertise-heading h2 span {
+  color: #38bdf8;
+}
+
+.hero-expertise-heading p {
+  margin: 0;
+  color: #94a9cf;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.hero-expertise-count {
+  flex-shrink: 0;
+  padding-bottom: 5px;
+  color: #8297bd;
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+/* TECHNOLOGY COLLECTION */
+
+.hero-tech-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 30px;
+  margin: 0;
+}
+
+.hero-tech-item {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  min-height: 82px;
+  padding: 14px 4px;
+  overflow: visible;
+  border: 0;
+  border-bottom: 1px solid rgba(111, 153, 232, 0.13);
+  border-radius: 0;
+  background: transparent;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.hero-tech-item::before {
+  display: none;
+}
+
+.hero-tech-item:hover {
+  border-color: rgba(56, 189, 248, 0.4);
+  background: transparent;
+  transform: translateY(-3px);
+}
+
+.hero-tech-number {
+  position: static;
+  align-self: flex-start;
+  margin-top: 5px;
+  color: rgba(129, 140, 248, 0.7);
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+}
+
+.hero-tech-icon {
+  display: grid;
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  border-radius: 11px;
+  background: linear-gradient(
+    145deg,
+    rgba(56, 189, 248, 0.12),
+    rgba(139, 92, 246, 0.1)
+  );
+  color: #38bdf8;
+}
+
+.hero-tech-item:hover .hero-tech-icon {
+  transform: scale(1.06);
+}
+
+.hero-tech-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.hero-tech-item strong {
+  color: #e6edff;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.hero-tech-type {
+  color: #8ea5cd;
+  font-size: 12px;
+}
+
+.hero-tech-info small {
+  color: #8ea5cd;
+  font-size: 12px;
+}
+
+.tech-badge {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+/* SECTION DIVIDER */
+
+.hero-expertise-divider {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 38px 0 18px;
+}
+
+.hero-expertise-divider > span:first-child,
+.hero-expertise-divider > span:last-child {
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(56, 189, 248, 0.2),
+    rgba(139, 92, 246, 0.12)
+  );
+}
+
+.hero-expertise-divider .hero-overline {
+  flex-shrink: 0;
+  color: #a5a5ff;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+}
+
+/* CAPABILITIES — EDITORIAL ROWS */
+
+.hero-capability-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 22px;
+  margin: 0;
+}
+
+.hero-capability {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 15px 2px;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid rgba(111, 153, 232, 0.13);
+  background: transparent;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.hero-capability:hover {
+  transform: translateY(-3px);
+  border-color: rgba(139, 92, 246, 0.5);
+  box-shadow: none;
+}
+
+.hero-capability-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid rgba(56, 189, 248, 0.16);
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.08);
+  color: #60a5fa;
+}
+
+.hero-capability-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.hero-capability strong {
+  color: #e5ecff;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.hero-capability-copy small {
+  color: #8ea5cd;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.hero-capability-index {
+  position: static;
+  align-self: flex-start;
+  color: rgba(129, 140, 248, 0.65);
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+}
+
+.hero-capability-arrow {
+  flex-shrink: 0;
+  color: rgba(56, 189, 248, 0.55);
+  transition:
+    transform 0.25s ease,
+    color 0.25s ease;
+}
+
+.hero-capability:hover .hero-capability-arrow {
+  color: #38bdf8;
+  transform: translate(3px, -3px);
+}
+
+/* =========================================
+   LIGHT THEME — SAME OCEAN BLUE PALETTE
+========================================= */
+
+:root:not([data-theme="dark"]) .hero-expertise {
+  border-color: rgba(80, 112, 148, 0.2);
+}
+
+:root:not([data-theme="dark"]) .hero-expertise-heading h2 {
+  color: #14253b;
+}
+
+:root:not([data-theme="dark"]) .hero-expertise-heading h2 span {
+  color: #3478d4;
+}
+
+:root:not([data-theme="dark"]) .hero-expertise-heading p {
+  color: #647b92;
+}
+
+:root:not([data-theme="dark"]) .hero-expertise-count {
+  color: #71849a;
+}
+
+:root:not([data-theme="dark"]) .hero-tech-item {
+  border-color: rgba(80, 112, 148, 0.17);
+}
+
+:root:not([data-theme="dark"]) .hero-tech-number {
+  color: rgba(52, 120, 212, 0.65);
+}
+
+:root:not([data-theme="dark"]) .hero-tech-icon {
+  border-color: rgba(52, 120, 212, 0.18);
+  background: linear-gradient(
+    145deg,
+    rgba(52, 120, 212, 0.1),
+    rgba(105, 201, 208, 0.14)
+  );
+  color: #3478d4;
+}
+
+:root:not([data-theme="dark"]) .hero-tech-item strong {
+  color: #14253b;
+}
+
+:root:not([data-theme="dark"]) .hero-tech-info small {
+  color: #71849a;
+}
+
+:root:not([data-theme="dark"]) .hero-expertise-divider > span:first-child,
+:root:not([data-theme="dark"]) .hero-expertise-divider > span:last-child {
+  background: linear-gradient(
+    90deg,
+    rgba(52, 120, 212, 0.2),
+    rgba(120, 99, 201, 0.15)
+  );
+}
+
+:root:not([data-theme="dark"]) .hero-expertise-divider .hero-overline {
+  color: #7863c9;
+}
+
+:root:not([data-theme="dark"]) .hero-capability {
+  border-color: rgba(80, 112, 148, 0.17);
+}
+
+:root:not([data-theme="dark"]) .hero-capability-icon {
+  border-color: rgba(52, 120, 212, 0.16);
+  background: rgba(52, 120, 212, 0.08);
+  color: #3478d4;
+}
+
+:root:not([data-theme="dark"]) .hero-capability strong {
+  color: #14253b;
+}
+
+:root:not([data-theme="dark"]) .hero-capability-copy small {
+  color: #71849a;
+}
+
+:root:not([data-theme="dark"]) .hero-capability-index {
+  color: rgba(52, 120, 212, 0.65);
+}
+
+:root:not([data-theme="dark"]) .hero-capability-arrow {
+  color: rgba(52, 120, 212, 0.65);
+}
+
+:root:not([data-theme="dark"]) .hero-capability:hover .hero-capability-arrow {
+  color: #3478d4;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1024px) {
+  .hero-tech-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 20px;
+  }
+
+  .hero-capability-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-expertise {
+    padding-top: 20px;
+  }
+
+  .hero-expertise-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .hero-expertise-heading h2 {
+    font-size: 26px;
+  }
+
+  .hero-expertise-heading p {
+    font-size: 13px;
+  }
+
+  .hero-expertise-count {
+    font-size: 10px;
+  }
+
+  .hero-tech-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 14px;
+  }
+
+  .hero-tech-item {
+    min-height: 72px;
+    gap: 9px;
+    padding: 12px 1px;
+  }
+
+  .hero-tech-number {
+    font-size: 9px;
+  }
+
+  .hero-tech-icon {
+    width: 33px;
+    height: 33px;
+    border-radius: 9px;
+  }
+
+  .hero-tech-icon svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .hero-tech-item strong {
+    font-size: 12px;
+  }
+
+  .hero-tech-info small {
+    font-size: 10px;
+  }
+
+  .hero-expertise-divider {
+    gap: 12px;
+    margin: 28px 0 12px;
+  }
+
+  .hero-capability-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 14px;
+  }
+
+  .hero-capability {
+    gap: 8px;
+    padding: 12px 0;
+  }
+
+  .hero-capability-icon {
+    width: 31px;
+    height: 31px;
+  }
+
+  .hero-capability-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .hero-capability strong {
+    font-size: 11px;
+  }
+
+  .hero-capability-copy small {
+    font-size: 10px;
+  }
+
+  .hero-capability-index {
+    font-size: 9px;
+  }
+
+  .hero-capability-arrow {
+    display: none;
+  }
+}
+
+@media (max-width: 390px) {
+  .hero-tech-list {
+    gap: 0 10px;
+  }
+
+  .hero-tech-item {
+    gap: 7px;
+  }
+
+  .hero-tech-number {
+    display: none;
+  }
+
+  .hero-tech-item strong {
+    font-size: 11px;
+  }
+
+  .hero-capability-list {
+    gap: 0 10px;
+  }
+}

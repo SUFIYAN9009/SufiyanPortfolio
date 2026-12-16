@@ -1,33 +1,21 @@
 
 /* =========================================
    FLOATING PORTFOLIO CONTROLS
-   Three individual buttons — no outer block
 ========================================= */
 
 .floating-controls {
   position: absolute;
   top: 24px;
   right: 28px;
-  left: auto;
   z-index: 1000;
 
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 12px;
-
-  padding: 0;
-  border: none;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
 }
 
 .floating-control {
   position: relative;
-
   display: grid;
   width: 46px;
   height: 46px;
@@ -72,7 +60,6 @@
   z-index: 1001;
 
   padding: 8px 12px;
-
   border: 1px solid var(--border);
   border-radius: 8px;
 
@@ -86,7 +73,6 @@
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-
   transform: translate(-50%, -4px);
 
   transition: 0.2s ease;
@@ -101,22 +87,34 @@
 }
 
 /* =========================================
-   CINEMATIC INTRO OVERLAY
+   CINEMATIC INTRO — FOUNDATION
 ========================================= */
 
 .intro-overlay {
+  --intro-white: #f1f5ff;
+  --intro-muted: #94a9c1;
+  --intro-dim: #657b95;
+  --intro-cyan: #22d3ee;
+  --intro-blue: #38bdf8;
+  --intro-violet: #818cf8;
+  --intro-border: rgba(148, 163, 184, 0.16);
+
   position: fixed;
   inset: 0;
   z-index: 9999;
 
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   isolation: isolate;
 
-  background: #030711;
-  color: #f8fafc;
+  padding: 60px 30px;
+
+  background: #030712;
+  color: var(--intro-white);
 }
 
 .cinema-background {
@@ -126,23 +124,23 @@
 
   background:
     radial-gradient(
-      ellipse at 50% 48%,
-      rgba(14, 116, 144, 0.19),
+      ellipse at 48% 44%,
+      rgba(14, 116, 144, 0.2),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 12% 85%,
+      rgba(79, 70, 229, 0.16),
       transparent 38%
     ),
     radial-gradient(
-      ellipse at 18% 75%,
-      rgba(79, 70, 229, 0.16),
-      transparent 36%
+      ellipse at 92% 12%,
+      rgba(56, 189, 248, 0.13),
+      transparent 35%
     ),
-    radial-gradient(
-      ellipse at 85% 18%,
-      rgba(56, 189, 248, 0.12),
-      transparent 34%
-    ),
-    #030711;
+    #030712;
 
-  animation: cinemaAtmosphere 9s ease-in-out infinite alternate;
+  animation: cinemaAtmosphere 10s ease-in-out infinite alternate;
 }
 
 @keyframes cinemaAtmosphere {
@@ -164,15 +162,15 @@
   background:
     linear-gradient(
       90deg,
-      rgba(3, 7, 17, 0.45),
-      transparent 30%,
-      transparent 70%,
-      rgba(3, 7, 17, 0.45)
+      rgba(3, 7, 18, 0.45),
+      transparent 28%,
+      transparent 72%,
+      rgba(3, 7, 18, 0.45)
     ),
     radial-gradient(
       ellipse at center,
-      transparent 30%,
-      rgba(0, 0, 0, 0.48) 100%
+      transparent 25%,
+      rgba(0, 0, 0, 0.5) 100%
     );
 }
 
@@ -180,38 +178,38 @@
   position: absolute;
   z-index: -2;
 
-  width: 440px;
-  height: 440px;
+  width: 420px;
+  height: 420px;
 
   border-radius: 50%;
-  filter: blur(110px);
+  filter: blur(115px);
   pointer-events: none;
 
-  animation: cinemaGlow 7s ease-in-out infinite alternate;
+  animation: cinemaGlow 8s ease-in-out infinite alternate;
 }
 
 .cinema-glow-left {
-  top: -230px;
-  left: -150px;
-  background: rgba(34, 211, 238, 0.15);
+  top: -220px;
+  left: -170px;
+  background: rgba(34, 211, 238, 0.17);
 }
 
 .cinema-glow-right {
-  right: -200px;
-  bottom: -240px;
-  background: rgba(99, 102, 241, 0.19);
-  animation-delay: -3s;
+  right: -190px;
+  bottom: -230px;
+  background: rgba(99, 102, 241, 0.2);
+  animation-delay: -4s;
 }
 
 @keyframes cinemaGlow {
   from {
-    opacity: 0.5;
+    opacity: 0.45;
     transform: translate3d(0, 0, 0);
   }
 
   to {
-    opacity: 1;
-    transform: translate3d(45px, -30px, 0);
+    opacity: 0.9;
+    transform: translate3d(35px, -28px, 0);
   }
 }
 
@@ -229,111 +227,277 @@
 
   background: linear-gradient(
     90deg,
-    transparent 0%,
-    rgba(34, 211, 238, 0.025) 25%,
+    transparent,
+    rgba(34, 211, 238, 0.035) 25%,
     rgba(56, 189, 248, 0.13) 50%,
     rgba(129, 140, 248, 0.07) 70%,
-    transparent 100%
+    transparent
   );
 
   filter: blur(18px);
 }
 
-.cinema-light-line {
+/* Subtle decorative orbit */
+
+.cinema-orbit {
   position: absolute;
-  top: calc(50% + 66px);
-  left: 50%;
+  top: 50%;
+  right: -180px;
 
-  width: min(320px, 55vw);
-  height: 1px;
+  width: 520px;
+  height: 520px;
 
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(56, 189, 248, 0.7),
-    rgba(129, 140, 248, 0.55),
-    transparent
-  );
+  border: 1px solid rgba(56, 189, 248, 0.055);
+  border-radius: 50%;
 
-  box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
+  box-shadow:
+    0 0 0 55px rgba(56, 189, 248, 0.018),
+    0 0 0 110px rgba(129, 140, 248, 0.014);
 
-  transform-origin: center;
+  transform: translateY(-50%);
   pointer-events: none;
 }
 
 /* =========================================
-   INTRO CONTENT
+   INTRO CONTENT SHELL
 ========================================= */
 
-.cinema-content {
+.cinema-shell {
   position: relative;
   z-index: 2;
 
-  width: min(92%, 850px);
-  padding: 70px 0;
+  width: min(100%, 1120px);
+  margin: auto;
+}
 
-  text-align: center;
+/* Top navigation-style label */
+
+.cinema-topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--intro-border);
+
+  color: var(--intro-dim);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.cinema-topline > span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cinema-topline i {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+  background: var(--intro-cyan);
+
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.65);
+}
+
+/* =========================================
+   MAIN EDITORIAL LAYOUT
+========================================= */
+
+.cinema-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(250px, 0.65fr);
+  align-items: center;
+
+  gap: clamp(45px, 8vw, 115px);
+
+  padding: clamp(55px, 9vh, 95px) 0;
+}
+
+/* =========================================
+   LEFT — NAME AND INTRODUCTION
+========================================= */
+
+.cinema-main {
+  min-width: 0;
 }
 
 .cinema-overline {
-  margin: 0 0 22px;
+  margin: 0 0 20px;
 
-  color: #8ba3bb;
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.32em;
+  color: var(--intro-cyan);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
 }
 
 .cinema-name {
   margin: 0;
 
-  color: #f8fafc;
+  color: var(--intro-white);
   font-family: "Manrope", sans-serif;
-  font-size: clamp(36px, 6vw, 64px);
+  font-size: clamp(58px, 8.2vw, 104px);
   font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.045em;
+  line-height: 0.98;
+  letter-spacing: -0.075em;
 
-  text-shadow:
-    0 0 35px rgba(56, 189, 248, 0.09),
-    0 0 90px rgba(56, 189, 248, 0.06);
+  text-shadow: 0 0 65px rgba(56, 189, 248, 0.08);
 }
 
 .cinema-name span {
-  color: #38bdf8;
+  color: transparent;
+
+  background: linear-gradient(
+    100deg,
+    #7dd3fc 0%,
+    #38bdf8 45%,
+    #a5b4fc 100%
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
 }
 
-.cinema-identity {
-  margin-top: 19px;
+.cinema-role {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+
+  margin-top: 30px;
+
+  color: #b8c9dc;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
 }
 
-.cinema-identity h2 {
+.cinema-role-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+  background: var(--intro-cyan);
+
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.7);
+}
+
+.cinema-role-separator {
+  color: var(--intro-violet);
+}
+
+.cinema-description {
+  max-width: 510px;
+  margin: 23px 0 0;
+
+  color: var(--intro-muted);
+  font-size: 14px;
+  line-height: 1.95;
+  font-weight: 400;
+  letter-spacing: 0.005em;
+}
+
+.cinema-signature {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  margin-top: 35px;
+
+  color: var(--intro-dim);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.19em;
+}
+
+.cinema-signature-line {
+  width: 35px;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    var(--intro-cyan),
+    var(--intro-violet)
+  );
+
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+}
+
+/* =========================================
+   RIGHT — EXPERTISE AND TECHNOLOGIES
+========================================= */
+
+.cinema-side {
+  position: relative;
+  padding-left: 30px;
+  border-left: 1px solid var(--intro-border);
+}
+
+.cinema-side-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 26px;
+
+  color: var(--intro-cyan);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.cinema-side-heading svg {
+  color: var(--intro-violet);
+  opacity: 0.8;
+}
+
+.cinema-expertise {
+  display: flex;
+  flex-direction: column;
+}
+
+.cinema-expertise > div {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.cinema-expertise > div:first-child {
+  padding-top: 0;
+}
+
+.cinema-expertise > div > span {
+  color: var(--intro-dim);
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.cinema-expertise p {
   margin: 0;
 
-  color: #7dd3fc;
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: 0.025em;
-}
-
-.cinema-identity p {
-  margin: 9px 0 0;
-
-  color: #9aabc0;
+  color: #dce9f7;
   font-size: 12px;
-  line-height: 1.7;
+  font-weight: 500;
+  letter-spacing: 0.01em;
 }
 
-.cinema-tech-section {
-  margin-top: 30px;
+/* Technology list — no cards or pills */
+
+.cinema-stack {
+  margin-top: 36px;
 }
 
-.cinema-section-label {
+.cinema-stack-label {
   display: block;
-  margin-bottom: 14px;
+  margin-bottom: 15px;
 
-  color: #71869e;
-  font-size: 8px;
+  color: var(--intro-dim);
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.2em;
 }
@@ -341,131 +505,92 @@
 .cinema-tech-list {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 9px;
+  align-items: center;
+  gap: 9px 0;
 }
 
-.cinema-tech {
-  display: inline-flex;
-  align-items: center;
-
-  padding: 8px 13px;
-
-  border: 1px solid rgba(125, 211, 252, 0.16);
-  border-radius: 30px;
-
-  background: rgba(56, 189, 248, 0.055);
-  color: #c3d8eb;
-
-  font-size: 10px;
+.cinema-tech-list > span {
+  color: #c2d4e8;
+  font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.025em;
-
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-
-  transition:
-    border-color 0.25s ease,
-    background 0.25s ease,
-    color 0.25s ease;
+  line-height: 1.5;
+  white-space: nowrap;
 }
 
-.cinema-tech:hover {
-  border-color: rgba(56, 189, 248, 0.5);
-  background: rgba(56, 189, 248, 0.12);
-  color: #ffffff;
-}
+.cinema-tech-divider {
+  display: inline-block;
+  margin: 0 9px;
 
-.cinema-statement {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 15px;
-
-  max-width: 560px;
-  margin: 29px auto 0;
-}
-
-.cinema-statement-line {
-  width: 32px;
-  height: 1px;
-
-  background: linear-gradient(
-    90deg,
-    #22d3ee,
-    #818cf8
-  );
-
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
-}
-
-.cinema-statement p {
-  margin: 0;
-
-  color: #a7b7c9;
-  font-size: 12px;
-  line-height: 1.9;
-  font-weight: 400;
-  letter-spacing: 0.01em;
+  color: var(--intro-violet);
+  opacity: 0.65;
 }
 
 /* =========================================
-   INTRO CLOSE BUTTON
+   BOTTOM FOOTER
+========================================= */
+
+.cinema-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding-top: 19px;
+  border-top: 1px solid var(--intro-border);
+
+  color: var(--intro-dim);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+}
+
+.cinema-bottom b {
+  padding: 0 4px;
+  color: var(--intro-cyan);
+}
+
+/* =========================================
+   CLOSE BUTTON
 ========================================= */
 
 .intro-close {
   position: absolute;
-  top: 28px;
+  top: 27px;
   right: 30px;
-  z-index: 5;
+  z-index: 10;
 
   display: grid;
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   place-items: center;
 
-  border: 1px solid rgba(148, 163, 184, 0.18);
+  border: 1px solid rgba(148, 163, 184, 0.2);
   border-radius: 50%;
 
   background: rgba(255, 255, 255, 0.035);
   color: #94a3b8;
 
   cursor: pointer;
+
   transition: all 0.25s ease;
 }
 
 .intro-close:hover {
   border-color: rgba(56, 189, 248, 0.55);
-  background: rgba(56, 189, 248, 0.08);
+  background: rgba(56, 189, 248, 0.09);
   color: #7dd3fc;
   transform: rotate(90deg);
 }
 
 /* =========================================
-   INTRO FOOTER AND PROGRESS
+   PROGRESS BAR
 ========================================= */
-
-.cinema-footer {
-  position: absolute;
-  right: 38px;
-  bottom: 32px;
-  left: 38px;
-
-  display: flex;
-  justify-content: space-between;
-
-  color: #61758c;
-  font-size: 8px;
-  font-weight: 600;
-  letter-spacing: 0.19em;
-}
 
 .intro-progress {
   position: absolute;
   right: 0;
   bottom: 0;
   left: 0;
-  z-index: 6;
+  z-index: 20;
 
   height: 2px;
 
@@ -481,12 +606,35 @@
 }
 
 /* =========================================
-   RESPONSIVE
+   TABLET
+========================================= */
+
+@media (max-width: 850px) {
+  .cinema-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 0.75fr);
+    gap: 42px;
+  }
+
+  .cinema-name {
+    font-size: clamp(54px, 8vw, 76px);
+  }
+
+  .cinema-side {
+    padding-left: 23px;
+  }
+
+  .cinema-description {
+    font-size: 13px;
+  }
+}
+
+/* =========================================
+   MOBILE
 ========================================= */
 
 @media (max-width: 600px) {
   .floating-controls {
-    top: 14px;
+    top: 12px;
     right: 12px;
     gap: 8px;
   }
@@ -501,201 +649,121 @@
     height: 18px;
   }
 
-  .cinema-content {
-    width: 90%;
-    padding: 65px 0;
-  }
-
-  .cinema-name {
-    font-size: clamp(32px, 8vw, 46px);
-  }
-
-  .cinema-overline {
-    font-size: 8px;
-    letter-spacing: 0.2em;
-  }
-
-  .cinema-identity h2 {
-    font-size: 14px;
-  }
-
-  .cinema-identity p {
-    max-width: 310px;
-    margin-inline: auto;
-    font-size: 11px;
-  }
-
-  .cinema-tech-section {
-    margin-top: 25px;
-  }
-
-  .cinema-tech-list {
-    gap: 7px;
-  }
-
-  .cinema-tech {
-    padding: 7px 10px;
-    font-size: 9px;
-  }
-
-  .cinema-statement {
-    max-width: 330px;
-    margin-top: 24px;
-  }
-
-  .cinema-statement p {
-    font-size: 11px;
-    line-height: 1.8;
-  }
-
-  .cinema-light-line {
-    top: calc(50% + 52px);
-  }
-
-  .intro-close {
-    top: 18px;
-    right: 18px;
-    width: 36px;
-    height: 36px;
-  }
-
-  .cinema-footer {
-    right: 18px;
-    bottom: 23px;
-    left: 18px;
-    font-size: 7px;
-    letter-spacing: 0.1em;
-  }
-
-  .cinema-glow {
-    width: 300px;
-    height: 300px;
-    filter: blur(85px);
-  }
-}
-
-@media (max-height: 650px) {
-  .cinema-content {
-    padding: 48px 0;
-    transform: scale(0.88);
-  }
-
-  .cinema-tech-section {
-    margin-top: 20px;
-  }
-
-  .cinema-statement {
-    margin-top: 19px;
-  }
-}
-
-/* =========================================
-   REDUCED MOTION
-========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-  .cinema-background,
-  .cinema-glow {
-    animation: none;
-  }
-
-  .floating-control,
-  .floating-tooltip,
-  .intro-close,
-  .cinema-tech {
-    transition: none;
-  }
-}
-
-/* =========================================
-   FLOATING CONTROLS — MOBILE REFINEMENTS
-   Preserve existing colors and animations
-========================================= */
-
-@media (max-width: 600px) {
-  /* Keep controls accessible while scrolling */
-  .floating-controls {
-   position: absolute;
-    top: 12px;
-    right: 12px;
-    left: auto;
-    z-index: 1000;
-    gap: 8px;
-  }
-
-  .floating-control {
-    width: 40px;
-    height: 40px;
-  }
-
-  /* Tooltips are unnecessary on touch screens */
   .floating-tooltip {
     display: none;
   }
 
-  /* Allow the intro to scroll on short phone screens */
   .intro-overlay {
     display: block;
-    overflow-x: hidden;
-    overflow-y: auto;
-    padding: 72px 0 24px;
+    padding: 76px 22px 30px;
   }
 
-  .cinema-content {
-    width: 90%;
+  .cinema-shell {
+    width: 100%;
     max-width: 480px;
     margin: 0 auto;
-    padding: 20px 0 28px;
-    transform: none;
+  }
+
+  .cinema-topline {
+    padding-bottom: 16px;
+    font-size: 7px;
+    letter-spacing: 0.13em;
+  }
+
+  .cinema-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 38px;
+
+    padding: 52px 0 35px;
+  }
+
+  .cinema-overline {
+    margin-bottom: 17px;
+    font-size: 9px;
   }
 
   .cinema-name {
-    font-size: clamp(29px, 8vw, 42px);
-    overflow-wrap: anywhere;
+    font-size: clamp(51px, 12vw, 72px);
+    line-height: 1;
   }
 
-  .cinema-identity p,
-  .cinema-statement p {
-    overflow-wrap: break-word;
+  .cinema-role {
+    gap: 8px;
+    margin-top: 23px;
+    font-size: 8px;
+    letter-spacing: 0.09em;
   }
 
-  .cinema-tech-list {
-    max-width: 100%;
+  .cinema-description {
+    margin-top: 19px;
+    font-size: 12px;
+    line-height: 1.85;
   }
 
-  .cinema-tech {
-    max-width: 100%;
-    overflow-wrap: anywhere;
+  .cinema-signature {
+    margin-top: 25px;
+    font-size: 8px;
+  }
+
+  .cinema-side {
+    padding: 24px 0 0;
+    border-top: 1px solid var(--intro-border);
+    border-left: none;
+  }
+
+  .cinema-side-heading {
+    margin-bottom: 20px;
+  }
+
+  .cinema-expertise > div {
+    padding: 13px 0;
+  }
+
+  .cinema-stack {
+    margin-top: 27px;
+  }
+
+  .cinema-tech-list > span {
+    font-size: 10px;
+  }
+
+  .cinema-bottom {
+    gap: 12px;
+    flex-wrap: wrap;
+
+    padding-top: 16px;
+    font-size: 7px;
+    letter-spacing: 0.1em;
   }
 
   .intro-close {
     position: fixed;
-    top: 14px;
-    right: 14px;
+    top: 17px;
+    right: 16px;
+
+    width: 36px;
+    height: 36px;
   }
 
-  .cinema-footer {
-    position: relative;
-    right: auto;
-    bottom: auto;
-    left: auto;
-    margin: 12px 18px 0;
-    padding-bottom: 12px;
-    gap: 12px;
-    flex-wrap: wrap;
-    line-height: 1.6;
+  .cinema-orbit {
+    right: -310px;
+    width: 430px;
+    height: 430px;
   }
 
-  /* Prevent the short-screen scaling rule from shrinking content */
-  @media (max-height: 650px) {
-    .cinema-content {
-      padding: 20px 0 28px;
-      transform: none;
-    }
+  .cinema-glow {
+    width: 280px;
+    height: 280px;
+    filter: blur(85px);
   }
 }
 
-/* VERY NARROW PHONES */
+/* =========================================
+   VERY SMALL PHONES
+========================================= */
+
 @media (max-width: 360px) {
   .floating-controls {
     top: 10px;
@@ -713,42 +781,87 @@
     height: 17px;
   }
 
-  .cinema-content {
-    width: calc(100% - 36px);
-  }
-
-  .cinema-overline {
-    font-size: 7px;
-    letter-spacing: 0.14em;
+  .intro-overlay {
+    padding-right: 18px;
+    padding-left: 18px;
   }
 
   .cinema-name {
-    font-size: clamp(27px, 8vw, 34px);
+    font-size: 46px;
   }
 
-  .cinema-identity h2 {
-    font-size: 13px;
+  .cinema-role {
+    font-size: 7px;
   }
 
-  .cinema-tech {
-    padding: 6px 8px;
-    font-size: 8px;
+  .cinema-description {
+    font-size: 11px;
   }
 
-  .cinema-footer {
-    font-size: 6.5px;
+  .cinema-topline {
+    font-size: 6px;
+  }
+
+  .cinema-bottom {
+    font-size: 6px;
   }
 }
 
-/* Touch devices: avoid hover-only effects */
+/* =========================================
+   SHORT SCREENS
+========================================= */
+
+@media (max-height: 650px) and (min-width: 601px) {
+  .intro-overlay {
+    padding-top: 45px;
+    padding-bottom: 35px;
+  }
+
+  .cinema-layout {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  .cinema-name {
+    font-size: clamp(54px, 7vw, 78px);
+  }
+
+  .cinema-description {
+    margin-top: 16px;
+  }
+
+  .cinema-signature {
+    margin-top: 22px;
+  }
+
+  .cinema-stack {
+    margin-top: 25px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .cinema-background,
+  .cinema-glow {
+    animation: none;
+  }
+
+  .floating-control,
+  .floating-tooltip,
+  .intro-close {
+    transition: none;
+  }
+}
+
+/* =========================================
+   TOUCH DEVICES
+========================================= */
+
 @media (hover: none) {
   .floating-control:hover {
     transform: none;
-  }
-
-  .cinema-tech:hover {
-    border-color: rgba(125, 211, 252, 0.16);
-    background: rgba(56, 189, 248, 0.055);
-    color: #c3d8eb;
   }
 }

@@ -10,9 +10,9 @@ import {
   Globe2,
   Orbit,
   Braces,
+  Workflow,
 } from "lucide-react";
 import "./Hero.css";
-
 
 const technologies = [
   { name: "Python", type: "Backend", badge: "Py", accent: "#3776ab" },
@@ -27,12 +27,27 @@ const technologies = [
   },
   { name: "REST APIs", type: "Integration", icon: Braces },
   { name: "MySQL", type: "Database", icon: Database },
+  { name: "n8n", type: "Automation", badge: "n8n", accent: "#ea4b71" },
+  {
+    name: "Gemini AI",
+    type: "AI Integration",
+    badge: "AI",
+    accent: "#818cf8",
+  },
+  {
+    name: "RAG",
+    type: "AI Systems",
+    badge: "RAG",
+    accent: "#38bdf8",
+    badgeText: "#07111f",
+  },
 ];
 
 const capabilities = [
   { icon: Code2, title: "Frontend", detail: "Interactive interfaces" },
   { icon: Terminal, title: "Backend", detail: "Logic & APIs" },
   { icon: Database, title: "Database", detail: "Data management" },
+  { icon: Workflow, title: "AI & Automation", detail: "Intelligent workflows" },
 ];
 
 const floatingChips = [
@@ -85,7 +100,7 @@ const stagger = {
 function TechIcon({ tech }) {
   if (tech.icon) {
     const Icon = tech.icon;
-    return <Icon size={20} />;
+    return <Icon size={19} />;
   }
 
   return (
@@ -106,28 +121,26 @@ function Hero() {
 
   return (
     <section className="hero" id="home">
-      
       <div className="hero-background" aria-hidden="true">
         <div className="hero-grid" />
         <div className="hero-glow hero-glow-one" />
         <div className="hero-glow hero-glow-two" />
         <div className="hero-glow hero-glow-three" />
       </div>
-      <div className="hero-container">
-{/* PREMIUM PERSONAL BRAND */}
-<motion.div
-  className="hero-topline"
-  initial={{ opacity: 0, y: -18 }}
-  animate={{ opacity: 1, y: 0 }}
-  transition={{ duration: 0.8, ease: "easeOut" }}
->
-  <div className="hero-name-wrap">
-    <span className="hero-name">SUFIYAN</span>
-    <span className="hero-name-dot">.</span>
-  </div>
-</motion.div>
 
-        {/* MAIN HERO */}
+      <div className="hero-container">
+        <motion.div
+          className="hero-topline"
+          initial={{ opacity: 0, y: -18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+        >
+          <div className="hero-name-wrap">
+            <span className="hero-name">SUFIYAN</span>
+            <span className="hero-name-dot">.</span>
+          </div>
+        </motion.div>
+
         <div className="hero-main">
           <motion.div
             className="hero-content"
@@ -137,7 +150,7 @@ function Hero() {
           >
             <motion.div className="hero-status" variants={reveal}>
               <span className="hero-status-dot" />
-              Full-Stack Web Developer
+              Full-Stack Developer & AI Automation
             </motion.div>
 
             <motion.p className="hero-intro" variants={reveal}>
@@ -154,8 +167,8 @@ function Hero() {
 
             <motion.p className="hero-description" variants={reveal}>
               I build modern web applications with Python, Django, React and
-              JavaScript, combining thoughtful design, reliable backend
-              systems, and clean code.
+              JavaScript, while creating AI-powered solutions using intelligent
+              agents, RAG systems and workflow automation.
             </motion.p>
 
             <motion.div className="hero-actions" variants={reveal}>
@@ -174,7 +187,7 @@ function Hero() {
               <span className="hero-trust-icon">
                 <Sparkles size={16} />
               </span>
-              Building practical solutions through code.
+              Building practical solutions through code and automation.
             </motion.div>
 
             <motion.div className="hero-mini-stats" variants={reveal}>
@@ -193,14 +206,13 @@ function Hero() {
                   <Globe2 size={20} />
                 </span>
                 <span>
-                  <strong>Web solutions</strong>
-                  <small>From UI to API</small>
+                  <strong>Smart solutions</strong>
+                  <small>Web, AI & automation</small>
                 </span>
               </div>
             </motion.div>
           </motion.div>
 
-          {/* PROFILE VISUAL */}
           <motion.div
             className="hero-visual"
             initial={{ opacity: 0, scale: 0.92, x: 35 }}
@@ -216,7 +228,7 @@ function Hero() {
                 <div className="hero-portrait">
                   <img
                     src="/images/profile/profile.jpg"
-                    alt="Sufiyan Ali, Full-Stack Web Developer"
+                    alt="Sufiyan Ali, Full-Stack Developer"
                   />
                 </div>
               </div>
@@ -225,9 +237,7 @@ function Hero() {
                 <motion.div
                   key={chip.text}
                   className={`hero-chip ${chip.className}`}
-                  animate={
-                    reduceMotion ? undefined : { y: [0, -10, 0] }
-                  }
+                  animate={reduceMotion ? undefined : { y: [0, -10, 0] }}
                   transition={{
                     duration: 4.5,
                     repeat: Infinity,
@@ -248,88 +258,82 @@ function Hero() {
                 </motion.div>
               ))}
             </div>
-
-           
           </motion.div>
         </div>
 
-        {/* TOOLKIT AND CAPABILITIES */}
-        <motion.div
-          className="hero-bottom-panels"
+        {/* OPEN TECHNOLOGY & EXPERTISE SECTION */}
+        <motion.section
+          className="hero-expertise"
+          aria-label="Technologies and capabilities"
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, delay: 0.6 }}
         >
-          <div className="hero-glass">
-            <div className="hero-panel-heading">
-              <span className="hero-overline">My Toolkit</span>
-              <span className="hero-subtitle">
-                Technologies I build with
-              </span>
+          <div className="hero-expertise-heading">
+            <div>
+              <span className="hero-overline">MY TECHNOLOGY STACK</span>
+              <h2>Tools behind the work<span>.</span></h2>
+              <p>Technologies I use to build, connect and automate.</p>
             </div>
 
-            <div className="hero-tech-list">
-              {technologies.map((tech, index) => (
-                <motion.div
-                  className="hero-tech-item"
-                  key={tech.name}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.7 + index * 0.08 }}
-                  whileHover={reduceMotion ? undefined : { y: -4 }}
-                >
-                  <span className="hero-tech-number">
-                    0{index + 1}
-                  </span>
+            <span className="hero-expertise-count">TECHNOLOGIES</span>
+          </div>
 
-                  <span className="hero-tech-icon">
-                    <TechIcon tech={tech} />
-                  </span>
+          <div className="hero-tech-list">
+            {technologies.map((tech, index) => (
+              <motion.div
+                className="hero-tech-item"
+                key={tech.name}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.7 + index * 0.07 }}
+                whileHover={reduceMotion ? undefined : { y: -4 }}
+              >
+                
 
+                <span className="hero-tech-icon">
+                  <TechIcon tech={tech} />
+                </span>
+
+                <span className="hero-tech-info">
                   <strong>{tech.name}</strong>
-                  <span className="hero-tech-type">{tech.type}</span>
-                </motion.div>
-              ))}
-            </div>
+                  <small>{tech.type}</small>
+                </span>
+              </motion.div>
+            ))}
           </div>
 
-          <div className="hero-glass">
-            <div className="hero-panel-heading">
-              <span className="hero-overline">Capabilities</span>
-              <span className="hero-subtitle">
-                From interface to infrastructure
-              </span>
-            </div>
+          <div className="hero-expertise-divider">
+            <span />
+            <span className="hero-overline">WHAT I BUILD</span>
+            <span />
+          </div>
 
-            <div className="hero-capability-list">
-              {capabilities.map(({ icon: Icon, title, detail }, index) => (
-                <motion.div
-                  className="hero-capability"
-                  key={title}
-                  initial={{ opacity: 0, x: 12 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.9 + index * 0.1 }}
-                >
-                  <span className="hero-capability-icon">
-                    <Icon size={20} />
-                  </span>
+          <div className="hero-capability-list">
+            {capabilities.map(({ icon: Icon, title, detail }, index) => (
+              <motion.div
+                className="hero-capability"
+                key={title}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 1 + index * 0.1 }}
+              >  
 
+                <span className="hero-capability-icon">
+                  <Icon size={19} />
+                </span>
+
+                <span className="hero-capability-copy">
                   <strong>{title}</strong>
-                  <span className="hero-capability-detail">
-                    {detail}
-                  </span>
+                  <small>{detail}</small>
+                </span>
 
-                  <span className="hero-capability-index">
-                    0{index + 1}
-                  </span>
-                </motion.div>
-              ))}
-            </div>
+              </motion.div>
+            ))}
           </div>
-        </motion.div>
+        </motion.section>
       </div>
 
-      {/* SCROLL INDICATOR */}
       <motion.a
         href="#about"
         className="hero-scroll"
@@ -349,8 +353,6 @@ function Hero() {
           },
         }}
       >
-        <span>Scroll</span>
-        <ArrowDown size={16} />
       </motion.a>
     </section>
   );
