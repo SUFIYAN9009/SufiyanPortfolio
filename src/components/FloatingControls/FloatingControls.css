@@ -1,841 +1,486 @@
 
 /* =========================================
-   FLOATING PORTFOLIO CONTROLS
+   FLOATING CONTROLS
 ========================================= */
 
 .floating-controls {
   position: absolute;
   top: 24px;
   right: 28px;
-  z-index: 1000;
-
+  z-index: 10001;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
 }
 
 .floating-control {
-  position: relative;
-  display: grid;
   width: 46px;
   height: 46px;
-  place-items: center;
-
-  border: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(120, 160, 220, 0.2);
   border-radius: 50%;
-  background: var(--glass-bg-strong);
-  color: var(--text-secondary);
-
-  box-shadow: var(--shadow-glass);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-
+  background: rgba(12, 20, 38, 0.72);
+  color: #dceaff;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   cursor: pointer;
   text-decoration: none;
-
   transition:
-    color 0.25s ease,
-    background 0.25s ease,
-    border-color 0.25s ease,
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+    transform 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    color 0.3s ease;
 }
 
 .floating-control:hover {
-  border-color: var(--border-accent);
-  background: var(--gradient-soft);
-  color: var(--accent);
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-card);
+  transform: translateY(-2px);
+  background: rgba(35, 83, 150, 0.65);
+  border-color: rgba(100, 180, 255, 0.55);
+  color: #ffffff;
+  box-shadow: 0 5px 18px rgba(45, 140, 255, 0.16);
 }
 
-.floating-control svg {
-  flex-shrink: 0;
-}
-
-.floating-tooltip {
-  position: absolute;
-  top: calc(100% + 12px);
-  left: 50%;
-  z-index: 1001;
-
-  padding: 8px 12px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-
-  background: var(--bg-elevated);
-  color: var(--text-primary);
-
-  font-size: 12px;
-  font-weight: 600;
-  white-space: nowrap;
-
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translate(-50%, -4px);
-
-  transition: 0.2s ease;
-  box-shadow: var(--shadow-card);
-}
-
-.floating-control:hover .floating-tooltip,
-.floating-control:focus-visible .floating-tooltip {
-  opacity: 1;
-  visibility: visible;
-  transform: translate(-50%, 0);
+.floating-control.active {
+  border-color: rgba(95, 170, 255, 0.65);
+  color: #8fcaff;
+  box-shadow: 0 0 14px rgba(45, 140, 255, 0.14);
 }
 
 /* =========================================
-   CINEMATIC INTRO — FOUNDATION
+   INTRO OVERLAY
 ========================================= */
 
 .intro-overlay {
-  --intro-white: #f1f5ff;
-  --intro-muted: #94a9c1;
-  --intro-dim: #657b95;
-  --intro-cyan: #22d3ee;
-  --intro-blue: #38bdf8;
-  --intro-violet: #818cf8;
-  --intro-border: rgba(148, 163, 184, 0.16);
-
   position: fixed;
   inset: 0;
-  z-index: 9999;
+  z-index: 9998;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  overflow-x: hidden;
-  overflow-y: auto;
-  isolation: isolate;
-
-  padding: 60px 30px;
-
-  background: #030712;
-  color: var(--intro-white);
-}
-
-.cinema-background {
-  position: absolute;
-  inset: -20%;
-  z-index: -5;
+  padding: 24px;
+  overflow: hidden;
 
   background:
     radial-gradient(
-      ellipse at 48% 44%,
-      rgba(14, 116, 144, 0.2),
-      transparent 40%
+      ellipse at 50% 45%,
+      rgba(20, 48, 91, 0.2),
+      transparent 68%
     ),
-    radial-gradient(
-      ellipse at 12% 85%,
-      rgba(79, 70, 229, 0.16),
-      transparent 38%
-    ),
-    radial-gradient(
-      ellipse at 92% 12%,
-      rgba(56, 189, 248, 0.13),
-      transparent 35%
-    ),
-    #030712;
+    rgba(3, 7, 17, 0.48);
 
-  animation: cinemaAtmosphere 10s ease-in-out infinite alternate;
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+
+  will-change: opacity, backdrop-filter;
 }
 
-@keyframes cinemaAtmosphere {
-  from {
-    transform: scale(1);
-  }
+/* =========================================
+   PREMIUM INTRO CARD
+========================================= */
 
-  to {
-    transform: scale(1.12);
-  }
-}
+.intro-glass-card {
+  position: relative;
+  width: min(620px, 100%);
+  min-height: 315px;
 
-.cinema-vignette {
-  position: absolute;
-  inset: 0;
-  z-index: -3;
-  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+  padding: 48px 52px;
+  border-radius: 22px;
 
   background:
     linear-gradient(
-      90deg,
-      rgba(3, 7, 18, 0.45),
-      transparent 28%,
-      transparent 72%,
-      rgba(3, 7, 18, 0.45)
-    ),
-    radial-gradient(
-      ellipse at center,
-      transparent 25%,
-      rgba(0, 0, 0, 0.5) 100%
+      145deg,
+      rgba(20, 34, 59, 0.96),
+      rgba(9, 17, 33, 0.97) 55%,
+      rgba(16, 28, 51, 0.96)
     );
+
+  border: 1px solid rgba(125, 175, 235, 0.23);
+
+  backdrop-filter: blur(16px) saturate(125%);
+  -webkit-backdrop-filter: blur(16px) saturate(125%);
+
+  box-shadow:
+    0 24px 65px rgba(0, 0, 0, 0.35),
+    0 0 35px rgba(40, 115, 230, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  isolation: isolate;
+  will-change: transform, opacity, filter;
 }
 
-.cinema-glow {
+.intro-glass-card::before {
+  content: "";
   position: absolute;
-  z-index: -2;
-
-  width: 420px;
-  height: 420px;
-
-  border-radius: 50%;
-  filter: blur(115px);
-  pointer-events: none;
-
-  animation: cinemaGlow 8s ease-in-out infinite alternate;
-}
-
-.cinema-glow-left {
-  top: -220px;
-  left: -170px;
-  background: rgba(34, 211, 238, 0.17);
-}
-
-.cinema-glow-right {
-  right: -190px;
-  bottom: -230px;
-  background: rgba(99, 102, 241, 0.2);
-  animation-delay: -4s;
-}
-
-@keyframes cinemaGlow {
-  from {
-    opacity: 0.45;
-    transform: translate3d(0, 0, 0);
-  }
-
-  to {
-    opacity: 0.9;
-    transform: translate3d(35px, -28px, 0);
-  }
-}
-
-.cinema-light-sweep {
-  position: absolute;
-  top: -20%;
-  bottom: -20%;
-  left: -40%;
+  inset: 0;
   z-index: -1;
 
-  width: 35%;
+  border-radius: inherit;
+  pointer-events: none;
+
+  background: linear-gradient(
+    130deg,
+    rgba(100, 165, 255, 0.08),
+    transparent 35%,
+    transparent 70%,
+    rgba(105, 110, 255, 0.055)
+  );
+}
+
+.intro-glass-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 15%;
+
+  width: 70%;
+  height: 1px;
 
   pointer-events: none;
-  transform: skewX(-18deg);
 
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(34, 211, 238, 0.035) 25%,
-    rgba(56, 189, 248, 0.13) 50%,
-    rgba(129, 140, 248, 0.07) 70%,
+    rgba(150, 200, 255, 0.55),
+    transparent
+  );
+}
+
+/* =========================================
+   SUBTLE CARD LIGHTING
+========================================= */
+
+.glass-card-glow {
+  position: absolute;
+  top: -180px;
+  left: -140px;
+
+  width: 380px;
+  height: 380px;
+
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+
+  background: radial-gradient(
+    circle,
+    rgba(36, 119, 255, 0.13),
+    rgba(50, 100, 220, 0.035) 48%,
+    transparent 72%
+  );
+
+  filter: blur(24px);
+}
+
+.glass-card-border-glow {
+  position: absolute;
+  right: -170px;
+  bottom: -210px;
+
+  width: 390px;
+  height: 390px;
+
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+
+  background: radial-gradient(
+    circle,
+    rgba(80, 110, 255, 0.11),
+    rgba(40, 190, 255, 0.025) 48%,
+    transparent 72%
+  );
+
+  filter: blur(28px);
+}
+
+/* =========================================
+   INTRO CONTENT
+========================================= */
+
+.intro-card-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.intro-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 25px;
+
+  color: #91bfff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.7px;
+}
+
+.intro-eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+
+  border-radius: 50%;
+  background: #70baff;
+
+  box-shadow: 0 0 8px rgba(75, 170, 255, 0.55);
+
+  animation: eyebrowPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes eyebrowPulse {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(0.9);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+/* =========================================
+   TYPEWRITER TEXT
+========================================= */
+
+.intro-typed-content {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+
+  min-height: 165px;
+}
+
+.intro-line {
+  min-height: 22px;
+
+  color: rgba(222, 234, 252, 0.84);
+
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.75;
+  letter-spacing: 0.12px;
+
+  overflow-wrap: anywhere;
+}
+
+.intro-line-1 {
+  color: #f5f8ff;
+
+  font-size: clamp(25px, 4vw, 33px);
+  font-weight: 750;
+  line-height: 1.3;
+  letter-spacing: -0.8px;
+}
+
+.intro-line-2 {
+  color: #86bdff;
+
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.intro-line-3,
+.intro-line-4 {
+  color: rgba(205, 221, 245, 0.76);
+
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.typing-cursor {
+  display: inline-block;
+
+  width: 2px;
+  height: 1em;
+
+  margin-left: 4px;
+  vertical-align: -2px;
+
+  background: #80c6ff;
+
+  box-shadow: 0 0 7px rgba(90, 180, 255, 0.55);
+
+  animation: cursorBlink 0.85s steps(2, start) infinite;
+}
+
+@keyframes cursorBlink {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* =========================================
+   BOTTOM ACCENT LINE
+========================================= */
+
+.intro-bottom-line {
+  width: 100%;
+  height: 1px;
+
+  margin-top: 26px;
+  transform-origin: left;
+
+  background: linear-gradient(
+    90deg,
+    rgba(70, 160, 255, 0.7),
+    rgba(100, 120, 255, 0.3),
     transparent
   );
 
-  filter: blur(18px);
+  box-shadow: 0 0 8px rgba(65, 150, 255, 0.14);
 }
 
-/* Subtle decorative orbit */
+/* =========================================
+   HEART AND PARTICLE LAYER
+========================================= */
 
-.cinema-orbit {
+.intro-particles-layer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+  pointer-events: none;
+
+  z-index: 10000;
+
+  contain: layout paint;
+  isolation: isolate;
+}
+
+.intro-particle {
   position: absolute;
-  top: 50%;
-  right: -180px;
+  display: block;
 
-  width: 520px;
-  height: 520px;
-
-  border: 1px solid rgba(56, 189, 248, 0.055);
   border-radius: 50%;
+  pointer-events: none;
+
+  will-change: transform, opacity, filter;
+  transform: translateZ(0);
+}
+
+/* Blue */
+
+.particle-blue {
+  background: #70aaff;
 
   box-shadow:
-    0 0 0 55px rgba(56, 189, 248, 0.018),
-    0 0 0 110px rgba(129, 140, 248, 0.014);
+    0 0 3px rgba(105, 165, 255, 0.85),
+    0 0 7px rgba(70, 130, 255, 0.35);
+}
 
-  transform: translateY(-50%);
-  pointer-events: none;
+/* Cyan */
+
+.particle-cyan {
+  background: #8ceaff;
+
+  box-shadow:
+    0 0 3px rgba(110, 225, 255, 0.85),
+    0 0 7px rgba(60, 200, 255, 0.35);
+}
+
+/* Violet */
+
+.particle-violet {
+  background: #a99aff;
+
+  box-shadow:
+    0 0 3px rgba(160, 140, 255, 0.85),
+    0 0 7px rgba(125, 95, 255, 0.32);
+}
+
+/* White */
+
+.particle-white {
+  background: #e5f2ff;
+
+  box-shadow:
+    0 0 3px rgba(225, 242, 255, 0.9),
+    0 0 7px rgba(180, 220, 255, 0.35);
 }
 
 /* =========================================
-   INTRO CONTENT SHELL
+   RESPONSIVE
 ========================================= */
 
-.cinema-shell {
-  position: relative;
-  z-index: 2;
-
-  width: min(100%, 1120px);
-  margin: auto;
-}
-
-/* Top navigation-style label */
-
-.cinema-topline {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--intro-border);
-
-  color: var(--intro-dim);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-}
-
-.cinema-topline > span:last-child {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.cinema-topline i {
-  width: 7px;
-  height: 7px;
-
-  border-radius: 50%;
-  background: var(--intro-cyan);
-
-  box-shadow: 0 0 12px rgba(34, 211, 238, 0.65);
-}
-
-/* =========================================
-   MAIN EDITORIAL LAYOUT
-========================================= */
-
-.cinema-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(250px, 0.65fr);
-  align-items: center;
-
-  gap: clamp(45px, 8vw, 115px);
-
-  padding: clamp(55px, 9vh, 95px) 0;
-}
-
-/* =========================================
-   LEFT — NAME AND INTRODUCTION
-========================================= */
-
-.cinema-main {
-  min-width: 0;
-}
-
-.cinema-overline {
-  margin: 0 0 20px;
-
-  color: var(--intro-cyan);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.3em;
-}
-
-.cinema-name {
-  margin: 0;
-
-  color: var(--intro-white);
-  font-family: "Manrope", sans-serif;
-  font-size: clamp(58px, 8.2vw, 104px);
-  font-weight: 800;
-  line-height: 0.98;
-  letter-spacing: -0.075em;
-
-  text-shadow: 0 0 65px rgba(56, 189, 248, 0.08);
-}
-
-.cinema-name span {
-  color: transparent;
-
-  background: linear-gradient(
-    100deg,
-    #7dd3fc 0%,
-    #38bdf8 45%,
-    #a5b4fc 100%
-  );
-
-  background-clip: text;
-  -webkit-background-clip: text;
-}
-
-.cinema-role {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-
-  margin-top: 30px;
-
-  color: #b8c9dc;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-}
-
-.cinema-role-dot {
-  width: 7px;
-  height: 7px;
-
-  border-radius: 50%;
-  background: var(--intro-cyan);
-
-  box-shadow: 0 0 12px rgba(34, 211, 238, 0.7);
-}
-
-.cinema-role-separator {
-  color: var(--intro-violet);
-}
-
-.cinema-description {
-  max-width: 510px;
-  margin: 23px 0 0;
-
-  color: var(--intro-muted);
-  font-size: 14px;
-  line-height: 1.95;
-  font-weight: 400;
-  letter-spacing: 0.005em;
-}
-
-.cinema-signature {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-
-  margin-top: 35px;
-
-  color: var(--intro-dim);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.19em;
-}
-
-.cinema-signature-line {
-  width: 35px;
-  height: 1px;
-
-  background: linear-gradient(
-    90deg,
-    var(--intro-cyan),
-    var(--intro-violet)
-  );
-
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
-}
-
-/* =========================================
-   RIGHT — EXPERTISE AND TECHNOLOGIES
-========================================= */
-
-.cinema-side {
-  position: relative;
-  padding-left: 30px;
-  border-left: 1px solid var(--intro-border);
-}
-
-.cinema-side-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-  margin-bottom: 26px;
-
-  color: var(--intro-cyan);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-}
-
-.cinema-side-heading svg {
-  color: var(--intro-violet);
-  opacity: 0.8;
-}
-
-.cinema-expertise {
-  display: flex;
-  flex-direction: column;
-}
-
-.cinema-expertise > div {
-  display: flex;
-  align-items: center;
-  gap: 17px;
-
-  padding: 15px 0;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
-}
-
-.cinema-expertise > div:first-child {
-  padding-top: 0;
-}
-
-.cinema-expertise > div > span {
-  color: var(--intro-dim);
-  font-size: 9px;
-  font-weight: 600;
-}
-
-.cinema-expertise p {
-  margin: 0;
-
-  color: #dce9f7;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-}
-
-/* Technology list — no cards or pills */
-
-.cinema-stack {
-  margin-top: 36px;
-}
-
-.cinema-stack-label {
-  display: block;
-  margin-bottom: 15px;
-
-  color: var(--intro-dim);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-}
-
-.cinema-tech-list {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 9px 0;
-}
-
-.cinema-tech-list > span {
-  color: #c2d4e8;
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 1.5;
-  white-space: nowrap;
-}
-
-.cinema-tech-divider {
-  display: inline-block;
-  margin: 0 9px;
-
-  color: var(--intro-violet);
-  opacity: 0.65;
-}
-
-/* =========================================
-   BOTTOM FOOTER
-========================================= */
-
-.cinema-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-  padding-top: 19px;
-  border-top: 1px solid var(--intro-border);
-
-  color: var(--intro-dim);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.17em;
-}
-
-.cinema-bottom b {
-  padding: 0 4px;
-  color: var(--intro-cyan);
-}
-
-/* =========================================
-   CLOSE BUTTON
-========================================= */
-
-.intro-close {
-  position: absolute;
-  top: 27px;
-  right: 30px;
-  z-index: 10;
-
-  display: grid;
-  width: 42px;
-  height: 42px;
-  place-items: center;
-
-  border: 1px solid rgba(148, 163, 184, 0.2);
-  border-radius: 50%;
-
-  background: rgba(255, 255, 255, 0.035);
-  color: #94a3b8;
-
-  cursor: pointer;
-
-  transition: all 0.25s ease;
-}
-
-.intro-close:hover {
-  border-color: rgba(56, 189, 248, 0.55);
-  background: rgba(56, 189, 248, 0.09);
-  color: #7dd3fc;
-  transform: rotate(90deg);
-}
-
-/* =========================================
-   PROGRESS BAR
-========================================= */
-
-.intro-progress {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 20;
-
-  height: 2px;
-
-  background: linear-gradient(
-    90deg,
-    #22d3ee,
-    #38bdf8,
-    #818cf8
-  );
-
-  box-shadow: 0 0 14px rgba(56, 189, 248, 0.5);
-  transform-origin: left;
-}
-
-/* =========================================
-   TABLET
-========================================= */
-
-@media (max-width: 850px) {
-  .cinema-layout {
-    grid-template-columns: minmax(0, 1fr) minmax(220px, 0.75fr);
-    gap: 42px;
-  }
-
-  .cinema-name {
-    font-size: clamp(54px, 8vw, 76px);
-  }
-
-  .cinema-side {
-    padding-left: 23px;
-  }
-
-  .cinema-description {
-    font-size: 13px;
-  }
-}
-
-/* =========================================
-   MOBILE
-========================================= */
-
-@media (max-width: 600px) {
+@media (max-width: 700px) {
   .floating-controls {
-    top: 12px;
-    right: 12px;
-    gap: 8px;
-  }
-
-  .floating-control {
-    width: 40px;
-    height: 40px;
-  }
-
-  .floating-control svg {
-    width: 18px;
-    height: 18px;
-  }
-
-  .floating-tooltip {
-    display: none;
-  }
-
-  .intro-overlay {
-    display: block;
-    padding: 76px 22px 30px;
-  }
-
-  .cinema-shell {
-    width: 100%;
-    max-width: 480px;
-    margin: 0 auto;
-  }
-
-  .cinema-topline {
-    padding-bottom: 16px;
-    font-size: 7px;
-    letter-spacing: 0.13em;
-  }
-
-  .cinema-layout {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 38px;
-
-    padding: 52px 0 35px;
-  }
-
-  .cinema-overline {
-    margin-bottom: 17px;
-    font-size: 9px;
-  }
-
-  .cinema-name {
-    font-size: clamp(51px, 12vw, 72px);
-    line-height: 1;
-  }
-
-  .cinema-role {
-    gap: 8px;
-    margin-top: 23px;
-    font-size: 8px;
-    letter-spacing: 0.09em;
-  }
-
-  .cinema-description {
-    margin-top: 19px;
-    font-size: 12px;
-    line-height: 1.85;
-  }
-
-  .cinema-signature {
-    margin-top: 25px;
-    font-size: 8px;
-  }
-
-  .cinema-side {
-    padding: 24px 0 0;
-    border-top: 1px solid var(--intro-border);
-    border-left: none;
-  }
-
-  .cinema-side-heading {
-    margin-bottom: 20px;
-  }
-
-  .cinema-expertise > div {
-    padding: 13px 0;
-  }
-
-  .cinema-stack {
-    margin-top: 27px;
-  }
-
-  .cinema-tech-list > span {
-    font-size: 10px;
-  }
-
-  .cinema-bottom {
-    gap: 12px;
-    flex-wrap: wrap;
-
-    padding-top: 16px;
-    font-size: 7px;
-    letter-spacing: 0.1em;
-  }
-
-  .intro-close {
-    position: fixed;
     top: 17px;
     right: 16px;
-
-    width: 36px;
-    height: 36px;
-  }
-
-  .cinema-orbit {
-    right: -310px;
-    width: 430px;
-    height: 430px;
-  }
-
-  .cinema-glow {
-    width: 280px;
-    height: 280px;
-    filter: blur(85px);
-  }
-}
-
-/* =========================================
-   VERY SMALL PHONES
-========================================= */
-
-@media (max-width: 360px) {
-  .floating-controls {
-    top: 10px;
-    right: 10px;
-    gap: 6px;
+    gap: 8px;
   }
 
   .floating-control {
-    width: 36px;
-    height: 36px;
-  }
-
-  .floating-control svg {
-    width: 17px;
-    height: 17px;
+    width: 41px;
+    height: 41px;
   }
 
   .intro-overlay {
-    padding-right: 18px;
-    padding-left: 18px;
+    padding: 18px;
   }
 
-  .cinema-name {
-    font-size: 46px;
+  .intro-glass-card {
+    width: 100%;
+    min-height: 310px;
+    padding: 42px 27px 34px;
+    border-radius: 20px;
   }
 
-  .cinema-role {
-    font-size: 7px;
+  .intro-eyebrow {
+    margin-bottom: 23px;
+    font-size: 9px;
+    letter-spacing: 2.2px;
   }
 
-  .cinema-description {
-    font-size: 11px;
+  .intro-typed-content {
+    gap: 12px;
+    min-height: 175px;
   }
 
-  .cinema-topline {
-    font-size: 6px;
+  .intro-line-1 {
+    font-size: 27px;
   }
 
-  .cinema-bottom {
-    font-size: 6px;
+  .intro-line-2 {
+    font-size: 13px;
+  }
+
+  .intro-line-3,
+  .intro-line-4 {
+    font-size: 12px;
   }
 }
 
-/* =========================================
-   SHORT SCREENS
-========================================= */
-
-@media (max-height: 650px) and (min-width: 601px) {
-  .intro-overlay {
-    padding-top: 45px;
-    padding-bottom: 35px;
+@media (max-width: 380px) {
+  .intro-glass-card {
+    padding-right: 21px;
+    padding-left: 21px;
   }
 
-  .cinema-layout {
-    padding-top: 40px;
-    padding-bottom: 40px;
+  .intro-line-1 {
+    font-size: 24px;
   }
 
-  .cinema-name {
-    font-size: clamp(54px, 7vw, 78px);
-  }
-
-  .cinema-description {
-    margin-top: 16px;
-  }
-
-  .cinema-signature {
-    margin-top: 22px;
-  }
-
-  .cinema-stack {
-    margin-top: 25px;
+  .intro-line-2,
+  .intro-line-3,
+  .intro-line-4 {
+    font-size: 11px;
   }
 }
 
@@ -844,24 +489,12 @@
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .cinema-background,
-  .cinema-glow {
-    animation: none;
+  .intro-eyebrow-dot,
+  .typing-cursor {
+    animation: none !important;
   }
 
-  .floating-control,
-  .floating-tooltip,
-  .intro-close {
-    transition: none;
-  }
-}
-
-/* =========================================
-   TOUCH DEVICES
-========================================= */
-
-@media (hover: none) {
-  .floating-control:hover {
-    transform: none;
+  .floating-control {
+    transition: none !important;
   }
 }
